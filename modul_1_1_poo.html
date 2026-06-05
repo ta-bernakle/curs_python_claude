@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 1.1: Programació Orientada a Objectes (POO)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <style>
+        :root {
+            --color-primary: #1a1a2e;
+            --color-secondary: #16213e;
+            --color-accent: #0f3460;
+            --color-highlight: #e94560;
+            --color-success: #2ecc71;
+            --color-warning: #f39c12;
+            --color-info: #3498db;
+            --color-text: #2d3436;
+            --color-text-light: #636e72;
+            --color-bg: #f8f9fa;
+            --color-bg-alt: #ffffff;
+            --color-border: #e1e8ed;
+            --color-code-bg: #282c34;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Crimson Pro', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--color-text);
+            background: var(--color-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 3rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.02) 10px,
+                rgba(255,255,255,0.02) 20px
+            );
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            opacity: 0.7;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .module-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 2px solid var(--color-border);
+            padding: 1rem 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-highlight);
+            transition: width 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--color-primary);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            background: white;
+            margin: 3rem auto;
+            max-width: 1200px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        section {
+            padding: 4rem 3rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--color-highlight);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+        }
+
+        strong {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, #667eea11 0%, #764ba211 100%);
+            border-left: 4px solid var(--color-info);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-box.success {
+            background: linear-gradient(135deg, #2ecc7111 0%, #27ae6011 100%);
+            border-left-color: var(--color-success);
+        }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, #f39c1211 0%, #e67e2211 100%);
+            border-left-color: var(--color-warning);
+        }
+
+        .info-box.highlight {
+            background: linear-gradient(135deg, #e9456011 0%, #ff6b8111 100%);
+            border-left-color: var(--color-highlight);
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        /* Code Blocks */
+        .code-container {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .code-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px 6px 0 0;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .copy-btn.copied {
+            background: var(--color-success);
+            border-color: var(--color-success);
+        }
+
+        pre {
+            margin: 0;
+            border-radius: 0 0 6px 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            background: var(--color-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            color: var(--color-accent);
+        }
+
+        /* Interactive Examples */
+        .interactive-example {
+            background: var(--color-bg);
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .example-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .try-it-btn {
+            background: var(--color-highlight);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .try-it-btn:hover {
+            background: #d63851;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(233, 69, 96, 0.3);
+        }
+
+        .output-box {
+            background: white;
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            display: none;
+        }
+
+        .output-box.show {
+            display: block;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            background: var(--color-bg);
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .question {
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-number {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--color-highlight);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .options {
+            list-style: none;
+            margin: 0;
+        }
+
+        .option {
+            background: var(--color-bg);
+            border: 2px solid var(--color-border);
+            border-radius: 6px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            border-color: var(--color-accent);
+            background: white;
+        }
+
+        .option.selected {
+            border-color: var(--color-info);
+            background: #3498db11;
+        }
+
+        .option.correct {
+            border-color: var(--color-success);
+            background: #2ecc7111;
+        }
+
+        .option.incorrect {
+            border-color: var(--color-highlight);
+            background: #e9456011;
+        }
+
+        .option-letter {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--color-text-light);
+            min-width: 30px;
+        }
+
+        .check-answer-btn {
+            background: var(--color-success);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .check-answer-btn:hover {
+            background: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #2ecc7111;
+            border: 1px solid var(--color-success);
+            color: var(--color-success);
+        }
+
+        .feedback.incorrect {
+            background: #e9456011;
+            border: 1px solid var(--color-highlight);
+            color: var(--color-highlight);
+        }
+
+        /* Project Section */
+        .project-card {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            border-radius: 8px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .project-card h3 {
+            color: white;
+            margin-top: 0;
+        }
+
+        .project-requirements {
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .project-requirements h4 {
+            color: white;
+            margin-top: 0;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            background: var(--color-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .progress-bar {
+            background: var(--color-border);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--color-highlight), var(--color-info));
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 2rem 1.5rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#">Curs Python</a> / <a href="#">Bloc 1: Fonaments</a> / <span>Mòdul 1.1</span>
+            </div>
+            <h1>Programació Orientada a Objectes (POO)</h1>
+            <div class="module-meta">
+                <div class="meta-item">
+                    <span>⏱️</span>
+                    <span>8-10 hores</span>
+                </div>
+                <div class="meta-item">
+                    <span>📚</span>
+                    <span>Nivell: Fonamental</span>
+                </div>
+                <div class="meta-item">
+                    <span>🎯</span>
+                    <span>Teoria + Pràctica + Projecte</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#objectius" class="active">Objectius</a></li>
+                <li><a href="#teoria">Teoria</a></li>
+                <li><a href="#exemples">Exemples Pràctics</a></li>
+                <li><a href="#quiz">Qüestionari</a></li>
+                <li><a href="#projecte">Projecte</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="objectius">
+            <h2>Objectius d'Aprenentatge</h2>
+            <p>En finalitzar aquest mòdul seràs capaç de:</p>
+            <ul>
+                <li>Comprendre els conceptes fonamentals de la Programació Orientada a Objectes</li>
+                <li>Crear classes i objectes per estructurar millor el teu codi</li>
+                <li>Aplicar els quatre pilars de la POO: encapsulació, abstracció, herència i polimorfisme</li>
+                <li>Utilitzar mètodes especials de Python per personalitzar el comportament dels objectes</li>
+                <li>Dissenyar sistemes senzills utilitzant múltiples classes relacionades</li>
+            </ul>
+
+            <div class="progress-section">
+                <h4>Progrés del Mòdul</h4>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="moduleProgress"></div>
+                </div>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--color-text-light);">
+                    <span id="progressText">0% completat</span>
+                </p>
+            </div>
+        </section>
+
+        <section id="teoria">
+            <h2>📖 Teoria: Fonaments de la POO</h2>
+
+            <h3>Per què Programació Orientada a Objectes?</h3>
+            <p>Imagina que estàs gestionant una impremta. Tens clients, comandes, productes, màquines... Si programes sense estructura, tot aquest codi es converteix en un caos de variables i funcions desconnectades. La POO et permet organitzar el codi de manera que reflecteixi el món real.</p>
+
+            <div class="info-box">
+                <div class="info-box-title">💡 Analogia del Món Real</div>
+                <p>Pensa en una impremta física:</p>
+                <ul style="margin-top: 0.5rem;">
+                    <li><strong>Una comanda</strong> té un número, un client, productes, data de lliurament, estat...</li>
+                    <li><strong>Un client</strong> té nom, NIF, adreça, telèfon, historial de comandes...</li>
+                    <li><strong>Una màquina</strong> té marca, model, capacitat, estat de manteniment...</li>
+                </ul>
+                <p style="margin-top: 1rem;">La POO et permet crear "plantilles" (classes) per a cadascun d'aquests conceptes i crear instàncies concretes (objectes) quan les necessitis.</p>
+            </div>
+
+            <h3>Concepte 1: Classes i Objectes</h3>
+
+            <h4>Què és una Classe?</h4>
+            <p>Una <strong>classe</strong> és com un plànol o una plantilla. Defineix:</p>
+            <ul>
+                <li><strong>Atributs:</strong> les característiques que tindrà l'objecte (dades)</li>
+                <li><strong>Mètodes:</strong> les accions que pot fer l'objecte (funcions)</li>
+            </ul>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>📝 Sintaxi bàsica d'una classe</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">class NomDeLaClasse:
+    """Documentació de la classe (docstring)"""
+    
+    def __init__(self, parametre1, parametre2):
+        """Constructor: s'executa quan es crea un objecte"""
+        self.atribut1 = parametre1
+        self.atribut2 = parametre2
+    
+    def metode(self):
+        """Un mètode és una funció dins d'una classe"""
+        return f"Valor: {self.atribut1}"</code></pre>
+            </div>
+
+            <div class="info-box highlight">
+                <div class="info-box-title">⚠️ Concepte Clau: self</div>
+                <p><code>self</code> fa referència a l'objecte actual. És com dir "jo mateix". Quan escrius <code>self.nom</code> estàs dient "el meu nom" (el nom d'aquest objecte concret).</p>
+                <p style="margin-top: 0.5rem;">Sempre és el primer paràmetre de qualsevol mètode, però Python el passa automàticament quan crides el mètode.</p>
+            </div>
+
+            <h4>Què és un Objecte?</h4>
+            <p>Un <strong>objecte</strong> és una instància concreta d'una classe. Si la classe és el plànol d'una casa, l'objecte és la casa real construïda.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Exemple: Classe Client</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">class Client:
+    """Representa un client de la impremta"""
+    
+    def __init__(self, nom, nif, email):
+        self.nom = nom
+        self.nif = nif
+        self.email = email
+        self.comandes = []  # Llista de comandes buida inicialment
+    
+    def afegir_comanda(self, comanda):
+        """Afegeix una comanda a l'historial del client"""
+        self.comandes.append(comanda)
+        print(f"✓ Comanda afegida per {self.nom}")
+    
+    def total_comandes(self):
+        """Retorna el nombre total de comandes del client"""
+        return len(self.comandes)
+
+# Crear objectes (instàncies)
+client1 = Client("Impremta Ràpida SL", "B12345678", "info@imprempida.com")
+client2 = Client("Editora Barcelona", "B87654321", "comandes@editbcn.cat")
+
+# Cada objecte té els seus propis valors
+print(client1.nom)  # "Impremta Ràpida SL"
+print(client2.nom)  # "Editora Barcelona"</code></pre>
+            </div>
+
+            <h3>Concepte 2: Encapsulació</h3>
+            <p>L'encapsulació és l'art d'amagar la complexitat interna i exposar només el que és necessari. És com conduir un cotxe: no necessites saber com funciona el motor, només necessites saber girar el volant i prémer els pedals.</p>
+
+            <h4>Atributs Privats i Públics</h4>
+            <p>En Python, hi ha una convenció per indicar atributs "privats":</p>
+            <ul>
+                <li><code>nom</code> → atribut públic (accessible des de fora)</li>
+                <li><code>_email</code> → atribut protegit (convenció: no tocar des de fora)</li>
+                <li><code>__password</code> → atribut privat (Python el fa més difícil d'accedir)</li>
+            </ul>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Exemple d'Encapsulació</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">class CompteBancari:
+    """Exemple d'encapsulació: protegim el saldo"""
+    
+    def __init__(self, titular, saldo_inicial=0):
+        self.titular = titular
+        self.__saldo = saldo_inicial  # Atribut privat
+    
+    def depositar(self, quantitat):
+        """Mètode públic per afegir diners"""
+        if quantitat > 0:
+            self.__saldo += quantitat
+            print(f"✓ Dipòsit de {quantitat}€. Saldo: {self.__saldo}€")
+        else:
+            print("✗ La quantitat ha de ser positiva")
+    
+    def retirar(self, quantitat):
+        """Mètode públic per retirar diners amb validació"""
+        if quantitat > self.__saldo:
+            print("✗ Saldo insuficient")
+        elif quantitat <= 0:
+            print("✗ La quantitat ha de ser positiva")
+        else:
+            self.__saldo -= quantitat
+            print(f"✓ Retirada de {quantitat}€. Saldo: {self.__saldo}€")
+    
+    def consultar_saldo(self):
+        """Mètode públic per veure el saldo"""
+        return self.__saldo
+
+# Ús
+compte = CompteBancari("Joan Martí", 1000)
+compte.depositar(500)
+compte.retirar(200)
+print(f"Saldo actual: {compte.consultar_saldo()}€")
+
+# Això NO funcionaria (atribut privat):
+# print(compte.__saldo)  # AttributeError</code></pre>
+            </div>
+
+            <div class="info-box success">
+                <div class="info-box-title">✅ Benefici de l'Encapsulació</div>
+                <p>Hem protegit el saldo de canvis directes i hem afegit validacions als mètodes. Ningú pot posar un saldo negatiu directament, ha de passar pels nostres mètodes que controlen la lògica.</p>
+            </div>
+
+            <h3>Concepte 3: Herència</h3>
+            <p>La herència permet crear noves classes basades en classes existents, reutilitzant i especialitzant el codi.</p>
+
+            <div class="info-box">
+                <div class="info-box-title">💡 Exemple del Món Real</div>
+                <p>Imagina que tens diferents tipus de productes a la impremta: fullets, targetes de visita, cartells... Tots són "productes" (tenen nom, preu, temps de producció), però cada un té característiques específiques:</p>
+                <ul style="margin-top: 0.5rem;">
+                    <li><strong>Fullet:</strong> té número de pàgines i tipus d'enquadernació</li>
+                    <li><strong>Targeta:</strong> té dimensions i acabat (plastificat, vernís...)</li>
+                    <li><strong>Cartell:</strong> té mida i tipus de paper</li>
+                </ul>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Exemple d'Herència</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">class Producte:
+    """Classe base per a tots els productes"""
+    
+    def __init__(self, nom, preu_base, temps_produccio):
+        self.nom = nom
+        self.preu_base = preu_base
+        self.temps_produccio = temps_produccio  # en hores
+    
+    def calcular_preu(self, quantitat):
+        """Càlcul bàsic del preu"""
+        return self.preu_base * quantitat
+    
+    def __str__(self):
+        return f"{self.nom} - {self.preu_base}€/unitat"
+
+
+class Fullet(Producte):
+    """Fullet hereta de Producte i afegeix atributs específics"""
+    
+    def __init__(self, nom, preu_base, temps_produccio, num_pagines, enquadernacio):
+        # Cridem al constructor de la classe pare
+        super().__init__(nom, preu_base, temps_produccio)
+        # Afegim atributs específics de Fullet
+        self.num_pagines = num_pagines
+        self.enquadernacio = enquadernacio
+    
+    def calcular_preu(self, quantitat):
+        """Sobreescrivim el mètode per afegir cost per pàgines"""
+        preu_base = super().calcular_preu(quantitat)
+        cost_pagines = self.num_pagines * 0.05 * quantitat
+        return preu_base + cost_pagines
+
+
+class Targeta(Producte):
+    """Targeta de visita"""
+    
+    def __init__(self, nom, preu_base, temps_produccio, acabat):
+        super().__init__(nom, preu_base, temps_produccio)
+        self.acabat = acabat
+    
+    def calcular_preu(self, quantitat):
+        """El plastificat té un cost addicional"""
+        preu_base = super().calcular_preu(quantitat)
+        if self.acabat == "plastificat":
+            return preu_base * 1.2  # 20% més car
+        return preu_base
+
+
+# Ús
+fullet = Fullet("Catàleg A4", 0.50, 2, 24, "grapat")
+targeta = Targeta("Targeta Premium", 0.08, 0.5, "plastificat")
+
+print(fullet)
+print(f"Preu 1000 fullets: {fullet.calcular_preu(1000)}€")
+
+print(targeta)
+print(f"Preu 500 targetes: {targeta.calcular_preu(500)}€")</code></pre>
+            </div>
+
+            <h3>Concepte 4: Polimorfisme</h3>
+            <p>El polimorfisme permet que objectes de diferents classes puguin ser tractats de manera similar si comparteixen una interfície comuna.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Exemple de Polimorfisme</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python"># Gràcies al polimorfisme, podem tractar tots els productes igual
+productes = [
+    Fullet("Revista", 1.20, 3, 48, "encolat"),
+    Targeta("Targeta Estàndard", 0.05, 0.5, "sense"),
+    Fullet("Díptic", 0.30, 1, 4, "plegat")
+]
+
+# Tots tenen el mètode calcular_preu, però cada un el calcula diferent
+print("=== PRESSUPOST ===")
+total = 0
+for producte in productes:
+    preu = producte.calcular_preu(1000)
+    print(f"{producte.nom}: {preu}€")
+    total += preu
+
+print(f"\nTotal: {total}€")</code></pre>
+            </div>
+
+            <div class="info-box success">
+                <div class="info-box-title">✅ Poder del Polimorfisme</div>
+                <p>Hem pogut iterar sobre productes diferents i cridar el mateix mètode <code>calcular_preu()</code> sense preocupar-nos del tipus específic de cada producte. Cada un sap com calcular el seu preu.</p>
+            </div>
+
+            <h3>Mètodes Especials (Magic Methods)</h3>
+            <p>Python té mètodes especials que permeten personalitzar el comportament dels objectes. Sempre comencen i acaben amb doble guió baix <code>__</code>.</p>
+
+            <table style="margin-top: 1.5rem;">
+                <thead>
+                    <tr>
+                        <th>Mètode</th>
+                        <th>Quan s'usa</th>
+                        <th>Exemple</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>__init__</code></td>
+                        <td>Quan es crea l'objecte</td>
+                        <td><code>obj = Classe()</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>__str__</code></td>
+                        <td>Quan es converteix a string</td>
+                        <td><code>print(obj)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>__repr__</code></td>
+                        <td>Representació "oficial"</td>
+                        <td><code>repr(obj)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>__len__</code></td>
+                        <td>Quan es crida len()</td>
+                        <td><code>len(obj)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>__eq__</code></td>
+                        <td>Comparació amb ==</td>
+                        <td><code>obj1 == obj2</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Exemple de Mètodes Especials</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">class Comanda:
+    def __init__(self, numero, client):
+        self.numero = numero
+        self.client = client
+        self.productes = []
+    
+    def afegir_producte(self, producte, quantitat):
+        self.productes.append({'producte': producte, 'quantitat': quantitat})
+    
+    def __str__(self):
+        """Quan fem print() de la comanda"""
+        return f"Comanda #{self.numero} - {self.client}"
+    
+    def __repr__(self):
+        """Representació més tècnica"""
+        return f"Comanda(numero='{self.numero}', client='{self.client}')"
+    
+    def __len__(self):
+        """Quan fem len() retorna el nombre de productes"""
+        return len(self.productes)
+    
+    def __eq__(self, altre):
+        """Dues comandes són iguals si tenen el mateix número"""
+        return self.numero == altre.numero
+
+# Provem els mètodes especials
+comanda1 = Comanda("C-001", "Impremta Ràpida SL")
+comanda1.afegir_producte("Fullets", 1000)
+comanda1.afegir_producte("Targetes", 500)
+
+print(comanda1)              # Crida __str__
+print(repr(comanda1))        # Crida __repr__
+print(f"Productes: {len(comanda1)}")  # Crida __len__
+
+comanda2 = Comanda("C-001", "Altre Client")
+print(comanda1 == comanda2)  # True (mateix número)</code></pre>
+            </div>
+        </section>
+
+        <section id="exemples">
+            <h2>💻 Exemples Pràctics Interactius</h2>
+            <p>Ara posarem en pràctica els conceptes amb exemples que pots executar mentalment o copiar al teu entorn Python.</p>
+
+            <div class="interactive-example">
+                <div class="example-title">🎯 Exemple 1: Sistema de Gestió de Comandes</div>
+                <p>Crearem un sistema complet amb classes <code>Client</code>, <code>Producte</code> i <code>Comanda</code> que treballin juntes.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>sistema_comandes.py</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <pre><code class="language-python">from datetime import datetime
+
+class Client:
+    """Representa un client de la impremta"""
+    
+    def __init__(self, nom, nif, email, telefon):
+        self.nom = nom
+        self.nif = nif
+        self.email = email
+        self.telefon = telefon
+        self.comandes = []
+    
+    def crear_comanda(self, numero):
+        """Crea una nova comanda per aquest client"""
+        comanda = Comanda(numero, self)
+        self.comandes.append(comanda)
+        return comanda
+    
+    def total_gastat(self):
+        """Calcula el total gastat pel client"""
+        return sum(comanda.calcular_total() for comanda in self.comandes)
+    
+    def __str__(self):
+        return f"{self.nom} ({self.nif})"
+
+
+class Producte:
+    """Producte base"""
+    
+    def __init__(self, codi, nom, preu_unitari):
+        self.codi = codi
+        self.nom = nom
+        self.preu_unitari = preu_unitari
+    
+    def calcular_preu(self, quantitat):
+        return self.preu_unitari * quantitat
+    
+    def __str__(self):
+        return f"{self.nom} ({self.codi}) - {self.preu_unitari}€"
+
+
+class Comanda:
+    """Comanda d'impressió"""
+    
+    # Variable de classe (compartida per totes les instàncies)
+    estats_valids = ["Pendent", "En Producció", "Acabada", "Lliurada", "Cancel·lada"]
+    
+    def __init__(self, numero, client):
+        self.numero = numero
+        self.client = client
+        self.data_creacio = datetime.now()
+        self.estat = "Pendent"
+        self.linies = []  # Llista de diccionaris amb producte i quantitat
+    
+    def afegir_linia(self, producte, quantitat):
+        """Afegeix una línia a la comanda"""
+        if quantitat <= 0:
+            print("✗ La quantitat ha de ser positiva")
+            return False
+        
+        self.linies.append({
+            'producte': producte,
+            'quantitat': quantitat,
+            'preu': producte.calcular_preu(quantitat)
+        })
+        print(f"✓ Afegit: {quantitat}x {producte.nom}")
+        return True
+    
+    def canviar_estat(self, nou_estat):
+        """Canvia l'estat de la comanda amb validació"""
+        if nou_estat not in self.estats_valids:
+            print(f"✗ Estat '{nou_estat}' no vàlid")
+            return False
+        
+        self.estat = nou_estat
+        print(f"✓ Comanda {self.numero}: {nou_estat}")
+        return True
+    
+    def calcular_total(self):
+        """Calcula el preu total de la comanda"""
+        return sum(linia['preu'] for linia in self.linies)
+    
+    def imprimir_resum(self):
+        """Mostra un resum de la comanda"""
+        print(f"\n{'='*50}")
+        print(f"COMANDA {self.numero}")
+        print(f"{'='*50}")
+        print(f"Client: {self.client.nom}")
+        print(f"Data: {self.data_creacio.strftime('%d/%m/%Y %H:%M')}")
+        print(f"Estat: {self.estat}")
+        print(f"\n{'Producte':<30} {'Quant.':<10} {'Preu':>10}")
+        print(f"{'-'*50}")
+        
+        for linia in self.linies:
+            print(f"{linia['producte'].nom:<30} {linia['quantitat']:<10} {linia['preu']:>10.2f}€")
+        
+        print(f"{'-'*50}")
+        print(f"{'TOTAL':>40} {self.calcular_total():>10.2f}€")
+        print(f"{'='*50}\n")
+    
+    def __len__(self):
+        return len(self.linies)
+    
+    def __str__(self):
+        return f"Comanda {self.numero} - {self.client.nom} ({self.estat})"
+
+
+# ====== EXEMPLE D'ÚS COMPLET ======
+
+# 1. Crear productes del catàleg
+fullet_a5 = Producte("FUL-A5", "Fullet A5 Color", 0.35)
+targeta_std = Producte("TAR-STD", "Targeta Visita 85x55", 0.06)
+cartel_a3 = Producte("CAR-A3", "Cartell A3", 2.50)
+
+# 2. Crear un client
+client1 = Client(
+    "Impremta Ràpida SL",
+    "B12345678",
+    "info@impremtarapida.com",
+    "934567890"
+)
+
+# 3. Crear una comanda per aquest client
+comanda1 = client1.crear_comanda("C-2025-001")
+
+# 4. Afegir productes a la comanda
+comanda1.afegir_linia(fullet_a5, 5000)
+comanda1.afegir_linia(targeta_std, 500)
+comanda1.afegir_linia(cartel_a3, 25)
+
+# 5. Canviar l'estat
+comanda1.canviar_estat("En Producció")
+
+# 6. Mostrar el resum
+comanda1.imprimir_resum()
+
+# 7. Informació del client
+print(f"\n📊 Estadístiques de {client1.nom}")
+print(f"   Comandes realitzades: {len(client1.comandes)}")
+print(f"   Total gastat: {client1.total_gastat():.2f}€")</code></pre>
+                </div>
+
+                <button class="try-it-btn" onclick="runExample1()">▶️ Veure Sortida Esperada</button>
+                <div class="output-box" id="output1"></div>
+            </div>
+
+            <div class="interactive-example" style="margin-top: 3rem;">
+                <div class="example-title">🎯 Exemple 2: Herència amb Diferents Tipus de Productes</div>
+                <p>Millorem el sistema creant classes específiques per a diferents tipus de productes.</p>
+                
+                <div class="code-container">
+                    <div class="code-header">
+                        <span>productes_especialitzats.py</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                    </div>
+                    <pre><code class="language-python">class Producte:
+    """Classe base per a tots els productes"""
+    
+    def __init__(self, codi, nom, preu_base):
+        self.codi = codi
+        self.nom = nom
+        self.preu_base = preu_base
+    
+    def calcular_preu(self, quantitat):
+        """Mètode base que les subclasses poden sobreescriure"""
+        return self.preu_base * quantitat
+    
+    def detall_tecnic(self):
+        """Informació tècnica del producte"""
+        return f"Producte estàndard: {self.nom}"
+
+
+class Fullet(Producte):
+    """Fullet amb característiques específiques"""
+    
+    def __init__(self, codi, nom, preu_base, num_pagines, enquadernacio, color):
+        super().__init__(codi, nom, preu_base)
+        self.num_pagines = num_pagines
+        self.enquadernacio = enquadernacio  # "grapat", "encolat", "wire-o"
+        self.color = color  # "bn" o "color"
+    
+    def calcular_preu(self, quantitat):
+        preu_base = super().calcular_preu(quantitat)
+        
+        # Cost addicional per pàgines
+        cost_pagines = (self.num_pagines / 4) * 0.02 * quantitat
+        
+        # Cost addicional per enquadernació
+        cost_enquadernacio = {
+            "grapat": 0.10,
+            "encolat": 0.25,
+            "wire-o": 0.40
+        }
+        cost_extra = cost_enquadernacio.get(self.enquadernacio, 0) * quantitat
+        
+        # Cost addicional si és a color
+        if self.color == "color":
+            preu_base *= 1.5
+        
+        return preu_base + cost_pagines + cost_extra
+    
+    def detall_tecnic(self):
+        return (f"Fullet {self.nom}: {self.num_pagines} pàg., "
+                f"enquadernació {self.enquadernacio}, "
+                f"impressió {self.color}")
+
+
+class Targeta(Producte):
+    """Targeta de visita amb acabats"""
+    
+    def __init__(self, codi, nom, preu_base, mida, acabat, gramatge):
+        super().__init__(codi, nom, preu_base)
+        self.mida = mida  # "85x55", "90x50"
+        self.acabat = acabat  # "sense", "plastificat", "vernís"
+        self.gramatge = gramatge  # 300, 350, 400
+    
+    def calcular_preu(self, quantitat):
+        preu_base = super().calcular_preu(quantitat)
+        
+        # Cost per acabat
+        multiplicador_acabat = {
+            "sense": 1.0,
+            "plastificat": 1.3,
+            "vernís": 1.15
+        }
+        preu_base *= multiplicador_acabat.get(self.acabat, 1.0)
+        
+        # Cost per gramatge alt
+        if self.gramatge >= 350:
+            preu_base *= 1.1
+        
+        return preu_base
+    
+    def detall_tecnic(self):
+        return (f"Targeta {self.nom}: {self.mida}mm, "
+                f"{self.gramatge}g, acabat {self.acabat}")
+
+
+class Cartell(Producte):
+    """Cartells i pòsters"""
+    
+    def __init__(self, codi, nom, preu_base, mida, paper, acabat):
+        super().__init__(codi, nom, preu_base)
+        self.mida = mida  # "A4", "A3", "A2", "A1", "A0"
+        self.paper = paper  # "estàndard", "fotogràfic", "lona"
+        self.acabat = acabat  # "mate", "brillant"
+    
+    def calcular_preu(self, quantitat):
+        preu_base = super().calcular_preu(quantitat)
+        
+        # Multiplicador segons tipus de paper
+        multiplicador_paper = {
+            "estàndard": 1.0,
+            "fotogràfic": 1.5,
+            "lona": 2.0
+        }
+        preu_base *= multiplicador_paper.get(self.paper, 1.0)
+        
+        # Descompte per volum en cartells
+        if quantitat >= 100:
+            preu_base *= 0.85  # 15% de descompte
+        elif quantitat >= 50:
+            preu_base *= 0.90  # 10% de descompte
+        
+        return preu_base
+    
+    def detall_tecnic(self):
+        return (f"Cartell {self.nom}: mida {self.mida}, "
+                f"paper {self.paper}, acabat {self.acabat}")
+
+
+# ====== EXEMPLE D'ÚS ======
+
+# Crear catàleg de productes diversos
+cataleg = [
+    Fullet("FUL-001", "Catàleg Corporatiu", 0.80, 24, "grapat", "color"),
+    Fullet("FUL-002", "Revista", 1.20, 48, "encolat", "color"),
+    Targeta("TAR-001", "Targeta Premium", 0.08, "85x55", "plastificat", 350),
+    Targeta("TAR-002", "Targeta Bàsica", 0.05, "85x55", "sense", 300),
+    Cartell("CAR-001", "Pòster A3", 3.50, "A3", "fotogràfic", "brillant"),
+    Cartell("CAR-002", "Lona Exterior", 15.00, "A1", "lona", "mate")
+]
+
+# Mostrar catàleg
+print("="*70)
+print("CATÀLEG DE PRODUCTES")
+print("="*70)
+for producte in cataleg:
+    preu_100 = producte.calcular_preu(100)
+    preu_1000 = producte.calcular_preu(1000)
+    print(f"\n{producte.detall_tecnic()}")
+    print(f"  Preu 100 unitats: {preu_100:.2f}€ ({preu_100/100:.4f}€/u)")
+    print(f"  Preu 1000 unitats: {preu_1000:.2f}€ ({preu_1000/1000:.4f}€/u)")
+
+# Simular un pressupost mixt
+print("\n" + "="*70)
+print("PRESSUPOST PER CLIENT")
+print("="*70)
+pressupost = [
+    (cataleg[0], 5000),   # 5000 catàlegs
+    (cataleg[2], 500),    # 500 targetes premium
+    (cataleg[4], 50)      # 50 pòsters A3
+]
+
+total = 0
+for producte, quantitat in pressupost:
+    preu = producte.calcular_preu(quantitat)
+    print(f"{producte.nom} x{quantitat}: {preu:.2f}€")
+    total += preu
+
+print(f"\n{'TOTAL':>40} {total:.2f}€")</code></pre>
+                </div>
+
+                <button class="try-it-btn" onclick="runExample2()">▶️ Veure Sortida Esperada</button>
+                <div class="output-box" id="output2"></div>
+            </div>
+
+            <div class="info-box warning" style="margin-top: 2rem;">
+                <div class="info-box-title">💪 Exercici Pràctic</div>
+                <p><strong>Repte:</strong> Modifica el codi per afegir una nova classe <code>Adhesiu</code> que hereti de <code>Producte</code>.</p>
+                <p style="margin-top: 0.5rem;"><strong>Característiques de l'adhesiu:</strong></p>
+                <ul style="margin-top: 0.5rem;">
+                    <li>Atributs: <code>forma</code> ("rodó", "quadrat", "personalitzat"), <code>mida_cm</code>, <code>material</code> ("vinil", "paper")</li>
+                    <li>El preu base es multiplica per 1.5 si la forma és "personalitzat"</li>
+                    <li>El vinil costa el doble que el paper</li>
+                    <li>Hi ha un 20% de descompte per quantitats > 1000 unitats</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <h2>❓ Qüestionari d'Autoavaluació</h2>
+            <p>Comprova els teus coneixements amb aquest qüestionari. Selecciona la resposta correcta i clica "Comprovar".</p>
+
+            <div class="quiz-container">
+                <div class="question" id="q1">
+                    <div class="question-number">PREGUNTA 1 de 6</div>
+                    <div class="question-text">Quina és la diferència principal entre una classe i un objecte?</div>
+                    <ul class="options">
+                        <li class="option" onclick="selectOption(this, 'q1', 'a')">
+                            <span class="option-letter">A)</span>
+                            <span>Una classe és una funció, un objecte és una variable</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q1', 'b')">
+                            <span class="option-letter">B)</span>
+                            <span>Una classe és la plantilla, un objecte és una instància concreta d'aquesta plantilla</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q1', 'c')">
+                            <span class="option-letter">C)</span>
+                            <span>No hi ha diferència, són sinònims</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q1', 'd')">
+                            <span class="option-letter">D)</span>
+                            <span>Una classe és per a dades, un objecte per a funcions</span>
+                        </li>
+                    </ul>
+                    <button class="check-answer-btn" onclick="checkAnswer('q1', 'b')">Comprovar Resposta</button>
+                    <div class="feedback" id="feedback-q1"></div>
+                </div>
+
+                <div class="question" id="q2">
+                    <div class="question-number">PREGUNTA 2 de 6</div>
+                    <div class="question-text">Què fa el mètode especial <code>__init__</code>?</div>
+                    <ul class="options">
+                        <li class="option" onclick="selectOption(this, 'q2', 'a')">
+                            <span class="option-letter">A)</span>
+                            <span>Destrueix l'objecte quan ja no es necessita</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q2', 'b')">
+                            <span class="option-letter">B)</span>
+                            <span>Retorna una representació de text de l'objecte</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q2', 'c')">
+                            <span class="option-letter">C)</span>
+                            <span>Inicialitza els atributs de l'objecte quan es crea (constructor)</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q2', 'd')">
+                            <span class="option-letter">D)</span>
+                            <span>Compara dos objectes per igualtat</span>
+                        </li>
+                    </ul>
+                    <button class="check-answer-btn" onclick="checkAnswer('q2', 'c')">Comprovar Resposta</button>
+                    <div class="feedback" id="feedback-q2"></div>
+                </div>
+
+                <div class="question" id="q3">
+                    <div class="question-number">PREGUNTA 3 de 6</div>
+                    <div class="question-text">Quin és el propòsit principal de l'encapsulació?</div>
+                    <ul class="options">
+                        <li class="option" onclick="selectOption(this, 'q3', 'a')">
+                            <span class="option-letter">A)</span>
+                            <span>Fer el codi més lent però més segur</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q3', 'b')">
+                            <span class="option-letter">B)</span>
+                            <span>Protegir dades i amagar la complexitat interna, exposant només el necessari</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q3', 'c')">
+                            <span class="option-letter">C)</span>
+                            <span>Crear múltiples instàncies d'una classe</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q3', 'd')">
+                            <span class="option-letter">D)</span>
+                            <span>Permetre que una classe hereti d'una altra</span>
+                        </li>
+                    </ul>
+                    <button class="check-answer-btn" onclick="checkAnswer('q3', 'b')">Comprovar Resposta</button>
+                    <div class="feedback" id="feedback-q3"></div>
+                </div>
+
+                <div class="question" id="q4">
+                    <div class="question-number">PREGUNTA 4 de 6</div>
+                    <div class="question-text">Què significa <code>super()</code> dins d'una classe que hereta d'una altra?</div>
+                    <ul class="options">
+                        <li class="option" onclick="selectOption(this, 'q4', 'a')">
+                            <span class="option-letter">A)</span>
+                            <span>És una funció que retorna el número més gran</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q4', 'b')">
+                            <span class="option-letter">B)</span>
+                            <span>Permet accedir als mètodes i atributs de la classe pare (superclasse)</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q4', 'c')">
+                            <span class="option-letter">C)</span>
+                            <span>Elimina la herència i fa la classe independent</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q4', 'd')">
+                            <span class="option-letter">D)</span>
+                            <span>Crea una nova instància de la classe</span>
+                        </li>
+                    </ul>
+                    <button class="check-answer-btn" onclick="checkAnswer('q4', 'b')">Comprovar Resposta</button>
+                    <div class="feedback" id="feedback-q4"></div>
+                </div>
+
+                <div class="question" id="q5">
+                    <div class="question-number">PREGUNTA 5 de 6</div>
+                    <div class="question-text">Quin dels següents és un exemple de polimorfisme?</div>
+                    <ul class="options">
+                        <li class="option" onclick="selectOption(this, 'q5', 'a')">
+                            <span class="option-letter">A)</span>
+                            <span>Crear múltiples instàncies de la mateixa classe</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q5', 'b')">
+                            <span class="option-letter">B)</span>
+                            <span>Diferents classes que responen al mateix mètode de manera diferent</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q5', 'c')">
+                            <span class="option-letter">C)</span>
+                            <span>Amagar atributs amb doble guió baix</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q5', 'd')">
+                            <span class="option-letter">D)</span>
+                            <span>Utilitzar self dins dels mètodes</span>
+                        </li>
+                    </ul>
+                    <button class="check-answer-btn" onclick="checkAnswer('q5', 'b')">Comprovar Resposta</button>
+                    <div class="feedback" id="feedback-q5"></div>
+                </div>
+
+                <div class="question" id="q6">
+                    <div class="question-number">PREGUNTA 6 de 6 (PRÀCTICA)</div>
+                    <div class="question-text">Observa aquest codi i indica què imprimirà:</div>
+                    <pre style="background: white; padding: 1rem; border-radius: 6px; margin: 1rem 0;"><code class="language-python">class Llibre:
+    def __init__(self, titol, pagines):
+        self.titol = titol
+        self.pagines = pagines
+    
+    def __len__(self):
+        return self.pagines
+
+llibre = Llibre("Python Avançat", 350)
+print(len(llibre))</code></pre>
+                    <ul class="options">
+                        <li class="option" onclick="selectOption(this, 'q6', 'a')">
+                            <span class="option-letter">A)</span>
+                            <span>Error (len() no funciona amb objectes personalitzats)</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q6', 'b')">
+                            <span class="option-letter">B)</span>
+                            <span>350</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q6', 'c')">
+                            <span class="option-letter">C)</span>
+                            <span>"Python Avançat"</span>
+                        </li>
+                        <li class="option" onclick="selectOption(this, 'q6', 'd')">
+                            <span class="option-letter">D)</span>
+                            <span>2 (nombre d'atributs)</span>
+                        </li>
+                    </ul>
+                    <button class="check-answer-btn" onclick="checkAnswer('q6', 'b')">Comprovar Resposta</button>
+                    <div class="feedback" id="feedback-q6"></div>
+                </div>
+            </div>
+
+            <div class="info-box success" style="margin-top: 2rem; display: none;" id="quizComplete">
+                <div class="info-box-title">🎉 Qüestionari Completat!</div>
+                <p id="quizScore"></p>
+            </div>
+        </section>
+
+        <section id="projecte">
+            <h2>🎯 Projecte Pràctic</h2>
+
+            <div class="project-card">
+                <h3>Sistema de Gestió de Comandes per a Impremta</h3>
+                <p style="margin-top: 1rem;">Aplicaràs tot el que has après per crear un sistema complet de gestió de comandes que podries utilitzar realment en una impremta.</p>
+
+                <div class="project-requirements">
+                    <h4>📋 Requisits del Projecte</h4>
+                    <p><strong>Crea un sistema amb les següents classes i funcionalitats:</strong></p>
+                    
+                    <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li style="margin-bottom: 1.5rem;">
+                            <strong>Classe <code>Client</code></strong>
+                            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                                <li>Atributs: nom, NIF, email, telèfon, adreça</li>
+                                <li>Mètode per crear una nova comanda</li>
+                                <li>Mètode per veure l'historial de comandes</li>
+                                <li>Mètode per calcular el total gastat</li>
+                            </ul>
+                        </li>
+                        
+                        <li style="margin-bottom: 1.5rem;">
+                            <strong>Classe base <code>Producte</code> i subclasses</strong>
+                            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                                <li>Atributs comuns: codi, nom, preu_base</li>
+                                <li>Mètode <code>calcular_preu(quantitat)</code></li>
+                                <li>Crea almenys 3 subclasses: <code>Fullet</code>, <code>Targeta</code>, <code>Cartell</code></li>
+                                <li>Cada subclasse ha de tenir atributs específics i sobreescriure el càlcul de preu</li>
+                            </ul>
+                        </li>
+                        
+                        <li style="margin-bottom: 1.5rem;">
+                            <strong>Classe <code>Comanda</code></strong>
+                            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                                <li>Atributs: número, client, data, estat, línies de comanda</li>
+                                <li>Estats possibles: "Pendent", "En Producció", "Acabada", "Lliurada"</li>
+                                <li>Mètode per afegir línies (producte + quantitat)</li>
+                                <li>Mètode per canviar l'estat</li>
+                                <li>Mètode per calcular el total</li>
+                                <li>Mètode per generar una factura (text formatat)</li>
+                            </ul>
+                        </li>
+                        
+                        <li style="margin-bottom: 1.5rem;">
+                            <strong>Classe <code>Impremta</code> (sistema principal)</strong>
+                            <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                                <li>Gestiona el catàleg de productes</li>
+                                <li>Gestiona la llista de clients</li>
+                                <li>Crea i gestiona comandes</li>
+                                <li>Genera informes (comandes pendents, facturació total, etc.)</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="project-requirements">
+                    <h4>✅ Criteris d'Avaluació</h4>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Ús correcte de classes i objectes</li>
+                        <li>Implementació correcta de l'herència</li>
+                        <li>Encapsulació adequada (atributs privats on calgui)</li>
+                        <li>Mètodes especials implementats (<code>__init__</code>, <code>__str__</code>, <code>__len__</code>)</li>
+                        <li>Validació d'entrades (quantitats positives, estats vàlids, etc.)</li>
+                        <li>Codi net i ben comentat</li>
+                        <li>Funcionalitat completa i sense errors</li>
+                    </ul>
+                </div>
+
+                <div class="project-requirements">
+                    <h4>🌟 Extensions Opcionals (per anar més enllà)</h4>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Afegeix descomptes per volum o per client VIP</li>
+                        <li>Implementa un sistema de dates de lliurament i avisos</li>
+                        <li>Crea un mètode per guardar i carregar dades (fitxers JSON)</li>
+                        <li>Afegeix una classe <code>Factura</code> que generi PDF (amb reportlab)</li>
+                        <li>Implementa un menú interactiu per consola per gestionar el sistema</li>
+                    </ul>
+                </div>
+
+                <h4 style="color: white; margin-top: 2rem;">💾 Plantilla per Començar</h4>
+                <p style="margin-top: 0.5rem;">Descarrega o copia aquesta plantilla per començar el projecte:</p>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>plantilla_projecte.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar Plantilla</button>
+                </div>
+                <pre><code class="language-python">"""
+PROJECTE: Sistema de Gestió de Comandes per a Impremta
+Autor: [El teu nom]
+Data: [Data actual]
+Mòdul: 1.1 - Programació Orientada a Objectes
+"""
+
+from datetime import datetime
+
+# ==================== CLASSE CLIENT ====================
+class Client:
+    """Representa un client de la impremta"""
+    
+    def __init__(self, nom, nif, email, telefon, adreca):
+        # TODO: Implementa els atributs
+        pass
+    
+    def crear_comanda(self, numero):
+        """Crea una nova comanda per aquest client"""
+        # TODO: Implementa
+        pass
+    
+    def historial_comandes(self):
+        """Retorna l'historial de comandes del client"""
+        # TODO: Implementa
+        pass
+    
+    def total_gastat(self):
+        """Calcula el total gastat pel client"""
+        # TODO: Implementa
+        pass
+    
+    def __str__(self):
+        # TODO: Implementa
+        pass
+
+
+# ==================== PRODUCTES ====================
+class Producte:
+    """Classe base per a tots els productes"""
+    
+    def __init__(self, codi, nom, preu_base):
+        # TODO: Implementa
+        pass
+    
+    def calcular_preu(self, quantitat):
+        """Càlcul bàsic del preu"""
+        # TODO: Implementa
+        pass
+    
+    def __str__(self):
+        # TODO: Implementa
+        pass
+
+
+class Fullet(Producte):
+    """Fullet amb característiques específiques"""
+    
+    def __init__(self, codi, nom, preu_base, num_pagines, enquadernacio):
+        # TODO: Crida a super().__init__ i afegeix atributs específics
+        pass
+    
+    def calcular_preu(self, quantitat):
+        """Sobreescriu el càlcul de preu amb lògica específica"""
+        # TODO: Implementa amb cost per pàgines i enquadernació
+        pass
+
+
+class Targeta(Producte):
+    """Targeta de visita"""
+    
+    def __init__(self, codi, nom, preu_base, acabat, gramatge):
+        # TODO: Implementa
+        pass
+    
+    def calcular_preu(self, quantitat):
+        # TODO: Implementa amb cost per acabat
+        pass
+
+
+class Cartell(Producte):
+    """Cartells i pòsters"""
+    
+    def __init__(self, codi, nom, preu_base, mida, tipus_paper):
+        # TODO: Implementa
+        pass
+    
+    def calcular_preu(self, quantitat):
+        # TODO: Implementa amb descomptes per volum
+        pass
+
+
+# ==================== COMANDA ====================
+class Comanda:
+    """Comanda d'impressió"""
+    
+    estats_valids = ["Pendent", "En Producció", "Acabada", "Lliurada"]
+    
+    def __init__(self, numero, client):
+        # TODO: Implementa amb data actual, estat inicial, línies buides
+        pass
+    
+    def afegir_linia(self, producte, quantitat):
+        """Afegeix una línia a la comanda"""
+        # TODO: Valida quantitat i afegeix a la llista de línies
+        pass
+    
+    def canviar_estat(self, nou_estat):
+        """Canvia l'estat amb validació"""
+        # TODO: Verifica que l'estat sigui vàlid
+        pass
+    
+    def calcular_total(self):
+        """Calcula el preu total"""
+        # TODO: Suma els preus de totes les línies
+        pass
+    
+    def generar_factura(self):
+        """Genera una factura en format text"""
+        # TODO: Crea un text formatat amb totes les dades
+        pass
+    
+    def __len__(self):
+        """Retorna el nombre de línies"""
+        # TODO: Implementa
+        pass
+    
+    def __str__(self):
+        # TODO: Implementa
+        pass
+
+
+# ==================== IMPREMTA (Sistema) ====================
+class Impremta:
+    """Sistema principal de gestió"""
+    
+    def __init__(self, nom):
+        self.nom = nom
+        self.cataleg = []
+        self.clients = []
+        self.comandes = []
+    
+    def afegir_producte_cataleg(self, producte):
+        """Afegeix un producte al catàleg"""
+        # TODO: Implementa
+        pass
+    
+    def registrar_client(self, client):
+        """Registra un nou client"""
+        # TODO: Implementa
+        pass
+    
+    def buscar_client(self, nif):
+        """Busca un client pel NIF"""
+        # TODO: Implementa
+        pass
+    
+    def crear_comanda(self, numero, client):
+        """Crea una nova comanda"""
+        # TODO: Implementa
+        pass
+    
+    def comandes_pendents(self):
+        """Llista les comandes pendents"""
+        # TODO: Filtra comandes per estat
+        pass
+    
+    def facturacio_total(self):
+        """Calcula la facturació total"""
+        # TODO: Suma els totals de totes les comandes
+        pass
+    
+    def informe_resum(self):
+        """Genera un informe resum del sistema"""
+        # TODO: Mostra estadístiques generals
+        pass
+
+
+# ==================== PROGRAMA PRINCIPAL ====================
+def main():
+    """Funció principal per provar el sistema"""
+    
+    # 1. Crear el sistema
+    impremta = Impremta("Impremta Digital BCN")
+    
+    # 2. Crear catàleg de productes
+    # TODO: Crea diversos productes de cada tipus
+    
+    # 3. Registrar clients
+    # TODO: Crea alguns clients de prova
+    
+    # 4. Crear comandes
+    # TODO: Crea comandes amb diversos productes
+    
+    # 5. Mostrar informes
+    # TODO: Mostra comandes pendents i facturació
+    
+    print("Sistema de gestió implementat correctament!")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+            </div>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <div class="info-box-title">📚 Recursos Addicionals</div>
+                <ul style="margin-top: 0.5rem;">
+                    <li><strong>Documentació Python POO:</strong> <a href="https://docs.python.org/3/tutorial/classes.html" target="_blank">docs.python.org/3/tutorial/classes.html</a></li>
+                    <li><strong>Real Python - OOP in Python:</strong> <a href="https://realpython.com/python3-object-oriented-programming/" target="_blank">realpython.com/python3-object-oriented-programming</a></li>
+                    <li><strong>Python OOP Exercises:</strong> <a href="https://pynative.com/python-object-oriented-programming-oop-exercise/" target="_blank">pynative.com/python-oop-exercise</a></li>
+                </ul>
+            </div>
+
+            <div class="info-box success" style="margin-top: 2rem;">
+                <div class="info-box-title">✅ Lliurament del Projecte</div>
+                <p>Quan hagis completat el projecte:</p>
+                <ol style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>Assegura't que el codi s'executa sense errors</li>
+                    <li>Afegeix comentaris explicatius</li>
+                    <li>Prova totes les funcionalitats</li>
+                    <li>Crea exemples d'ús al <code>main()</code></li>
+                    <li>Documenta qualsevol extensió opcional que hagis implementat</li>
+                </ol>
+                <p style="margin-top: 1rem;"><strong>Temps estimat:</strong> 4-6 hores</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--color-primary); color: white; padding: 3rem 0; text-align: center;">
+        <div class="container">
+            <p style="margin: 0;"><strong>Mòdul 1.1: Programació Orientada a Objectes</strong></p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Curs Python per a Professionals - Bloc 1: Fonaments Estructurals</p>
+        </div>
+    </footer>
+
+    <script>
+        // Highlight.js initialization
+        hljs.highlightAll();
+
+        // Copy code functionality
+        function copyCode(button) {
+            const codeBlock = button.closest('.code-container').querySelector('code');
+            const text = codeBlock.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.textContent;
+                button.textContent = '✓ Copiat!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Interactive examples
+        function runExample1() {
+            const output = document.getElementById('output1');
+            output.textContent = `==================================================
+COMANDA C-2025-001
+==================================================
+Client: Impremta Ràpida SL
+Data: 29/03/2026 10:30
+Estat: En Producció
+
+Producte                       Quant.     Preu
+--------------------------------------------------
+Fullet A5 Color                5000       1750.00€
+Targeta Visita 85x55           500          30.00€
+Cartell A3                     25           62.50€
+--------------------------------------------------
+                         TOTAL       1842.50€
+==================================================
+
+📊 Estadístiques de Impremta Ràpida SL
+   Comandes realitzades: 1
+   Total gastat: 1842.50€`;
+            output.classList.add('show');
+            updateProgress(40);
+        }
+
+        function runExample2() {
+            const output = document.getElementById('output2');
+            output.textContent = `======================================================================
+CATÀLEG DE PRODUCTES
+======================================================================
+
+Fullet Catàleg Corporatiu: 24 pàg., enquadernació grapat, impressió color
+  Preu 100 unitats: 132.00€ (1.3200€/u)
+  Preu 1000 unitats: 1320.00€ (1.3200€/u)
+
+Fullet Revista: 48 pàg., enquadernació encolat, impressió color
+  Preu 100 unitats: 229.00€ (2.2900€/u)
+  Preu 1000 unitats: 2290.00€ (2.2900€/u)
+
+Targeta Targeta Premium: 85x55mm, 350g, acabat plastificat
+  Preu 100 unitats: 10.40€ (0.1040€/u)
+  Preu 1000 unitats: 104.00€ (0.1040€/u)
+
+Targeta Targeta Bàsica: 85x55mm, 300g, acabat sense
+  Preu 100 unitats: 5.00€ (0.0500€/u)
+  Preu 1000 unitats: 50.00€ (0.0500€/u)
+
+Cartell Pòster A3: mida A3, paper fotogràfic, acabat brillant
+  Preu 100 unitats: 445.50€ (4.4550€/u)
+  Preu 1000 unitats: 4455.00€ (4.4550€/u)
+
+Cartell Lona Exterior: mida A1, paper lona, acabat mate
+  Preu 100 unitats: 2550.00€ (25.5000€/u)
+  Preu 1000 unitats: 25500.00€ (25.5000€/u)
+
+======================================================================
+PRESSUPOST PER CLIENT
+======================================================================
+Catàleg Corporatiu x5000: 6600.00€
+Targeta Premium x500: 52.00€
+Pòster A3 x50: 262.50€
+
+                                   TOTAL 6914.50€`;
+            output.classList.add('show');
+            updateProgress(60);
+        }
+
+        // Quiz functionality
+        let selectedAnswers = {};
+        let correctAnswers = 0;
+
+        function selectOption(element, questionId, option) {
+            // Deselect all options in this question
+            const question = document.getElementById(questionId);
+            question.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Select this option
+            element.classList.add('selected');
+            selectedAnswers[questionId] = option;
+        }
+
+        function checkAnswer(questionId, correctOption) {
+            const selectedOption = selectedAnswers[questionId];
+            const question = document.getElementById(questionId);
+            const feedback = document.getElementById(`feedback-${questionId}`);
+            const options = question.querySelectorAll('.option');
+            
+            if (!selectedOption) {
+                feedback.textContent = '⚠️ Si us plau, selecciona una resposta abans de comprovar.';
+                feedback.className = 'feedback show incorrect';
+                return;
+            }
+            
+            // Mark correct/incorrect
+            options.forEach(opt => {
+                const optionLetter = opt.querySelector('.option-letter').textContent.replace(')', '').toLowerCase();
+                if (optionLetter === correctOption) {
+                    opt.classList.add('correct');
+                } else if (optionLetter === selectedOption) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            // Show feedback
+            if (selectedOption === correctOption) {
+                feedback.textContent = '✅ Correcte! Excel·lent comprensió del concepte.';
+                feedback.className = 'feedback show correct';
+                if (!question.dataset.answered) {
+                    correctAnswers++;
+                    question.dataset.answered = 'true';
+                }
+            } else {
+                feedback.textContent = '❌ Incorrecte. Revisa la teoria i torna-ho a intentar.';
+                feedback.className = 'feedback show incorrect';
+            }
+            
+            // Disable button after answering
+            question.querySelector('.check-answer-btn').disabled = true;
+            question.querySelector('.check-answer-btn').style.opacity = '0.5';
+            
+            // Check if all questions answered
+            checkQuizCompletion();
+        }
+
+        function checkQuizCompletion() {
+            const totalQuestions = 6;
+            const answeredQuestions = document.querySelectorAll('.question[data-answered="true"]').length;
+            
+            if (answeredQuestions === totalQuestions) {
+                const score = (correctAnswers / totalQuestions * 100).toFixed(0);
+                document.getElementById('quizComplete').style.display = 'block';
+                document.getElementById('quizScore').textContent = 
+                    `Has completat el qüestionari amb una puntuació de ${correctAnswers}/${totalQuestions} (${score}%). ` +
+                    (score >= 70 ? '¡Excel·lent! Pots continuar amb confiança.' : 'Et recomanem revisar els conceptes abans de continuar.');
+                updateProgress(80);
+            }
+        }
+
+        // Progress tracking
+        let currentProgress = 0;
+
+        function updateProgress(value) {
+            if (value > currentProgress) {
+                currentProgress = value;
+                document.getElementById('moduleProgress').style.width = value + '%';
+                document.getElementById('progressText').textContent = value + '% completat';
+            }
+        }
+
+        // Navigation active state
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Initial progress
+            updateProgress(0);
+        });
+    </script>
+</body>
+</html>

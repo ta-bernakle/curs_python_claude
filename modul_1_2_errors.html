@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 1.2: Gestió Avançada d'Errors i Excepcions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <style>
+        :root {
+            --color-primary: #1a1a2e;
+            --color-secondary: #16213e;
+            --color-accent: #0f3460;
+            --color-highlight: #e94560;
+            --color-success: #2ecc71;
+            --color-warning: #f39c12;
+            --color-info: #3498db;
+            --color-text: #2d3436;
+            --color-text-light: #636e72;
+            --color-bg: #f8f9fa;
+            --color-bg-alt: #ffffff;
+            --color-border: #e1e8ed;
+            --color-code-bg: #282c34;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Crimson Pro', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--color-text);
+            background: var(--color-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 3rem 0 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.02) 10px, rgba(255,255,255,0.02) 20px);
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .breadcrumb {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .module-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 2px solid var(--color-border);
+            padding: 1rem 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-highlight);
+            transition: width 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--color-primary);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        main {
+            background: white;
+            margin: 3rem auto;
+            max-width: 1200px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        section {
+            padding: 4rem 3rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--color-highlight);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+        }
+
+        strong {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #667eea11 0%, #764ba211 100%);
+            border-left: 4px solid var(--color-info);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-box.success {
+            background: linear-gradient(135deg, #2ecc7111 0%, #27ae6011 100%);
+            border-left-color: var(--color-success);
+        }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, #f39c1211 0%, #e67e2211 100%);
+            border-left-color: var(--color-warning);
+        }
+
+        .info-box.highlight {
+            background: linear-gradient(135deg, #e9456011 0%, #ff6b8111 100%);
+            border-left-color: var(--color-highlight);
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .code-container {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .code-header {
+            background: var(--color-primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px 6px 0 0;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        pre {
+            margin: 0;
+            border-radius: 0 0 6px 6px;
+            overflow-x: auto;
+        }
+
+        pre code {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            background: var(--color-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            color: var(--color-accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        th {
+            background: var(--color-primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        tr:hover {
+            background: var(--color-bg);
+        }
+
+        .question {
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-number {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--color-highlight);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .options {
+            list-style: none;
+            margin: 0;
+        }
+
+        .option {
+            background: var(--color-bg);
+            border: 2px solid var(--color-border);
+            border-radius: 6px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option:hover {
+            border-color: var(--color-accent);
+            background: white;
+        }
+
+        .option.selected {
+            border-color: var(--color-info);
+            background: #3498db11;
+        }
+
+        .option.correct {
+            border-color: var(--color-success);
+            background: #2ecc7111;
+        }
+
+        .option.incorrect {
+            border-color: var(--color-highlight);
+            background: #e9456011;
+        }
+
+        .option-letter {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--color-text-light);
+            min-width: 30px;
+        }
+
+        .check-answer-btn {
+            background: var(--color-success);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .check-answer-btn:hover {
+            background: #27ae60;
+        }
+
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #2ecc7111;
+            border: 1px solid var(--color-success);
+            color: var(--color-success);
+        }
+
+        .feedback.incorrect {
+            background: #e9456011;
+            border: 1px solid var(--color-highlight);
+            color: var(--color-highlight);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            section { padding: 2rem 1.5rem; }
+            .container { padding: 0 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="#">Curs Python</a> / <a href="#">Bloc 1: Fonaments</a> / <span>Mòdul 1.2</span>
+            </div>
+            <h1>Gestió Avançada d'Errors i Excepcions</h1>
+            <div class="module-meta">
+                <div>⏱️ 6-8 hores</div>
+                <div>📚 Nivell: Fonamental</div>
+                <div>🎯 Robustesa i Fiabilitat</div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#objectius">Objectius</a></li>
+                <li><a href="#teoria">Teoria</a></li>
+                <li><a href="#exemples">Exemples</a></li>
+                <li><a href="#quiz">Qüestionari</a></li>
+                <li><a href="#projecte">Projecte</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="objectius">
+            <h2>Objectius d'Aprenentatge</h2>
+            <ul>
+                <li>Comprendre la jerarquia d'excepcions de Python</li>
+                <li>Implementar gestió d'errors professional amb try-except-else-finally</li>
+                <li>Crear excepcions personalitzades per la teva aplicació</li>
+                <li>Utilitzar logging per registrar errors i esdeveniments</li>
+                <li>Aplicar tècniques de debugging efectives</li>
+                <li>Validar dades amb asserts i context managers</li>
+            </ul>
+        </section>
+
+        <section id="teoria">
+            <h2>📖 Teoria</h2>
+
+            <h3>1. Per què és Important la Gestió d'Errors?</h3>
+            <p>En una impremta, si una màquina falla, no vols que tot el sistema es detingui. Vols:</p>
+            <ul>
+                <li>Detectar el problema immediatament</li>
+                <li>Registrar què ha passat i quan</li>
+                <li>Informar l'operador de manera clara</li>
+                <li>Continuar amb altres tasques si és possible</li>
+                <li>Recuperar-te de l'error sense perdre dades</li>
+            </ul>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ Error vs Excepció</div>
+                <p><strong>Error:</strong> Problema en el codi que impedeix l'execució (sintaxi, lògica)</p>
+                <p><strong>Excepció:</strong> Situació excepcional durant l'execució que es pot gestionar</p>
+            </div>
+
+            <h3>2. Estructura try-except-else-finally</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Estructura completa</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">try:
+    # Codi que pot fallar
+    resultat = operacio_perillosa()
+except TipusExcepcio1 as e:
+    # Gestiona aquest tipus específic
+    print(f"Error tipus 1: {e}")
+except TipusExcepcio2 as e:
+    # Gestiona un altre tipus
+    print(f"Error tipus 2: {e}")
+except Exception as e:
+    # Captura qualsevol altra excepció
+    print(f"Error inesperat: {e}")
+else:
+    # S'executa NOMÉS si NO hi ha hagut cap excepció
+    print("Tot ha anat bé!")
+finally:
+    # S'executa SEMPRE, hi hagi error o no
+    # Ideal per tancar fitxers, connexions, etc.
+    netejar_recursos()</code></pre>
+            </div>
+
+            <h4>Exemple Real: Càlcul de Pressupost</h4>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>calcular_pressupost.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">def calcular_preu_unitari(preu_total, quantitat):
+    """Calcula el preu per unitat amb gestió d'errors"""
+    try:
+        preu_unitari = preu_total / quantitat
+    except ZeroDivisionError:
+        print("⚠️ Error: La quantitat no pot ser zero")
+        return None
+    except TypeError:
+        print("⚠️ Error: Els valors han de ser números")
+        return None
+    else:
+        print("✓ Càlcul realitzat correctament")
+        return preu_unitari
+    finally:
+        print("📊 Operació de càlcul finalitzada")
+
+# Proves
+print("\n=== Prova 1: Tot correcte ===")
+preu = calcular_preu_unitari(1000, 500)
+print(f"Preu unitari: {preu}€\n")
+
+print("=== Prova 2: Divisió per zero ===")
+preu = calcular_preu_unitari(1000, 0)
+print(f"Preu unitari: {preu}\n")
+
+print("=== Prova 3: Tipus incorrecte ===")
+preu = calcular_preu_unitari(1000, "cinc-cents")
+print(f"Preu unitari: {preu}")</code></pre>
+            </div>
+
+            <h3>3. Excepcions Personalitzades</h3>
+            <p>Crea les teves pròpies excepcions per fer el codi més expressiu i mantenible.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>excepcions_impremta.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">class ErrorImpremta(Exception):
+    """Excepció base per errors de la impremta"""
+    pass
+
+class EstocInsuficient(ErrorImpremta):
+    """Es llança quan no hi ha prou estoc de material"""
+    def __init__(self, producte, disponible, necessari):
+        self.producte = producte
+        self.disponible = disponible
+        self.necessari = necessari
+        super().__init__(
+            f"Estoc insuficient de {producte}: "
+            f"disponible {disponible}, necessari {necessari}"
+        )
+
+class CapacitatSuperada(ErrorImpremta):
+    """Es llança quan una comanda supera la capacitat de producció"""
+    def __init__(self, quantitat_maxima, quantitat_sol·licitada):
+        self.quantitat_maxima = quantitat_maxima
+        self.quantitat_sol·licitada = quantitat_sol·licitada
+        super().__init__(
+            f"Capacitat superada: màxim {quantitat_maxima}, "
+            f"sol·licitat {quantitat_sol·licitada}"
+        )
+
+class FormatArxiuInvalid(ErrorImpremta):
+    """Es llança quan l'arxiu no té el format correcte"""
+    pass
+
+# Ús de les excepcions personalitzades
+class GestorEstoc:
+    def __init__(self):
+        self.estoc = {
+            'paper_a4': 10000,
+            'tinta_negra': 50,
+            'tinta_color': 30
+        }
+    
+    def verificar_estoc(self, material, quantitat):
+        if material not in self.estoc:
+            raise ErrorImpremta(f"Material desconegut: {material}")
+        
+        disponible = self.estoc[material]
+        if disponible < quantitat:
+            raise EstocInsuficient(material, disponible, quantitat)
+        
+        return True
+    
+    def consumir_material(self, material, quantitat):
+        try:
+            self.verificar_estoc(material, quantitat)
+            self.estoc[material] -= quantitat
+            print(f"✓ Consumits {quantitat} de {material}")
+            print(f"  Resta: {self.estoc[material]}")
+        except EstocInsuficient as e:
+            print(f"✗ {e}")
+            print(f"  Acció: Contactar proveïdor de {e.producte}")
+        except ErrorImpremta as e:
+            print(f"✗ Error general: {e}")
+
+# Exemple d'ús
+gestor = GestorEstoc()
+print("=== Intent 1: Consum normal ===")
+gestor.consumir_material('paper_a4', 5000)
+
+print("\n=== Intent 2: Estoc insuficient ===")
+gestor.consumir_material('paper_a4', 7000)
+
+print("\n=== Intent 3: Material inexistent ===")
+gestor.consumir_material('paper_a3', 1000)</code></pre>
+            </div>
+
+            <h3>4. Logging Professional</h3>
+            <p>El logging és essencial per depurar problemes en producció. Mai utilitzis només <code>print()</code>!</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>sistema_logging.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import logging
+from datetime import datetime
+
+# Configuració del logger
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('impremta.log'),
+        logging.StreamHandler()  # També mostra per consola
+    ]
+)
+
+logger = logging.getLogger('Impremta')
+
+class SistemaComandes:
+    def __init__(self):
+        self.comandes = []
+        logger.info("Sistema de comandes inicialitzat")
+    
+    def crear_comanda(self, numero, client, productes):
+        """Crea una nova comanda amb logging complet"""
+        logger.info(f"Creant comanda {numero} per {client}")
+        
+        try:
+            # Validacions
+            if not numero:
+                raise ValueError("El número de comanda no pot estar buit")
+            
+            if not productes:
+                logger.warning(f"Comanda {numero} creada sense productes")
+            
+            comanda = {
+                'numero': numero,
+                'client': client,
+                'productes': productes,
+                'data': datetime.now()
+            }
+            
+            self.comandes.append(comanda)
+            logger.info(f"✓ Comanda {numero} creada correctament")
+            logger.debug(f"Detalls: {comanda}")
+            
+            return comanda
+            
+        except ValueError as e:
+            logger.error(f"✗ Error de validació: {e}")
+            raise
+        except Exception as e:
+            logger.critical(f"✗ Error crític inesperat: {e}", exc_info=True)
+            raise
+    
+    def processar_comanda(self, numero):
+        """Processa una comanda amb gestió completa d'errors"""
+        logger.info(f"Processant comanda {numero}")
+        
+        try:
+            comanda = self._buscar_comanda(numero)
+            
+            if not comanda:
+                logger.warning(f"Comanda {numero} no trobada")
+                return False
+            
+            # Simulem processament
+            logger.info(f"Preparant productes de comanda {numero}")
+            logger.info(f"Enviant a producció comanda {numero}")
+            logger.info(f"✓ Comanda {numero} processada")
+            
+            return True
+            
+        except Exception as e:
+            logger.error(f"Error processant comanda {numero}: {e}")
+            return False
+    
+    def _buscar_comanda(self, numero):
+        for comanda in self.comandes:
+            if comanda['numero'] == numero:
+                return comanda
+        return None
+
+# Exemple d'ús amb diferents nivells de log
+sistema = SistemaComandes()
+
+logger.debug("Iniciant proves del sistema")
+
+sistema.crear_comanda("C-001", "Client A", ["Fullets", "Targetes"])
+sistema.crear_comanda("C-002", "Client B", [])
+sistema.processar_comanda("C-001")
+sistema.processar_comanda("C-999")
+
+logger.info("Proves finalitzades")</code></pre>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">📝 Nivells de Logging</div>
+                <ul style="margin-top: 0.5rem;">
+                    <li><strong>DEBUG:</strong> Informació detallada per debugging</li>
+                    <li><strong>INFO:</strong> Confirmació que tot funciona com s'espera</li>
+                    <li><strong>WARNING:</strong> Alguna cosa inesperada, però l'app continua</li>
+                    <li><strong>ERROR:</strong> Error més greu, alguna funció ha fallat</li>
+                    <li><strong>CRITICAL:</strong> Error greu, l'aplicació pot no poder continuar</li>
+                </ul>
+            </div>
+
+            <h3>5. Context Managers (with statement)</h3>
+            <p>Els context managers garanteixen que els recursos es netegen adequadament, fins i tot si hi ha errors.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>context_managers.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import logging
+from datetime import datetime
+
+class RegistreOperacio:
+    """Context manager per registrar operacions"""
+    
+    def __init__(self, nom_operacio):
+        self.nom = nom_operacio
+        self.inici = None
+    
+    def __enter__(self):
+        self.inici = datetime.now()
+        print(f"[{self.inici.strftime('%H:%M:%S')}] Iniciant: {self.nom}")
+        return self
+    
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        final = datetime.now()
+        durada = (final - self.inici).total_seconds()
+        
+        if exc_type is None:
+            print(f"[{final.strftime('%H:%M:%S')}] ✓ {self.nom} completat en {durada:.2f}s")
+        else:
+            print(f"[{final.strftime('%H:%M:%S')}] ✗ {self.nom} ha fallat: {exc_val}")
+        
+        # Retornar False propaga l'excepció, True la suprimeix
+        return False
+
+# Exemple d'ús
+print("=== Operació exitosa ===")
+with RegistreOperacio("Càlcul de pressupost"):
+    import time
+    time.sleep(1)  # Simula processament
+    total = 1250.50
+    print(f"  Pressupost calculat: {total}€")
+
+print("\n=== Operació amb error ===")
+try:
+    with RegistreOperacio("Processament de comanda"):
+        import time
+        time.sleep(0.5)
+        raise ValueError("Dades de client invàlides")
+except ValueError as e:
+    print(f"  Captura externa: {e}")
+
+# Context manager per fitxers (ja inclòs en Python)
+print("\n=== Gestió segura de fitxers ===")
+try:
+    with open('comanda.txt', 'w') as f:
+        f.write("Comanda #C-001\n")
+        f.write("Client: Impremta Ràpida\n")
+        # Encara que falli aquí, el fitxer es tancarà
+    print("✓ Fitxer escrit i tancat correctament")
+except IOError as e:
+    print(f"✗ Error d'escriptura: {e}")</code></pre>
+            </div>
+        </section>
+
+        <section id="exemples">
+            <h2>💻 Exemple Pràctic Complet</h2>
+            
+            <h3>Sistema de Validació de Comandes</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>validador_comandes.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import logging
+from datetime import datetime, timedelta
+
+# Configurar logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    datefmt='%H:%M:%S'
+)
+logger = logging.getLogger(__name__)
+
+# Excepcions personalitzades
+class ErrorValidacio(Exception):
+    """Excepció base per errors de validació"""
+    pass
+
+class ClientInvalid(ErrorValidacio):
+    """Client amb dades incorrectes"""
+    pass
+
+class QuantitatInvalida(ErrorValidacio):
+    """Quantitat fora de límits"""
+    pass
+
+class DataLliuramentInvalida(ErrorValidacio):
+    """Data de lliurament no vàlida"""
+    pass
+
+class ValidadorComandes:
+    """Valida comandes abans de processar-les"""
+    
+    QUANTITAT_MINIMA = 50
+    QUANTITAT_MAXIMA = 100000
+    DIES_MINIM_LLIURAMENT = 2
+    
+    @staticmethod
+    def validar_client(nif, nom):
+        """Valida les dades del client"""
+        logger.debug(f"Validant client: {nom} ({nif})")
+        
+        if not nif or len(nif) < 9:
+            raise ClientInvalid(f"NIF invàlid: {nif}")
+        
+        if not nom or len(nom) < 3:
+            raise ClientInvalid(f"Nom de client invàlid: {nom}")
+        
+        logger.info(f"✓ Client vàlid: {nom}")
+        return True
+    
+    @staticmethod
+    def validar_quantitat(producte, quantitat):
+        """Valida que la quantitat estigui dins dels límits"""
+        logger.debug(f"Validant quantitat: {quantitat} de {producte}")
+        
+        if not isinstance(quantitat, (int, float)) or quantitat <= 0:
+            raise QuantitatInvalida(
+                f"La quantitat ha de ser un número positiu: {quantitat}"
+            )
+        
+        if quantitat < ValidadorComandes.QUANTITAT_MINIMA:
+            logger.warning(
+                f"Quantitat {quantitat} inferior al mínim "
+                f"{ValidadorComandes.QUANTITAT_MINIMA}"
+            )
+            raise QuantitatInvalida(
+                f"Quantitat mínima: {ValidadorComandes.QUANTITAT_MINIMA}"
+            )
+        
+        if quantitat > ValidadorComandes.QUANTITAT_MAXIMA:
+            raise QuantitatInvalida(
+                f"Quantitat màxima: {ValidadorComandes.QUANTITAT_MAXIMA}"
+            )
+        
+        logger.info(f"✓ Quantitat vàlida: {quantitat}")
+        return True
+    
+    @staticmethod
+    def validar_data_lliurament(data_str):
+        """Valida que la data de lliurament sigui acceptable"""
+        logger.debug(f"Validant data de lliurament: {data_str}")
+        
+        try:
+            data_lliurament = datetime.strptime(data_str, '%Y-%m-%d')
+        except ValueError:
+            raise DataLliuramentInvalida(
+                f"Format de data incorrecte: {data_str}. "
+                f"Utilitzar: YYYY-MM-DD"
+            )
+        
+        avui = datetime.now()
+        dies_fins_lliurament = (data_lliurament - avui).days
+        
+        if dies_fins_lliurament < ValidadorComandes.DIES_MINIM_LLIURAMENT:
+            raise DataLliuramentInvalida(
+                f"La data de lliurament ha de ser mínim "
+                f"{ValidadorComandes.DIES_MINIM_LLIURAMENT} dies des d'avui"
+            )
+        
+        if dies_fins_lliurament > 365:
+            logger.warning(f"Data de lliurament molt llunyana: {data_str}")
+        
+        logger.info(f"✓ Data vàlida: {data_str} ({dies_fins_lliurament} dies)")
+        return True
+    
+    @classmethod
+    def validar_comanda_completa(cls, comanda_data):
+        """Valida tots els aspectes d'una comanda"""
+        errors = []
+        
+        logger.info("=" * 50)
+        logger.info(f"Validant comanda {comanda_data.get('numero', 'SENSE NUMERO')}")
+        logger.info("=" * 50)
+        
+        try:
+            # Validar client
+            try:
+                cls.validar_client(
+                    comanda_data.get('client_nif'),
+                    comanda_data.get('client_nom')
+                )
+            except ClientInvalid as e:
+                errors.append(f"Client: {e}")
+            
+            # Validar productes i quantitats
+            productes = comanda_data.get('productes', [])
+            if not productes:
+                errors.append("La comanda no té productes")
+            else:
+                for idx, prod in enumerate(productes, 1):
+                    try:
+                        cls.validar_quantitat(
+                            prod.get('nom'),
+                            prod.get('quantitat')
+                        )
+                    except QuantitatInvalida as e:
+                        errors.append(f"Producte {idx}: {e}")
+            
+            # Validar data de lliurament
+            try:
+                cls.validar_data_lliurament(comanda_data.get('data_lliurament'))
+            except DataLliuramentInvalida as e:
+                errors.append(f"Data: {e}")
+            
+            # Resum
+            if errors:
+                logger.error(f"✗ Comanda invàlida amb {len(errors)} error(s)")
+                for error in errors:
+                    logger.error(f"  - {error}")
+                return False, errors
+            else:
+                logger.info("✓ Comanda vàlida i llesta per processar")
+                return True, []
+                
+        except Exception as e:
+            logger.critical(f"Error inesperat durant la validació: {e}")
+            return False, [f"Error crític: {e}"]
+
+# ===== PROVES DEL SISTEMA =====
+
+print("\n" + "=" * 70)
+print("PROVES DE VALIDACIÓ DE COMANDES")
+print("=" * 70 + "\n")
+
+# Prova 1: Comanda correcta
+print("PROVA 1: Comanda correcta")
+print("-" * 70)
+comanda_valida = {
+    'numero': 'C-001',
+    'client_nif': 'B12345678',
+    'client_nom': 'Impremta Ràpida SL',
+    'productes': [
+        {'nom': 'Fullets A5', 'quantitat': 5000},
+        {'nom': 'Targetes', 'quantitat': 500}
+    ],
+    'data_lliurament': '2025-04-15'
+}
+valid, errors = ValidadorComandes.validar_comanda_completa(comanda_valida)
+
+# Prova 2: Client invàlid
+print("\n\nPROVA 2: Client amb NIF invàlid")
+print("-" * 70)
+comanda_client_invalid = comanda_valida.copy()
+comanda_client_invalid['client_nif'] = 'B123'
+valid, errors = ValidadorComandes.validar_comanda_completa(comanda_client_invalid)
+
+# Prova 3: Quantitat incorrecta
+print("\n\nPROVA 3: Quantitat inferior al mínim")
+print("-" * 70)
+comanda_quantitat_invalid = comanda_valida.copy()
+comanda_quantitat_invalid['productes'] = [
+    {'nom': 'Fullets', 'quantitat': 25}
+]
+valid, errors = ValidadorComandes.validar_comanda_completa(comanda_quantitat_invalid)
+
+# Prova 4: Data incorrecta
+print("\n\nPROVA 4: Data de lliurament massa propera")
+print("-" * 70)
+comanda_data_invalid = comanda_valida.copy()
+comanda_data_invalid['data_lliurament'] = datetime.now().strftime('%Y-%m-%d')
+valid, errors = ValidadorComandes.validar_comanda_completa(comanda_data_invalid)
+
+print("\n" + "=" * 70)
+print("PROVES FINALITZADES")
+print("=" * 70)</code></pre>
+            </div>
+        </section>
+
+        <section id="quiz">
+            <h2>❓ Qüestionari</h2>
+
+            <div class="question">
+                <div class="question-number">PREGUNTA 1</div>
+                <div class="question-text">Quina és la diferència entre else i finally en un bloc try?</div>
+                <ul class="options">
+                    <li class="option" onclick="selectOption(this, 'q1', 'a')">
+                        <span class="option-letter">A)</span>
+                        <span>Són sinònims, fan el mateix</span>
+                    </li>
+                    <li class="option" onclick="selectOption(this, 'q1', 'b')">
+                        <span class="option-letter">B)</span>
+                        <span>else s'executa si NO hi ha error, finally s'executa SEMPRE</span>
+                    </li>
+                    <li class="option" onclick="selectOption(this, 'q1', 'c')">
+                        <span class="option-letter">C)</span>
+                        <span>else s'executa sempre, finally només si hi ha error</span>
+                    </li>
+                </ul>
+                <button class="check-answer-btn" onclick="checkAnswer('q1', 'b')">Comprovar</button>
+                <div class="feedback" id="feedback-q1"></div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">PREGUNTA 2</div>
+                <div class="question-text">Per què utilitzar logging en lloc de print()?</div>
+                <ul class="options">
+                    <li class="option" onclick="selectOption(this, 'q2', 'a')">
+                        <span class="option-letter">A)</span>
+                        <span>Permet nivells (INFO, ERROR...), guardar en fitxers i desactivar en producció</span>
+                    </li>
+                    <li class="option" onclick="selectOption(this, 'q2', 'b')">
+                        <span class="option-letter">B)</span>
+                        <span>És més ràpid que print()</span>
+                    </li>
+                    <li class="option" onclick="selectOption(this, 'q2', 'c')">
+                        <span class="option-letter">C)</span>
+                        <span>No hi ha diferència real</span>
+                    </li>
+                </ul>
+                <button class="check-answer-btn" onclick="checkAnswer('q2', 'a')">Comprovar</button>
+                <div class="feedback" id="feedback-q2"></div>
+            </div>
+
+            <div class="question">
+                <div class="question-number">PREGUNTA 3</div>
+                <div class="question-text">Quan és útil crear excepcions personalitzades?</div>
+                <ul class="options">
+                    <li class="option" onclick="selectOption(this, 'q3', 'a')">
+                        <span class="option-letter">A)</span>
+                        <span>Sempre, en tots els programes</span>
+                    </li>
+                    <li class="option" onclick="selectOption(this, 'q3', 'b')">
+                        <span class="option-letter">B)</span>
+                        <span>Quan vols representar errors específics del teu domini</span>
+                    </li>
+                    <li class="option" onclick="selectOption(this, 'q3', 'c')">
+                        <span class="option-letter">C)</span>
+                        <span>Només en programes molt grans</span>
+                    </li>
+                </ul>
+                <button class="check-answer-btn" onclick="checkAnswer('q3', 'b')">Comprovar</button>
+                <div class="feedback" id="feedback-q3"></div>
+            </div>
+        </section>
+
+        <section id="projecte">
+            <h2>🎯 Projecte Pràctic</h2>
+            
+            <div class="info-box highlight">
+                <div class="info-box-title">Sistema de Validació i Logging per a l'Aplicació d'Impremta</div>
+                <p>Amplia el projecte del Mòdul 1.1 afegint gestió professional d'errors.</p>
+            </div>
+
+            <h3>Requisits</h3>
+            <ol>
+                <li><strong>Excepcions personalitzades</strong> per errors comuns</li>
+                <li><strong>Validació robusta</strong> de totes les entrades</li>
+                <li><strong>Sistema de logging</strong> configurat adequadament</li>
+                <li><strong>Context managers</strong> per operacions crítiques</li>
+                <li><strong>Gestió d'errors</strong> en tots els mètodes públics</li>
+            </ol>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>plantilla_projecte_1_2.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">"""
+PROJECTE 1.2: Sistema de Validació i Logging
+Amplia el projecte 1.1 amb gestió d'errors professional
+"""
+
+import logging
+from datetime import datetime
+
+# Configura el logging
+# TODO: Implementa configuració completa amb fitxer i consola
+
+# Defineix excepcions personalitzades
+class ErrorImpremta(Exception):
+    """Excepció base"""
+    pass
+
+class ComandaInvalida(ErrorImpremta):
+    """TODO: Implementa"""
+    pass
+
+class EstocInsuficient(ErrorImpremta):
+    """TODO: Implementa"""
+    pass
+
+# Afegeix validació a les classes existents del Mòdul 1.1
+# TODO: Implementa el sistema complet
+
+if __name__ == "__main__":
+    # Proves del sistema amb gestió d'errors
+    pass</code></pre>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        hljs.highlightAll();
+
+        function copyCode(btn) {
+            const code = btn.closest('.code-container').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = '✓ Copiat!';
+                setTimeout(() => btn.textContent = 'Copiar', 2000);
+            });
+        }
+
+        let selectedAnswers = {};
+
+        function selectOption(elem, qId, opt) {
+            document.querySelectorAll(`#${qId} .option`).forEach(o => o.classList.remove('selected'));
+            elem.classList.add('selected');
+            selectedAnswers[qId] = opt;
+        }
+
+        function checkAnswer(qId, correct) {
+            const selected = selectedAnswers[qId];
+            const feedback = document.getElementById(`feedback-${qId}`);
+            const options = document.querySelectorAll(`#${qId} .option`);
+            
+            options.forEach(opt => {
+                const letter = opt.querySelector('.option-letter').textContent.replace(')', '').toLowerCase();
+                if (letter === correct) opt.classList.add('correct');
+                else if (letter === selected) opt.classList.add('incorrect');
+            });
+            
+            if (selected === correct) {
+                feedback.textContent = '✅ Correcte!';
+                feedback.className = 'feedback show correct';
+            } else {
+                feedback.textContent = '❌ Incorrecte. Revisa la teoria.';
+                feedback.className = 'feedback show incorrect';
+            }
+        }
+    </script>
+</body>
+</html>

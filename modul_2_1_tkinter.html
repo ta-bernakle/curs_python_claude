@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 2.1: Introducció a GUI amb Tkinter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root {
+            --color-primary: #1a1a2e;
+            --color-accent: #0f3460;
+            --color-highlight: #e94560;
+            --color-success: #2ecc71;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Crimson Pro', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); font-size: 18px; line-height: 1.7; color: #2d3436; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        header { background: linear-gradient(135deg, #8e44ad 0%, #3498db 100%); color: white; padding: 3rem 0 2rem; }
+        h1 { font-family: var(--font-display); font-size: 3rem; font-weight: 900; margin-bottom: 1rem; }
+        h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 2rem; color: var(--color-primary); position: relative; display: inline-block; }
+        h2::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 60px; height: 4px; background: var(--color-highlight); }
+        h3 { font-family: var(--font-display); font-size: 1.8rem; margin: 2.5rem 0 1rem; color: #16213e; }
+        h4 { font-size: 1.3rem; font-weight: 600; margin: 1.5rem 0 0.75rem; color: #8e44ad; }
+        main { background: white; margin: 3rem auto; max-width: 1200px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        section { padding: 4rem 3rem; border-bottom: 1px solid #e1e8ed; }
+        section:last-child { border-bottom: none; }
+        .code-container { position: relative; margin: 2rem 0; }
+        .code-header { background: var(--color-primary); color: white; padding: 0.75rem 1.5rem; border-radius: 6px 6px 0 0; font-family: var(--font-mono); font-size: 0.85rem; display: flex; justify-content: space-between; }
+        .copy-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 0.75rem; }
+        pre { margin: 0; border-radius: 0 0 6px 6px; overflow-x: auto; }
+        code { font-family: var(--font-mono); }
+        .info-box { background: linear-gradient(135deg, #667eea11 0%, #764ba211 100%); border-left: 4px solid #3498db; padding: 1.5rem; margin: 2rem 0; border-radius: 0 6px 6px 0; }
+        .info-box.warning { border-left-color: #f39c12; background: linear-gradient(135deg, #f39c1211 0%, #e67e2211 100%); }
+        .info-box.success { border-left-color: #2ecc71; background: linear-gradient(135deg, #2ecc7111 0%, #27ae6011 100%); }
+        .info-box-title { font-weight: 700; color: var(--color-primary); margin-bottom: 0.75rem; font-size: 1.1rem; }
+        ul, ol { margin-left: 2rem; margin-bottom: 1.5rem; }
+        li { margin-bottom: 0.75rem; }
+        table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+        th { background: #8e44ad; color: white; padding: 1rem; text-align: left; }
+        td { padding: 1rem; border-bottom: 1px solid #e1e8ed; }
+        tr:hover { background: #f8f9fa; }
+        .widget-preview { background: #f8f9fa; border: 2px solid #e1e8ed; border-radius: 8px; padding: 2rem; margin: 2rem 0; text-align: center; }
+        .widget-preview img { max-width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } section { padding: 2rem 1.5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 1rem; opacity: 0.8;">
+                <a href="#" style="color: white; text-decoration: none;">Curs Python</a> / 
+                <a href="#" style="color: white; text-decoration: none;">Bloc 2: Aplicacions</a> / 
+                <span>Mòdul 2.1</span>
+            </div>
+            <h1>Introducció a GUI amb Tkinter</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1.5rem; font-size: 0.95rem;">
+                <div>⏱️ 8-10 hores</div>
+                <div>📚 Nivell: Intermedi</div>
+                <div>🖥️ Aplicacions d'Escriptori</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>📖 Introducció a Tkinter</h2>
+            
+            <p>Tkinter és la llibreria estàndard de Python per crear interfícies gràfiques (GUI). Està inclosa amb Python, així que no necessites instal·lar res addicional!</p>
+
+            <div class="info-box">
+                <div class="info-box-title">🎯 Per què Tkinter?</div>
+                <ul style="margin-top: 0.5rem;">
+                    <li><strong>Inclòs amb Python:</strong> No cal instal·lar res extra</li>
+                    <li><strong>Multiplataforma:</strong> Funciona a Windows, Mac i Linux</li>
+                    <li><strong>Senzill d'aprendre:</strong> API intuïtiva i ben documentada</li>
+                    <li><strong>Potent:</strong> Suficient per a aplicacions professionals</li>
+                </ul>
+            </div>
+
+            <h3>1. Primera Finestra</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>01_primera_finestra.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+# Crear la finestra principal
+finestra = tk.Tk()
+finestra.title("La Meva Primera App")
+finestra.geometry("400x300")  # Amplada x Alçada
+
+# Executar el bucle d'esdeveniments
+finestra.mainloop()
+
+# NOTA: La finestra apareixerà buida però funcional
+# mainloop() manté la finestra oberta i escolta esdeveniments</code></pre>
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ Important sobre mainloop()</div>
+                <p><code>mainloop()</code> ha de ser sempre l'última línia del teu programa. Crea un bucle infinit que manté la finestra oberta i escolta esdeveniments (clics, teclat, etc.).</p>
+            </div>
+
+            <h3>2. Widgets Bàsics</h3>
+            <p>Els widgets són els components visuals (botons, etiquetes, camps de text...).</p>
+
+            <h4>Label (Etiqueta)</h4>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>02_label.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+finestra = tk.Tk()
+finestra.title("Calculadora de Pressupostos")
+finestra.geometry("500x400")
+
+# Crear etiquetes
+titol = tk.Label(
+    finestra,
+    text="Calculadora de Pressupostos d'Impremta",
+    font=("Arial", 16, "bold"),
+    fg="#2c3e50",  # Color del text
+    bg="#ecf0f1",  # Color de fons
+    pady=20        # Padding vertical
+)
+titol.pack()  # Afegir a la finestra
+
+subtitol = tk.Label(
+    finestra,
+    text="Calcula el preu dels teus productes",
+    font=("Arial", 10),
+    fg="#7f8c8d"
+)
+subtitol.pack()
+
+finestra.mainloop()</code></pre>
+            </div>
+
+            <h4>Button (Botó)</h4>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>03_button.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+def al_fer_clic():
+    """Funció que s'executa quan es clica el botó"""
+    print("Botó clicat!")
+    etiqueta.config(text="Has clicat el botó!")
+
+finestra = tk.Tk()
+finestra.title("Exemple de Botó")
+finestra.geometry("400x200")
+
+etiqueta = tk.Label(finestra, text="Clica el botó", font=("Arial", 12))
+etiqueta.pack(pady=20)
+
+# Crear botó amb esdeveniment
+boto = tk.Button(
+    finestra,
+    text="Calcular Preu",
+    command=al_fer_clic,  # Funció a executar
+    bg="#3498db",
+    fg="white",
+    font=("Arial", 12, "bold"),
+    padx=20,
+    pady=10,
+    cursor="hand2"  # Cursor de mà
+)
+boto.pack(pady=10)
+
+finestra.mainloop()</code></pre>
+            </div>
+
+            <h4>Entry (Camp de Text)</h4>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>04_entry.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+def obtenir_valor():
+    """Obté el valor del camp de text"""
+    quantitat = entry_quantitat.get()
+    preu = entry_preu.get()
+    
+    try:
+        total = float(quantitat) * float(preu)
+        resultat.config(text=f"Total: {total:.2f}€")
+    except ValueError:
+        resultat.config(text="Error: Introdueix números vàlids")
+
+finestra = tk.Tk()
+finestra.title("Calculadora Simple")
+finestra.geometry("400x300")
+
+# Etiqueta i camp per quantitat
+tk.Label(finestra, text="Quantitat:", font=("Arial", 11)).pack(pady=5)
+entry_quantitat = tk.Entry(finestra, font=("Arial", 11), width=20)
+entry_quantitat.pack(pady=5)
+
+# Etiqueta i camp per preu
+tk.Label(finestra, text="Preu unitari (€):", font=("Arial", 11)).pack(pady=5)
+entry_preu = tk.Entry(finestra, font=("Arial", 11), width=20)
+entry_preu.pack(pady=5)
+
+# Botó per calcular
+tk.Button(
+    finestra,
+    text="Calcular Total",
+    command=obtenir_valor,
+    bg="#2ecc71",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    pady=5
+).pack(pady=15)
+
+# Etiqueta per mostrar el resultat
+resultat = tk.Label(finestra, text="Total: 0.00€", font=("Arial", 14, "bold"), fg="#e74c3c")
+resultat.pack(pady=10)
+
+finestra.mainloop()</code></pre>
+            </div>
+
+            <h3>3. Layout Managers</h3>
+            <p>Els layout managers controlen com es posicionen els widgets a la finestra.</p>
+
+            <h4>pack() - Apilament Simple</h4>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>05_pack.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+finestra = tk.Tk()
+finestra.title("Layout amb Pack")
+finestra.geometry("400x300")
+
+# pack() apila widgets verticalment per defecte
+tk.Label(finestra, text="Top", bg="lightblue", pady=10).pack()
+tk.Label(finestra, text="Mig", bg="lightgreen", pady=10).pack()
+tk.Label(finestra, text="Baix", bg="lightyellow", pady=10).pack()
+
+# Opcions de pack()
+tk.Label(finestra, text="Esquerra", bg="pink").pack(side=tk.LEFT, padx=10)
+tk.Label(finestra, text="Dreta", bg="orange").pack(side=tk.RIGHT, padx=10)
+
+# fill i expand per ocupar espai
+tk.Label(finestra, text="Expandit", bg="lightgray").pack(fill=tk.BOTH, expand=True, pady=10)
+
+finestra.mainloop()</code></pre>
+            </div>
+
+            <h4>grid() - Graella (Recomanat)</h4>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>06_grid.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+finestra = tk.Tk()
+finestra.title("Layout amb Grid")
+finestra.geometry("500x300")
+
+# Grid organitza en files i columnes (com una taula)
+
+# Fila 0
+tk.Label(finestra, text="Nom:", font=("Arial", 11)).grid(row=0, column=0, sticky="e", padx=10, pady=5)
+tk.Entry(finestra, font=("Arial", 11), width=30).grid(row=0, column=1, pady=5)
+
+# Fila 1
+tk.Label(finestra, text="NIF:", font=("Arial", 11)).grid(row=1, column=0, sticky="e", padx=10, pady=5)
+tk.Entry(finestra, font=("Arial", 11), width=30).grid(row=1, column=1, pady=5)
+
+# Fila 2
+tk.Label(finestra, text="Email:", font=("Arial", 11)).grid(row=2, column=0, sticky="e", padx=10, pady=5)
+tk.Entry(finestra, font=("Arial", 11), width=30).grid(row=2, column=1, pady=5)
+
+# Fila 3
+tk.Label(finestra, text="Telèfon:", font=("Arial", 11)).grid(row=3, column=0, sticky="e", padx=10, pady=5)
+tk.Entry(finestra, font=("Arial", 11), width=30).grid(row=3, column=1, pady=5)
+
+# Fila 4 - Botó que ocupa dues columnes
+tk.Button(
+    finestra,
+    text="Guardar Client",
+    bg="#3498db",
+    fg="white",
+    font=("Arial", 11, "bold"),
+    padx=20,
+    pady=10
+).grid(row=4, column=0, columnspan=2, pady=20)
+
+# sticky: "n"=nord, "s"=sud, "e"=est, "w"=oest
+# columnspan: fa que el widget ocupi múltiples columnes
+
+finestra.mainloop()</code></pre>
+            </div>
+
+            <h3>4. Widgets Avançats</h3>
+
+            <h4>Text (Àrea de Text Multilínia)</h4>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>07_text.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+def obtenir_text():
+    # get("1.0", tk.END) obté tot el text
+    # "1.0" = línia 1, caràcter 0
+    contingut = text_area.get("1.0", tk.END)
+    print("Contingut:", contingut)
+    
+def esborrar_text():
+    text_area.delete("1.0", tk.END)
+
+finestra = tk.Tk()
+finestra.title("Àrea de Text")
+finestra.geometry("500x400")
+
+tk.Label(finestra, text="Observacions de la comanda:", font=("Arial", 11)).pack(pady=5)
+
+# Text widget amb scrollbar
+frame = tk.Frame(finestra)
+frame.pack(pady=5, padx=10, fill=tk.BOTH, expand=True)
+
+scrollbar = tk.Scrollbar(frame)
+scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+
+text_area = tk.Text(
+    frame,
+    font=("Arial", 10),
+    yscrollcommand=scrollbar.set,
+    wrap=tk.WORD,  # Ajustar paraules
+    height=10
+)
+text_area.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+scrollbar.config(command=text_area.yview)
+
+# Botons
+frame_botons = tk.Frame(finestra)
+frame_botons.pack(pady=10)
+
+tk.Button(frame_botons, text="Obtenir Text", command=obtenir_text, padx=10).pack(side=tk.LEFT, padx=5)
+tk.Button(frame_botons, text="Esborrar", command=esborrar_text, padx=10).pack(side=tk.LEFT, padx=5)
+
+finestra.mainloop()</code></pre>
+            </div>
+
+            <h4>Listbox (Llista)</h4>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>08_listbox.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+def afegir_producte():
+    producte = entry.get()
+    if producte:
+        llista.insert(tk.END, producte)
+        entry.delete(0, tk.END)
+
+def eliminar_seleccionat():
+    try:
+        index = llista.curselection()[0]
+        llista.delete(index)
+    except IndexError:
+        pass  # No hi ha res seleccionat
+
+finestra = tk.Tk()
+finestra.title("Llista de Productes")
+finestra.geometry("400x400")
+
+# Camp per afegir
+frame_input = tk.Frame(finestra)
+frame_input.pack(pady=10, padx=10, fill=tk.X)
+
+entry = tk.Entry(frame_input, font=("Arial", 11))
+entry.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 5))
+
+tk.Button(frame_input, text="Afegir", command=afegir_producte, bg="#2ecc71", fg="white").pack(side=tk.LEFT)
+
+# Listbox amb scrollbar
+frame_llista = tk.Frame(finestra)
+frame_llista.pack(pady=5, padx=10, fill=tk.BOTH, expand=True)
+
+scrollbar = tk.Scrollbar(frame_llista)
+scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+
+llista = tk.Listbox(
+    frame_llista,
+    font=("Arial", 10),
+    yscrollcommand=scrollbar.set,
+    selectmode=tk.SINGLE
+)
+llista.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+scrollbar.config(command=llista.yview)
+
+# Afegir elements inicials
+for prod in ["Fullets A5", "Targetes de Visita", "Cartells A3"]:
+    llista.insert(tk.END, prod)
+
+# Botó eliminar
+tk.Button(
+    finestra,
+    text="Eliminar Seleccionat",
+    command=eliminar_seleccionat,
+    bg="#e74c3c",
+    fg="white"
+).pack(pady=10)
+
+finestra.mainloop()</code></pre>
+            </div>
+
+            <h4>Combobox (Desplegable)</h4>
+            <div class="code-container">
+                <div class="code-header">
+                    <span>09_combobox.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+from tkinter import ttk  # ttk té widgets més moderns
+
+def seleccio_canviada(event):
+    seleccionat = combo.get()
+    resultat.config(text=f"Has seleccionat: {seleccionat}")
+
+finestra = tk.Tk()
+finestra.title("Combobox")
+finestra.geometry("400x200")
+
+tk.Label(finestra, text="Tipus de producte:", font=("Arial", 11)).pack(pady=10)
+
+# Combobox (desplegable)
+combo = ttk.Combobox(
+    finestra,
+    values=["Fullet", "Targeta de Visita", "Cartell", "Adhesiu", "Flyer"],
+    state="readonly",  # No editable
+    font=("Arial", 11),
+    width=25
+)
+combo.pack(pady=5)
+combo.current(0)  # Selecciona el primer per defecte
+combo.bind("<<ComboboxSelected>>", seleccio_canviada)
+
+resultat = tk.Label(finestra, text="", font=("Arial", 10), fg="#3498db")
+resultat.pack(pady=20)
+
+finestra.mainloop()</code></pre>
+            </div>
+
+            <h3>5. Menús</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>10_menu.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+from tkinter import messagebox
+
+def nova_comanda():
+    messagebox.showinfo("Nova Comanda", "Creant nova comanda...")
+
+def obrir_fitxer():
+    messagebox.showinfo("Obrir", "Obrint fitxer...")
+
+def sortir():
+    if messagebox.askokcancel("Sortir", "Segur que vols sortir?"):
+        finestra.quit()
+
+def sobre():
+    messagebox.showinfo("Sobre", "Gestor d'Impremta v1.0\nCreat amb Python i Tkinter")
+
+finestra = tk.Tk()
+finestra.title("App amb Menú")
+finestra.geometry("600x400")
+
+# Crear barra de menú
+barra_menu = tk.Menu(finestra)
+finestra.config(menu=barra_menu)
+
+# Menú Arxiu
+menu_arxiu = tk.Menu(barra_menu, tearoff=0)
+barra_menu.add_cascade(label="Arxiu", menu=menu_arxiu)
+menu_arxiu.add_command(label="Nova Comanda", command=nova_comanda, accelerator="Ctrl+N")
+menu_arxiu.add_command(label="Obrir", command=obrir_fitxer, accelerator="Ctrl+O")
+menu_arxiu.add_separator()
+menu_arxiu.add_command(label="Sortir", command=sortir, accelerator="Ctrl+Q")
+
+# Menú Editar
+menu_editar = tk.Menu(barra_menu, tearoff=0)
+barra_menu.add_cascade(label="Editar", menu=menu_editar)
+menu_editar.add_command(label="Desfer")
+menu_editar.add_command(label="Refer")
+
+# Menú Ajuda
+menu_ajuda = tk.Menu(barra_menu, tearoff=0)
+barra_menu.add_cascade(label="Ajuda", menu=menu_ajuda)
+menu_ajuda.add_command(label="Sobre...", command=sobre)
+
+# Contingut de la finestra
+tk.Label(
+    finestra,
+    text="Aplicació amb Menú",
+    font=("Arial", 20, "bold"),
+    pady=50
+).pack()
+
+finestra.mainloop()</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>💻 Projecte Pràctic: Calculadora de Pressupostos</h2>
+
+            <div class="info-box success">
+                <div class="info-box-title">🎯 Objectiu del Projecte</div>
+                <p>Crear una aplicació GUI completa per calcular pressupostos d'impremta amb tots els widgets apresos.</p>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>projecte_calculadora_pressupostos.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+from tkinter import ttk, messagebox
+from datetime import datetime
+
+class CalculadoraPressupostos:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Calculadora de Pressupostos - Impremta")
+        self.root.geometry("700x600")
+        
+        # Catàleg de productes amb preus
+        self.cataleg = {
+            "Fullet A5": 0.50,
+            "Fullet A4": 0.75,
+            "Targeta Visita": 0.08,
+            "Cartell A3": 3.50,
+            "Cartell A2": 5.00,
+            "Adhesiu Rodó": 0.15,
+            "Flyer": 0.25
+        }
+        
+        self.linies_pressupost = []
+        
+        self.crear_interficie()
+    
+    def crear_interficie(self):
+        # Títol
+        tk.Label(
+            self.root,
+            text="Calculadora de Pressupostos",
+            font=("Arial", 18, "bold"),
+            bg="#3498db",
+            fg="white",
+            pady=15
+        ).pack(fill=tk.X)
+        
+        # Frame principal
+        frame_principal = tk.Frame(self.root, padx=20, pady=20)
+        frame_principal.pack(fill=tk.BOTH, expand=True)
+        
+        # Secció entrada de dades
+        frame_dades = tk.LabelFrame(frame_principal, text="Afegir Producte", font=("Arial", 12, "bold"), padx=10, pady=10)
+        frame_dades.pack(fill=tk.X, pady=(0, 20))
+        
+        # Producte
+        tk.Label(frame_dades, text="Producte:", font=("Arial", 10)).grid(row=0, column=0, sticky="e", padx=5, pady=5)
+        self.combo_producte = ttk.Combobox(
+            frame_dades,
+            values=list(self.cataleg.keys()),
+            state="readonly",
+            font=("Arial", 10),
+            width=25
+        )
+        self.combo_producte.grid(row=0, column=1, padx=5, pady=5)
+        self.combo_producte.current(0)
+        
+        # Quantitat
+        tk.Label(frame_dades, text="Quantitat:", font=("Arial", 10)).grid(row=1, column=0, sticky="e", padx=5, pady=5)
+        self.entry_quantitat = tk.Entry(frame_dades, font=("Arial", 10), width=27)
+        self.entry_quantitat.grid(row=1, column=1, padx=5, pady=5)
+        self.entry_quantitat.insert(0, "1000")
+        
+        # Botó afegir
+        tk.Button(
+            frame_dades,
+            text="Afegir al Pressupost",
+            command=self.afegir_linia,
+            bg="#2ecc71",
+            fg="white",
+            font=("Arial", 11, "bold"),
+            padx=20,
+            pady=8,
+            cursor="hand2"
+        ).grid(row=2, column=0, columnspan=2, pady=15)
+        
+        # Llista de productes
+        frame_llista = tk.LabelFrame(frame_principal, text="Línies del Pressupost", font=("Arial", 12, "bold"), padx=10, pady=10)
+        frame_llista.pack(fill=tk.BOTH, expand=True)
+        
+        # Scrollbar i Listbox
+        scrollbar = tk.Scrollbar(frame_llista)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        
+        self.listbox = tk.Listbox(
+            frame_llista,
+            font=("Courier", 10),
+            yscrollcommand=scrollbar.set,
+            height=8
+        )
+        self.listbox.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scrollbar.config(command=self.listbox.yview)
+        
+        # Botons accions
+        frame_botons = tk.Frame(frame_principal)
+        frame_botons.pack(fill=tk.X, pady=10)
+        
+        tk.Button(
+            frame_botons,
+            text="Eliminar Línia",
+            command=self.eliminar_linia,
+            bg="#e74c3c",
+            fg="white",
+            padx=15,
+            pady=5
+        ).pack(side=tk.LEFT, padx=5)
+        
+        tk.Button(
+            frame_botons,
+            text="Esborrar Tot",
+            command=self.esborrar_tot,
+            bg="#95a5a6",
+            fg="white",
+            padx=15,
+            pady=5
+        ).pack(side=tk.LEFT, padx=5)
+        
+        tk.Button(
+            frame_botons,
+            text="Generar Pressupost Final",
+            command=self.generar_pressupost,
+            bg="#9b59b6",
+            fg="white",
+            font=("Arial", 10, "bold"),
+            padx=20,
+            pady=5
+        ).pack(side=tk.RIGHT, padx=5)
+        
+        # Total
+        self.label_total = tk.Label(
+            frame_principal,
+            text="TOTAL: 0.00€",
+            font=("Arial", 16, "bold"),
+            fg="#e74c3c",
+            bg="#ecf0f1",
+            pady=10
+        )
+        self.label_total.pack(fill=tk.X)
+    
+    def afegir_linia(self):
+        """Afegeix una línia al pressupost"""
+        try:
+            producte = self.combo_producte.get()
+            quantitat = int(self.entry_quantitat.get())
+            
+            if quantitat <= 0:
+                raise ValueError("La quantitat ha de ser positiva")
+            
+            preu_unitari = self.cataleg[producte]
+            subtotal = quantitat * preu_unitari
+            
+            # Afegir a la llista
+            linia = {
+                'producte': producte,
+                'quantitat': quantitat,
+                'preu_unitari': preu_unitari,
+                'subtotal': subtotal
+            }
+            self.linies_pressupost.append(linia)
+            
+            # Mostrar a la listbox
+            text = f"{producte:<20} {quantitat:>6} x {preu_unitari:>6.2f}€ = {subtotal:>8.2f}€"
+            self.listbox.insert(tk.END, text)
+            
+            self.actualitzar_total()
+            
+        except ValueError as e:
+            messagebox.showerror("Error", f"Quantitat invàlida: {e}")
+    
+    def eliminar_linia(self):
+        """Elimina la línia seleccionada"""
+        try:
+            index = self.listbox.curselection()[0]
+            self.listbox.delete(index)
+            del self.linies_pressupost[index]
+            self.actualitzar_total()
+        except IndexError:
+            messagebox.showwarning("Atenció", "Selecciona una línia per eliminar")
+    
+    def esborrar_tot(self):
+        """Esborra tot el pressupost"""
+        if messagebox.askyesno("Confirmar", "Esborrar tot el pressupost?"):
+            self.listbox.delete(0, tk.END)
+            self.linies_pressupost = []
+            self.actualitzar_total()
+    
+    def actualitzar_total(self):
+        """Actualitza el total del pressupost"""
+        total = sum(l['subtotal'] for l in self.linies_pressupost)
+        self.label_total.config(text=f"TOTAL: {total:.2f}€")
+    
+    def generar_pressupost(self):
+        """Genera el pressupost final"""
+        if not self.linies_pressupost:
+            messagebox.showwarning("Atenció", "El pressupost està buit")
+            return
+        
+        # Finestra nova amb el pressupost
+        finestra_pressupost = tk.Toplevel(self.root)
+        finestra_pressupost.title("Pressupost Final")
+        finestra_pressupost.geometry("600x500")
+        
+        # Text area amb scrollbar
+        frame = tk.Frame(finestra_pressupost)
+        frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        
+        scrollbar = tk.Scrollbar(frame)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        
+        text_pressupost = tk.Text(
+            frame,
+            font=("Courier", 10),
+            yscrollcommand=scrollbar.set,
+            wrap=tk.WORD
+        )
+        text_pressupost.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scrollbar.config(command=text_pressupost.yview)
+        
+        # Generar contingut
+        contingut = self.generar_text_pressupost()
+        text_pressupost.insert("1.0", contingut)
+        text_pressupost.config(state=tk.DISABLED)  # No editable
+        
+        # Botó tancar
+        tk.Button(
+            finestra_pressupost,
+            text="Tancar",
+            command=finestra_pressupost.destroy,
+            padx=20,
+            pady=5
+        ).pack(pady=10)
+    
+    def generar_text_pressupost(self):
+        """Genera el text formatat del pressupost"""
+        text = "="*60 + "\n"
+        text += "           PRESSUPOST D'IMPREMTA\n"
+        text += "="*60 + "\n\n"
+        text += f"Data: {datetime.now().strftime('%d/%m/%Y %H:%M')}\n\n"
+        text += "-"*60 + "\n"
+        text += f"{'Producte':<25} {'Quant.':<8} {'P.Unit.':<10} {'Subtotal':>10}\n"
+        text += "-"*60 + "\n"
+        
+        for linia in self.linies_pressupost:
+            text += f"{linia['producte']:<25} "
+            text += f"{linia['quantitat']:<8} "
+            text += f"{linia['preu_unitari']:<10.2f}€ "
+            text += f"{linia['subtotal']:>9.2f}€\n"
+        
+        text += "-"*60 + "\n"
+        total = sum(l['subtotal'] for l in self.linies_pressupost)
+        iva = total * 0.21
+        total_iva = total + iva
+        
+        text += f"{'Subtotal:':<50} {total:>9.2f}€\n"
+        text += f"{'IVA (21%):':<50} {iva:>9.2f}€\n"
+        text += "="*60 + "\n"
+        text += f"{'TOTAL:':<50} {total_iva:>9.2f}€\n"
+        text += "="*60 + "\n"
+        
+        return text
+
+# Executar l'aplicació
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = CalculadoraPressupostos(root)
+    root.mainloop()</code></pre>
+            </div>
+
+            <div class="info-box">
+                <div class="info-box-title">✅ Funcionalitats del Projecte</div>
+                <ul style="margin-top: 0.5rem;">
+                    <li>Selecció de productes des d'un catàleg</li>
+                    <li>Entrada de quantitats amb validació</li>
+                    <li>Llista dinàmica de línies del pressupost</li>
+                    <li>Càlcul automàtic de subtotals i total</li>
+                    <li>Generació de pressupost final amb IVA</li>
+                    <li>Interfície intuïtiva i professional</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>🎯 Exercicis Pràctics</h2>
+            
+            <h3>Exercici 1: Formulari de Client</h3>
+            <p>Crea una finestra amb un formulari per registrar clients amb els camps: Nom, NIF, Email, Telèfon, Adreça. Afegeix validació i un botó "Guardar" que mostri les dades en un messagebox.</p>
+            
+            <h3>Exercici 2: Llistat d'Estoc</h3>
+            <p>Crea una aplicació que mostri una llista de productes amb el seu estoc. Permet afegir/eliminar productes i actualitzar quantitats. Mostra un avís si l'estoc és inferior a 100 unitats.</p>
+            
+            <h3>Exercici 3: Menú Complet</h3>
+            <p>Afegeix una barra de menús a la calculadora de pressupostos amb opcions per: Nou pressupost, Guardar, Carregar, Sortir. Implementa les funcionalitats bàsiques.</p>
+        </section>
+    </main>
+
+    <script>
+        hljs.highlightAll();
+        function copyCode(btn) {
+            const code = btn.closest('.code-container').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = '✓ Copiat!';
+                setTimeout(() => btn.textContent = 'Copiar', 2000);
+            });
+        }
+    </script>
+</body>
+</html>

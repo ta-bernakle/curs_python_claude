@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 2.3: Bases de Dades amb SQLite i SQLAlchemy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root{--color-primary:#1a1a2e;--color-accent:#0f3460;--color-highlight:#e94560;--font-display:'Playfair Display',serif;--font-body:'Crimson Pro',serif;--font-mono:'JetBrains Mono',monospace}*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-body);font-size:18px;line-height:1.7;color:#2d3436;background:#f8f9fa}.container{max-width:1200px;margin:0 auto;padding:0 2rem}header{background:linear-gradient(135deg,#16a085 0%,#f39c12 100%);color:white;padding:3rem 0 2rem}h1{font-family:var(--font-display);font-size:3rem;font-weight:900;margin-bottom:1rem}h2{font-family:var(--font-display);font-size:2.5rem;margin-bottom:2rem;color:var(--color-primary);position:relative;display:inline-block}h2::after{content:'';position:absolute;bottom:-8px;left:0;width:60px;height:4px;background:var(--color-highlight)}h3{font-family:var(--font-display);font-size:1.8rem;margin:2.5rem 0 1rem;color:#16213e}h4{font-size:1.3rem;font-weight:600;margin:1.5rem 0 0.75rem;color:#16a085}main{background:white;margin:3rem auto;max-width:1200px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}section{padding:4rem 3rem;border-bottom:1px solid #e1e8ed}section:last-child{border-bottom:none}.code-container{position:relative;margin:2rem 0}.code-header{background:var(--color-primary);color:white;padding:0.75rem 1.5rem;border-radius:6px 6px 0 0;font-family:var(--font-mono);font-size:0.85rem;display:flex;justify-content:space-between}.copy-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:0.4rem 1rem;border-radius:4px;cursor:pointer;font-family:var(--font-mono);font-size:0.75rem}pre{margin:0;border-radius:0 0 6px 6px;overflow-x:auto}code{font-family:var(--font-mono)}.info-box{background:linear-gradient(135deg,#667eea11 0%,#764ba211 100%);border-left:4px solid #3498db;padding:1.5rem;margin:2rem 0;border-radius:0 6px 6px 0}.info-box.warning{border-left-color:#f39c12;background:linear-gradient(135deg,#f39c1211 0%,#e67e2211 100%)}.info-box.success{border-left-color:#2ecc71;background:linear-gradient(135deg,#2ecc7111 0%,#27ae6011 100%)}.info-box-title{font-weight:700;color:var(--color-primary);margin-bottom:0.75rem;font-size:1.1rem}ul,ol{margin-left:2rem;margin-bottom:1.5rem}li{margin-bottom:0.75rem}table{width:100%;border-collapse:collapse;margin:2rem 0}th{background:#16a085;color:white;padding:1rem;text-align:left}td{padding:1rem;border-bottom:1px solid #e1e8ed}tr:hover{background:#f8f9fa}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="font-family:var(--font-mono);font-size:0.85rem;margin-bottom:1rem;opacity:0.8">
+                <a href="#" style="color:white;text-decoration:none">Curs Python</a> / 
+                <a href="#" style="color:white;text-decoration:none">Bloc 2</a> / 
+                <span>Mòdul 2.3</span>
+            </div>
+            <h1>Bases de Dades amb SQLite i SQLAlchemy</h1>
+            <div style="display:flex;gap:2rem;margin-top:1.5rem;font-size:0.95rem">
+                <div>⏱️ 10-12 hores</div>
+                <div>📚 Nivell: Intermedi</div>
+                <div>💾 Persistència de Dades</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>📖 Introducció a Bases de Dades</h2>
+            
+            <p>Les bases de dades permeten guardar informació de manera permanent i estructurada. Per a aplicacions d'impremta necessitem guardar clients, comandes, productes, inventari...</p>
+
+            <div class="info-box">
+                <div class="info-box-title">🎯 Per què SQLite?</div>
+                <ul style="margin-top:0.5rem">
+                    <li><strong>Sense servidor:</strong> La BD és un simple fitxer .db</li>
+                    <li><strong>Inclòs amb Python:</strong> No cal instal·lar res</li>
+                    <li><strong>Perfecte per apps d'escriptori:</strong> Lleuger i ràpid</li>
+                    <li><strong>SQL estàndard:</strong> Fàcil migrar a MySQL/PostgreSQL després</li>
+                </ul>
+            </div>
+
+            <h3>1. SQLite Bàsic amb Python</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>01_sqlite_basic.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sqlite3
+from datetime import datetime
+
+# Connectar a la base de dades (es crea si no existeix)
+conn = sqlite3.connect('impremta.db')
+cursor = conn.cursor()
+
+# Crear taula de clients
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS clients (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    nif TEXT UNIQUE NOT NULL,
+    email TEXT,
+    telefon TEXT,
+    data_registre TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+''')
+
+# Inserir dades
+cursor.execute('''
+INSERT INTO clients (nom, nif, email, telefon)
+VALUES (?, ?, ?, ?)
+''', ('Impremta Ràpida SL', 'B12345678', 'info@rapid.com', '934567890'))
+
+# Guardar canvis
+conn.commit()
+
+# Consultar dades
+cursor.execute('SELECT * FROM clients')
+clients = cursor.fetchall()
+
+print("=== CLIENTS ===")
+for client in clients:
+    print(f"ID: {client[0]}, Nom: {client[1]}, NIF: {client[2]}")
+
+# Tancar connexió
+conn.close()
+
+print("\n✓ Base de dades creada: impremta.db")</code></pre>
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ Sempre usa placeholders (?)</div>
+                <p>MAI concatenis strings directament en SQL (risc d'injecció SQL):</p>
+                <p style="margin-top:0.5rem"><code style="color:#e74c3c">❌ f"INSERT INTO ... VALUES ('{nom}')"</code></p>
+                <p><code style="color:#2ecc71">✓ cursor.execute("INSERT INTO ... VALUES (?)", (nom,))</code></p>
+            </div>
+
+            <h3>2. CRUD Complet (Create, Read, Update, Delete)</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>02_crud_operations.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sqlite3
+
+class GestorClients:
+    def __init__(self, db_name='impremta.db'):
+        self.conn = sqlite3.connect(db_name)
+        self.cursor = self.conn.cursor()
+        self.crear_taula()
+    
+    def crear_taula(self):
+        self.cursor.execute('''
+        CREATE TABLE IF NOT EXISTS clients (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nom TEXT NOT NULL,
+            nif TEXT UNIQUE NOT NULL,
+            email TEXT,
+            telefon TEXT
+        )
+        ''')
+        self.conn.commit()
+    
+    # CREATE
+    def afegir_client(self, nom, nif, email, telefon):
+        try:
+            self.cursor.execute('''
+            INSERT INTO clients (nom, nif, email, telefon)
+            VALUES (?, ?, ?, ?)
+            ''', (nom, nif, email, telefon))
+            self.conn.commit()
+            print(f"✓ Client afegit: {nom}")
+            return self.cursor.lastrowid
+        except sqlite3.IntegrityError:
+            print(f"✗ Error: El NIF {nif} ja existeix")
+            return None
+    
+    # READ
+    def obtenir_client(self, client_id):
+        self.cursor.execute('SELECT * FROM clients WHERE id = ?', (client_id,))
+        return self.cursor.fetchone()
+    
+    def obtenir_tots_clients(self):
+        self.cursor.execute('SELECT * FROM clients ORDER BY nom')
+        return self.cursor.fetchall()
+    
+    def buscar_per_nif(self, nif):
+        self.cursor.execute('SELECT * FROM clients WHERE nif = ?', (nif,))
+        return self.cursor.fetchone()
+    
+    # UPDATE
+    def actualitzar_client(self, client_id, nom=None, email=None, telefon=None):
+        updates = []
+        params = []
+        
+        if nom:
+            updates.append("nom = ?")
+            params.append(nom)
+        if email:
+            updates.append("email = ?")
+            params.append(email)
+        if telefon:
+            updates.append("telefon = ?")
+            params.append(telefon)
+        
+        if not updates:
+            return False
+        
+        params.append(client_id)
+        query = f"UPDATE clients SET {', '.join(updates)} WHERE id = ?"
+        
+        self.cursor.execute(query, params)
+        self.conn.commit()
+        print(f"✓ Client {client_id} actualitzat")
+        return True
+    
+    # DELETE
+    def eliminar_client(self, client_id):
+        self.cursor.execute('DELETE FROM clients WHERE id = ?', (client_id,))
+        self.conn.commit()
+        print(f"✓ Client {client_id} eliminat")
+    
+    def tancar(self):
+        self.conn.close()
+
+# ===== EXEMPLE D'ÚS =====
+
+gestor = GestorClients()
+
+# Afegir clients
+id1 = gestor.afegir_client("Client A", "B11111111", "a@test.com", "111111111")
+id2 = gestor.afegir_client("Client B", "B22222222", "b@test.com", "222222222")
+id3 = gestor.afegir_client("Client C", "B33333333", "c@test.com", "333333333")
+
+# Llistar tots
+print("\n=== TOTS ELS CLIENTS ===")
+for client in gestor.obtenir_tots_clients():
+    print(f"{client[0]}: {client[1]} - {client[2]}")
+
+# Buscar per NIF
+print("\n=== BUSCAR PER NIF ===")
+client = gestor.buscar_per_nif("B11111111")
+if client:
+    print(f"Trobat: {client[1]}")
+
+# Actualitzar
+print("\n=== ACTUALITZAR ===")
+gestor.actualitzar_client(id1, email="nou_email@test.com", telefon="999999999")
+
+# Eliminar
+print("\n=== ELIMINAR ===")
+gestor.eliminar_client(id3)
+
+gestor.tancar()</code></pre>
+            </div>
+
+            <h3>3. Relacions entre Taules</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>03_relacions.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sqlite3
+from datetime import datetime
+
+conn = sqlite3.connect('impremta_relacions.db')
+cursor = conn.cursor()
+
+# Crear taules relacionades
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS clients (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nom TEXT NOT NULL,
+    nif TEXT UNIQUE NOT NULL
+)
+''')
+
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS comandes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    numero TEXT UNIQUE NOT NULL,
+    client_id INTEGER NOT NULL,
+    total REAL NOT NULL,
+    estat TEXT DEFAULT 'Pendent',
+    data_creacio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (client_id) REFERENCES clients(id)
+)
+''')
+
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS linies_comanda (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    comanda_id INTEGER NOT NULL,
+    producte TEXT NOT NULL,
+    quantitat INTEGER NOT NULL,
+    preu_unitari REAL NOT NULL,
+    FOREIGN KEY (comanda_id) REFERENCES comandes(id) ON DELETE CASCADE
+)
+''')
+
+conn.commit()
+
+# Afegir client
+cursor.execute('INSERT INTO clients (nom, nif) VALUES (?, ?)', 
+               ('Client Test', 'B99999999'))
+client_id = cursor.lastrowid
+
+# Afegir comanda
+cursor.execute('''
+INSERT INTO comandes (numero, client_id, total)
+VALUES (?, ?, ?)
+''', ('C-001', client_id, 0))
+comanda_id = cursor.lastrowid
+
+# Afegir línies
+linies = [
+    ('Fullets A5', 5000, 0.50),
+    ('Targetes', 500, 0.08)
+]
+
+total = 0
+for producte, quantitat, preu in linies:
+    cursor.execute('''
+    INSERT INTO linies_comanda (comanda_id, producte, quantitat, preu_unitari)
+    VALUES (?, ?, ?, ?)
+    ''', (comanda_id, producte, quantitat, preu))
+    total += quantitat * preu
+
+# Actualitzar total de la comanda
+cursor.execute('UPDATE comandes SET total = ? WHERE id = ?', (total, comanda_id))
+conn.commit()
+
+# CONSULTA AMB JOIN
+cursor.execute('''
+SELECT 
+    c.numero,
+    cl.nom AS client,
+    c.total,
+    c.estat,
+    c.data_creacio
+FROM comandes c
+JOIN clients cl ON c.client_id = cl.id
+WHERE c.numero = ?
+''', ('C-001',))
+
+comanda = cursor.fetchone()
+print(f"\n=== COMANDA {comanda[0]} ===")
+print(f"Client: {comanda[1]}")
+print(f"Total: {comanda[2]:.2f}€")
+print(f"Estat: {comanda[3]}")
+
+# Línies de la comanda
+cursor.execute('''
+SELECT producte, quantitat, preu_unitari
+FROM linies_comanda
+WHERE comanda_id = ?
+''', (comanda_id,))
+
+print(f"\nLínies:")
+for linia in cursor.fetchall():
+    subtotal = linia[1] * linia[2]
+    print(f"  {linia[0]}: {linia[1]} x {linia[2]:.2f}€ = {subtotal:.2f}€")
+
+conn.close()</code></pre>
+            </div>
+
+            <h3>4. SQLAlchemy ORM (Object-Relational Mapping)</h3>
+            <p>SQLAlchemy permet treballar amb bases de dades utilitzant classes Python en lloc de SQL directe.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Instal·lació</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash">pip install sqlalchemy</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>04_sqlalchemy_basic.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, ForeignKey
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker, relationship
+from datetime import datetime
+
+# Crear base
+Base = declarative_base()
+
+# Definir models (taules com a classes)
+class Client(Base):
+    __tablename__ = 'clients'
+    
+    id = Column(Integer, primary_key=True)
+    nom = Column(String, nullable=False)
+    nif = Column(String, unique=True, nullable=False)
+    email = Column(String)
+    telefon = Column(String)
+    
+    # Relació amb comandes
+    comandes = relationship('Comanda', back_populates='client')
+    
+    def __repr__(self):
+        return f"<Client(nom='{self.nom}', nif='{self.nif}')>"
+
+class Comanda(Base):
+    __tablename__ = 'comandes'
+    
+    id = Column(Integer, primary_key=True)
+    numero = Column(String, unique=True, nullable=False)
+    client_id = Column(Integer, ForeignKey('clients.id'))
+    total = Column(Float, default=0)
+    estat = Column(String, default='Pendent')
+    data = Column(DateTime, default=datetime.now)
+    
+    # Relació amb client
+    client = relationship('Client', back_populates='comandes')
+    
+    def __repr__(self):
+        return f"<Comanda(numero='{self.numero}', total={self.total})>"
+
+# Crear engine i sessió
+engine = create_engine('sqlite:///impremta_orm.db', echo=False)
+Base.metadata.create_all(engine)
+Session = sessionmaker(bind=engine)
+session = Session()
+
+# ===== OPERACIONS CRUD AMB ORM =====
+
+# CREATE
+print("=== AFEGIR CLIENTS ===")
+client1 = Client(nom="Editora BCN", nif="B11111111", email="info@editbcn.com")
+client2 = Client(nom="Impremta Ràpida", nif="B22222222", email="hola@rapid.com")
+
+session.add(client1)
+session.add(client2)
+session.commit()
+print("✓ Clients afegits")
+
+# Afegir comandes
+print("\n=== AFEGIR COMANDES ===")
+comanda1 = Comanda(numero="C-001", client=client1, total=1250.50)
+comanda2 = Comanda(numero="C-002", client=client1, total=780.00)
+comanda3 = Comanda(numero="C-003", client=client2, total=2100.75)
+
+session.add_all([comanda1, comanda2, comanda3])
+session.commit()
+print("✓ Comandes afegides")
+
+# READ
+print("\n=== CONSULTAR TOTS ELS CLIENTS ===")
+clients = session.query(Client).all()
+for client in clients:
+    print(f"{client.nom} - {len(client.comandes)} comandes")
+
+# Consulta amb filtres
+print("\n=== COMANDES DEL CLIENT 'Editora BCN' ===")
+editora = session.query(Client).filter_by(nom="Editora BCN").first()
+for comanda in editora.comandes:
+    print(f"  {comanda.numero}: {comanda.total:.2f}€")
+
+# UPDATE
+print("\n=== ACTUALITZAR ESTAT ===")
+comanda = session.query(Comanda).filter_by(numero="C-001").first()
+comanda.estat = "En Producció"
+session.commit()
+print(f"✓ Comanda {comanda.numero} → {comanda.estat}")
+
+# DELETE
+print("\n=== ELIMINAR COMANDA ===")
+comanda_eliminar = session.query(Comanda).filter_by(numero="C-003").first()
+session.delete(comanda_eliminar)
+session.commit()
+print("✓ Comanda C-003 eliminada")
+
+# Consultes avançades
+print("\n=== ESTADÍSTIQUES ===")
+total_comandes = session.query(Comanda).count()
+total_facturacio = session.query(Comanda).with_entities(
+    session.query(Comanda.total).label('total')
+).all()
+suma = sum(c.total for c in session.query(Comanda).all())
+
+print(f"Total comandes: {total_comandes}")
+print(f"Facturació total: {suma:.2f}€")
+
+session.close()
+print("\n✓ Sessió tancada")</code></pre>
+            </div>
+
+            <h3>5. Context Manager per Sessions</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>05_context_manager.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from contextlib import contextmanager
+
+engine = create_engine('sqlite:///impremta_orm.db')
+Session = sessionmaker(bind=engine)
+
+@contextmanager
+def get_session():
+    """Context manager per sessions de BD"""
+    session = Session()
+    try:
+        yield session
+        session.commit()
+    except Exception as e:
+        session.rollback()
+        raise
+    finally:
+        session.close()
+
+# Ús amb 'with'
+with get_session() as session:
+    client = Client(nom="Nou Client", nif="B99999999")
+    session.add(client)
+    # Es fa commit automàticament al sortir del with
+
+print("✓ Client afegit amb context manager")</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>💻 Projecte Pràctic: Sistema Complet de BD</h2>
+
+            <div class="info-box success">
+                <div class="info-box-title">🎯 Sistema de Gestió amb SQLAlchemy</div>
+                <p>Crear un sistema complet amb múltiples taules relacionades i operacions CRUD professionals.</p>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>projecte_gestio_impremta.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, ForeignKey, Table
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker, relationship
+from datetime import datetime
+
+Base = declarative_base()
+
+# Taula associativa per relació many-to-many
+productes_comanda = Table('productes_comanda', Base.metadata,
+    Column('comanda_id', Integer, ForeignKey('comandes.id')),
+    Column('producte_id', Integer, ForeignKey('productes.id')),
+    Column('quantitat', Integer),
+    Column('preu_unitari', Float)
+)
+
+class Client(Base):
+    __tablename__ = 'clients'
+    id = Column(Integer, primary_key=True)
+    nom = Column(String, nullable=False)
+    nif = Column(String, unique=True, nullable=False)
+    email = Column(String)
+    telefon = Column(String)
+    adreca = Column(String)
+    comandes = relationship('Comanda', back_populates='client')
+
+class Producte(Base):
+    __tablename__ = 'productes'
+    id = Column(Integer, primary_key=True)
+    codi = Column(String, unique=True, nullable=False)
+    nom = Column(String, nullable=False)
+    preu_base = Column(Float, nullable=False)
+    estoc = Column(Integer, default=0)
+
+class Comanda(Base):
+    __tablename__ = 'comandes'
+    id = Column(Integer, primary_key=True)
+    numero = Column(String, unique=True, nullable=False)
+    client_id = Column(Integer, ForeignKey('clients.id'))
+    total = Column(Float, default=0)
+    estat = Column(String, default='Pendent')
+    data_creacio = Column(DateTime, default=datetime.now)
+    data_lliurament = Column(DateTime)
+    client = relationship('Client', back_populates='comandes')
+
+# Crear tot
+engine = create_engine('sqlite:///impremta_completa.db')
+Base.metadata.create_all(engine)
+Session = sessionmaker(bind=engine)
+
+class GestorImpremta:
+    def __init__(self):
+        self.session = Session()
+    
+    def afegir_client(self, **kwargs):
+        client = Client(**kwargs)
+        self.session.add(client)
+        self.session.commit()
+        return client
+    
+    def afegir_producte(self, **kwargs):
+        producte = Producte(**kwargs)
+        self.session.add(producte)
+        self.session.commit()
+        return producte
+    
+    def crear_comanda(self, numero, client_nif):
+        client = self.session.query(Client).filter_by(nif=client_nif).first()
+        if not client:
+            raise ValueError(f"Client amb NIF {client_nif} no trobat")
+        
+        comanda = Comanda(numero=numero, client=client)
+        self.session.add(comanda)
+        self.session.commit()
+        return comanda
+    
+    def obtenir_comandes_client(self, client_nif):
+        client = self.session.query(Client).filter_by(nif=client_nif).first()
+        return client.comandes if client else []
+    
+    def estadistiques(self):
+        total_clients = self.session.query(Client).count()
+        total_comandes = self.session.query(Comanda).count()
+        facturacio = sum(c.total for c in self.session.query(Comanda).all())
+        
+        return {
+            'clients': total_clients,
+            'comandes': total_comandes,
+            'facturacio': facturacio
+        }
+    
+    def tancar(self):
+        self.session.close()
+
+# Exemple d'ús
+gestor = GestorImpremta()
+
+# Afegir dades
+c1 = gestor.afegir_client(nom="Client A", nif="B11111111", email="a@test.com")
+c2 = gestor.afegir_client(nom="Client B", nif="B22222222", email="b@test.com")
+
+p1 = gestor.afegir_producte(codi="FUL-001", nom="Fullet A5", preu_base=0.50, estoc=10000)
+p2 = gestor.afegir_producte(codi="TAR-001", nom="Targeta", preu_base=0.08, estoc=5000)
+
+comanda1 = gestor.crear_comanda("C-001", "B11111111")
+comanda2 = gestor.crear_comanda("C-002", "B11111111")
+
+stats = gestor.estadistiques()
+print(f"Clients: {stats['clients']}, Comandes: {stats['comandes']}")
+
+gestor.tancar()</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>✅ Resum</h2>
+            <p>Has après a:</p>
+            <ul>
+                <li>✅ Treballar amb SQLite directament</li>
+                <li>✅ Operacions CRUD completes</li>
+                <li>✅ Crear relacions entre taules</li>
+                <li>✅ Utilitzar SQLAlchemy ORM</li>
+                <li>✅ Gestionar sessions i transaccions</li>
+            </ul>
+
+            <p style="margin-top:2rem"><strong>🎓 Proper pas:</strong> Integrar la BD amb les aplicacions GUI!</p>
+        </section>
+    </main>
+
+    <script>
+        hljs.highlightAll();
+        function copyCode(btn){const code=btn.closest('.code-container').querySelector('code').textContent;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✓ Copiat!';setTimeout(()=>btn.textContent='Copiar',2000)})}
+    </script>
+</body>
+</html>

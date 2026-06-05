@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 2.5: Aplicacions Mòbils amb Kivy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root{--c1:#1a1a2e;--c2:#e74c3c;--c3:#3498db;--fd:'Playfair Display',serif;--fb:'Crimson Pro',serif;--fm:'JetBrains Mono',monospace}*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--fb);font-size:18px;line-height:1.7;color:#2d3436;background:#f8f9fa}header{background:linear-gradient(135deg,#e74c3c 0%,#f39c12 100%);color:white;padding:3rem 0 2rem}h1{font-family:var(--fd);font-size:3rem;font-weight:900;margin-bottom:1rem}h2{font-family:var(--fd);font-size:2.5rem;margin-bottom:2rem;color:var(--c1);position:relative;display:inline-block}h2::after{content:'';position:absolute;bottom:-8px;left:0;width:60px;height:4px;background:var(--c2)}h3{font-family:var(--fd);font-size:1.8rem;margin:2.5rem 0 1rem;color:#16213e}main{background:white;margin:3rem auto;max-width:1200px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}section{padding:4rem 3rem;border-bottom:1px solid #e1e8ed}section:last-child{border-bottom:none}.code-container{position:relative;margin:2rem 0}.code-header{background:var(--c1);color:white;padding:0.75rem 1.5rem;border-radius:6px 6px 0 0;font-family:var(--fm);font-size:0.85rem;display:flex;justify-content:space-between}.copy-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:0.4rem 1rem;border-radius:4px;cursor:pointer;font-family:var(--fm);font-size:0.75rem}pre{margin:0;border-radius:0 0 6px 6px;overflow-x:auto}code{font-family:var(--fm)}.info-box{background:linear-gradient(135deg,#667eea11 0%,#764ba211 100%);border-left:4px solid var(--c3);padding:1.5rem;margin:2rem 0;border-radius:0 6px 6px 0}.info-box.success{border-left-color:#2ecc71}.info-box-title{font-weight:700;color:var(--c1);margin-bottom:0.75rem;font-size:1.1rem}ul,ol{margin-left:2rem;margin-bottom:1.5rem}li{margin-bottom:0.75rem}.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="font-family:var(--fm);font-size:0.85rem;margin-bottom:1rem;opacity:0.8">
+                <a href="#" style="color:white;text-decoration:none">Curs Python</a> / 
+                <a href="#" style="color:white;text-decoration:none">Bloc 2</a> / 
+                <span>Mòdul 2.5</span>
+            </div>
+            <h1>Aplicacions Mòbils amb Kivy</h1>
+            <div style="display:flex;gap:2rem;margin-top:1.5rem;font-size:0.95rem">
+                <div>⏱️ 10-12 hores</div>
+                <div>📚 Nivell: Avançat</div>
+                <div>📱 Cross-Platform Mobile</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>📖 Per què Kivy?</h2>
+            
+            <p>Kivy és un framework Python per crear aplicacions mòbils <strong>cross-platform</strong>: un sol codi funciona a Android, iOS, Windows, macOS i Linux!</p>
+
+            <div class="info-box">
+                <div class="info-box-title">🎯 Avantatges de Kivy</div>
+                <ul style="margin-top:0.5rem">
+                    <li><strong>Un sol codi:</strong> Escrius Python, funciona a Android i iOS</li>
+                    <li><strong>Touch-friendly:</strong> Dissenyat per pantalles tàctils</li>
+                    <li><strong>GPU accelerat:</strong> Animacions fluïdes</li>
+                    <li><strong>KivyMD:</strong> Material Design modern</li>
+                    <li><strong>Buildozer:</strong> Compila a APK (Android) fàcilment</li>
+                </ul>
+            </div>
+
+            <h3>1. Instal·lació</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Instal·lar Kivy i KivyMD</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash"># Kivy bàsic
+pip install kivy
+
+# KivyMD (Material Design)
+pip install kivymd
+
+# Per compilar a Android (només Linux/Mac)
+pip install buildozer
+pip install cython</code></pre>
+            </div>
+
+            <h3>2. Primera App Kivy</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>01_primera_app.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from kivy.app import App
+from kivy.uix.label import Label
+from kivy.uix.button import Button
+from kivy.uix.boxlayout import BoxLayout
+
+class PrimeraApp(App):
+    def build(self):
+        # Layout vertical
+        layout = BoxLayout(orientation='vertical', padding=20, spacing=10)
+        
+        # Label
+        label = Label(
+            text='Hola Kivy!',
+            font_size='30sp',
+            color=[1, 1, 1, 1]  # RGBA (blanc)
+        )
+        
+        # Botó
+        boto = Button(
+            text='Clica aquí',
+            size_hint=(1, 0.3),
+            background_color=[0.2, 0.6, 1, 1]  # Blau
+        )
+        boto.bind(on_press=self.al_clicar)
+        
+        layout.add_widget(label)
+        layout.add_widget(boto)
+        
+        return layout
+    
+    def al_clicar(self, instance):
+        instance.text = 'Clicat!'
+
+if __name__ == '__main__':
+    PrimeraApp().run()</code></pre>
+            </div>
+
+            <h3>3. KivyMD - Material Design Modern</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>02_kivymd_app.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from kivymd.app import MDApp
+from kivymd.uix.screen import MDScreen
+from kivymd.uix.button import MDRaisedButton, MDFlatButton
+from kivymd.uix.label import MDLabel
+from kivymd.uix.textfield import MDTextField
+from kivymd.uix.boxlayout import MDBoxLayout
+
+class AppMaterial(MDApp):
+    def build(self):
+        self.theme_cls.primary_palette = "Blue"
+        self.theme_cls.theme_style = "Light"
+        
+        screen = MDScreen()
+        
+        # Layout
+        layout = MDBoxLayout(
+            orientation='vertical',
+            padding=20,
+            spacing=15
+        )
+        
+        # Títol
+        titol = MDLabel(
+            text="Calculadora de Pressupostos",
+            font_style="H5",
+            halign="center",
+            size_hint_y=0.1
+        )
+        
+        # Camp de text
+        self.entrada = MDTextField(
+            hint_text="Introdueix quantitat",
+            helper_text="Només números",
+            helper_text_mode="on_focus",
+            size_hint_y=0.15
+        )
+        
+        # Botó
+        boto = MDRaisedButton(
+            text="Calcular",
+            pos_hint={'center_x': 0.5},
+            on_press=self.calcular
+        )
+        
+        # Resultat
+        self.resultat = MDLabel(
+            text="",
+            font_style="H6",
+            halign="center",
+            size_hint_y=0.1
+        )
+        
+        layout.add_widget(titol)
+        layout.add_widget(self.entrada)
+        layout.add_widget(boto)
+        layout.add_widget(self.resultat)
+        
+        screen.add_widget(layout)
+        return screen
+    
+    def calcular(self, instance):
+        try:
+            quantitat = int(self.entrada.text)
+            preu = quantitat * 0.50  # 0.50€ per unitat
+            self.resultat.text = f"Total: {preu:.2f}€"
+        except ValueError:
+            self.resultat.text = "Error: número invàlid"
+
+if __name__ == '__main__':
+    AppMaterial().run()</code></pre>
+            </div>
+
+            <h3>4. Navegació entre Pantalles</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>03_multiple_screens.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from kivymd.app import MDApp
+from kivymd.uix.screen import MDScreen
+from kivymd.uix.screenmanager import MDScreenManager
+from kivymd.uix.button import MDRaisedButton
+from kivymd.uix.label import MDLabel
+from kivymd.uix.boxlayout import MDBoxLayout
+
+class PantallaInicial(MDScreen):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        
+        layout = MDBoxLayout(orientation='vertical', padding=20, spacing=20)
+        
+        label = MDLabel(
+            text="Pantalla Inicial",
+            font_style="H4",
+            halign="center"
+        )
+        
+        boto = MDRaisedButton(
+            text="Anar a Comandes",
+            pos_hint={'center_x': 0.5},
+            on_press=self.anar_comandes
+        )
+        
+        layout.add_widget(label)
+        layout.add_widget(boto)
+        self.add_widget(layout)
+    
+    def anar_comandes(self, instance):
+        self.manager.current = 'comandes'
+
+class PantallaComandes(MDScreen):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        
+        layout = MDBoxLayout(orientation='vertical', padding=20, spacing=20)
+        
+        label = MDLabel(
+            text="Llistat de Comandes",
+            font_style="H4",
+            halign="center"
+        )
+        
+        boto = MDRaisedButton(
+            text="Tornar",
+            pos_hint={'center_x': 0.5},
+            on_press=self.tornar
+        )
+        
+        layout.add_widget(label)
+        layout.add_widget(boto)
+        self.add_widget(layout)
+    
+    def tornar(self, instance):
+        self.manager.current = 'inicial'
+
+class AppNavegacio(MDApp):
+    def build(self):
+        sm = MDScreenManager()
+        sm.add_widget(PantallaInicial(name='inicial'))
+        sm.add_widget(PantallaComandes(name='comandes'))
+        return sm
+
+if __name__ == '__main__':
+    AppNavegacio().run()</code></pre>
+            </div>
+
+            <h3>5. Llistes amb RecycleView</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>04_llista_comandes.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from kivymd.app import MDApp
+from kivymd.uix.screen import MDScreen
+from kivy.uix.recycleview import RecycleView
+from kivymd.uix.list import OneLineListItem
+
+class LlistaComandes(RecycleView):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        
+        # Dades de prova
+        self.data = [
+            {'text': f'Comanda C-{i:03d} - Client {chr(65+i%10)}'}
+            for i in range(1, 51)
+        ]
+
+class AppLlista(MDApp):
+    def build(self):
+        screen = MDScreen()
+        llista = LlistaComandes()
+        screen.add_widget(llista)
+        return screen
+
+if __name__ == '__main__':
+    AppLlista().run()</code></pre>
+            </div>
+
+            <h3>6. Compilar a Android amb Buildozer</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>buildozer.spec - Configuració</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-ini">[app]
+title = Gestor Impremta
+package.name = gestorimpremta
+package.domain = com.lamevaimpremta
+
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas
+
+version = 1.0
+requirements = python3,kivy,kivymd
+
+orientation = portrait
+fullscreen = 0
+
+android.permissions = INTERNET,WRITE_EXTERNAL_STORAGE
+android.api = 31
+android.minapi = 21
+android.ndk = 25b
+android.accept_sdk_license = True
+
+[buildozer]
+log_level = 2
+warn_on_root = 1</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Compilar APK</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash"># Instal·lar buildozer (només Linux/Mac)
+pip install buildozer
+
+# Inicialitzar configuració
+buildozer init
+
+# Compilar APK (primera vegada triga 30-60 min)
+buildozer -v android debug
+
+# L'APK estarà a: bin/gestorimpremta-1.0-debug.apk
+
+# Instal·lar a dispositiu connectat
+buildozer android deploy run</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>💻 Projecte: App Mòbil de Producció</h2>
+
+            <div class="info-box success">
+                <div class="info-box-title">🎯 App de Seguiment de Producció en Temps Real</div>
+                <p>Crear una app mòbil per operaris que puguin registrar l'estat de producció des del taller.</p>
+            </div>
+
+            <h3>Funcionalitats</h3>
+            <ul>
+                <li>✓ Llistar comandes pendents</li>
+                <li>✓ Marcar comandes com "En Producció" o "Acabades"</li>
+                <li>✓ Registrar quantitat produïda</li>
+                <li>✓ Notificacions d'estat</li>
+                <li>✓ Sincronització amb servidor (opcional)</li>
+            </ul>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>app_produccio.py - Esquelet bàsic</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from kivymd.app import MDApp
+from kivymd.uix.screen import MDScreen
+from kivymd.uix.list import TwoLineListItem
+from kivymd.uix.scrollview import MDScrollView
+from kivymd.uix.boxlayout import MDBoxLayout
+from kivymd.uix.button import MDFlatButton
+from kivymd.uix.dialog import MDDialog
+
+class AppProduccio(MDApp):
+    def build(self):
+        self.theme_cls.primary_palette = "Green"
+        
+        screen = MDScreen()
+        
+        # Layout principal
+        layout = MDBoxLayout(orientation='vertical')
+        
+        # Llista de comandes
+        scroll = MDScrollView()
+        llista = MDBoxLayout(orientation='vertical', spacing=10, padding=10, size_hint_y=None)
+        llista.bind(minimum_height=llista.setter('height'))
+        
+        # Comandes de prova
+        comandes = [
+            {'numero': 'C-001', 'client': 'Client A', 'estat': 'Pendent'},
+            {'numero': 'C-002', 'client': 'Client B', 'estat': 'En Producció'},
+            {'numero': 'C-003', 'client': 'Client C', 'estat': 'Pendent'},
+        ]
+        
+        for comanda in comandes:
+            item = TwoLineListItem(
+                text=f"Comanda {comanda['numero']}",
+                secondary_text=f"{comanda['client']} - {comanda['estat']}",
+                on_press=lambda x, c=comanda: self.mostrar_detalls(c)
+            )
+            llista.add_widget(item)
+        
+        scroll.add_widget(llista)
+        layout.add_widget(scroll)
+        
+        screen.add_widget(layout)
+        return screen
+    
+    def mostrar_detalls(self, comanda):
+        dialog = MDDialog(
+            title=f"Comanda {comanda['numero']}",
+            text=f"Client: {comanda['client']}\nEstat: {comanda['estat']}",
+            buttons=[
+                MDFlatButton(text="Tancar", on_press=lambda x: dialog.dismiss())
+            ]
+        )
+        dialog.open()
+
+if __name__ == '__main__':
+    AppProduccio().run()</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>✅ Resum del Bloc 2 COMPLET</h2>
+
+            <p><strong>🎉 Enhorabona!</strong> Has completat el Bloc 2: Desenvolupament d'Aplicacions!</p>
+
+            <h3>Què has après:</h3>
+            <ul>
+                <li>✅ <strong>Mòdul 2.1:</strong> GUI amb Tkinter (apps d'escriptori bàsiques)</li>
+                <li>✅ <strong>Mòdul 2.2:</strong> GUI avançada amb PyQt (apps professionals)</li>
+                <li>✅ <strong>Mòdul 2.3:</strong> Bases de dades amb SQLite i SQLAlchemy</li>
+                <li>✅ <strong>Mòdul 2.4:</strong> Empaquetat amb PyInstaller</li>
+                <li>✅ <strong>Mòdul 2.5:</strong> Apps mòbils amb Kivy</li>
+            </ul>
+
+            <h3>Ara pots crear:</h3>
+            <ul>
+                <li>📱 Aplicacions mòbils Android/iOS</li>
+                <li>🖥️ Aplicacions d'escriptori Windows/Mac/Linux</li>
+                <li>💾 Sistemes amb persistència de dades</li>
+                <li>📦 Executables distribuïbles</li>
+            </ul>
+
+            <div class="info-box">
+                <div class="info-box-title">🔜 Proper Bloc</div>
+                <p><strong>Bloc 3: Gestió i Anàlisi de Dades</strong></p>
+                <ul style="margin-top:0.5rem">
+                    <li>Pandas per anàlisi de dades</li>
+                    <li>Visualització amb Matplotlib/Plotly</li>
+                    <li>Estadística i anàlisi predictiva</li>
+                    <li>Generació automàtica de reports</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        hljs.highlightAll();
+        function copyCode(btn){const code=btn.closest('.code-container').querySelector('code').textContent;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✓ Copiat!';setTimeout(()=>btn.textContent='Copiar',2000)})}
+    </script>
+</body>
+</html>

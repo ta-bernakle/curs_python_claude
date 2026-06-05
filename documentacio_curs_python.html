@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentació del Projecte: Curs Python per a Professionals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #1a1a2e;
+            --color-secondary: #16213e;
+            --color-accent: #0f3460;
+            --color-highlight: #e94560;
+            --color-text: #2d3436;
+            --color-text-light: #636e72;
+            --color-bg: #f8f9fa;
+            --color-bg-alt: #ffffff;
+            --color-border: #e1e8ed;
+            --color-code-bg: #f4f4f9;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Crimson Pro', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 18px;
+            line-height: 1.7;
+            color: var(--color-text);
+            background: var(--color-bg);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-accent) 100%);
+            color: white;
+            padding: 6rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.02) 10px,
+                rgba(255,255,255,0.02) 20px
+            );
+            pointer-events: none;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .meta-item {
+            border-left: 3px solid var(--color-highlight);
+            padding-left: 1rem;
+        }
+
+        .meta-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--color-bg-alt);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--color-text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-highlight);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            background: var(--color-bg-alt);
+            margin: 3rem auto;
+            max-width: 1200px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        section {
+            padding: 4rem 3rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--color-highlight);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--color-secondary);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-top: 2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            color: var(--color-text);
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.75rem;
+            padding-left: 0.5rem;
+        }
+
+        ul li::marker {
+            color: var(--color-highlight);
+        }
+
+        strong {
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 6px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card h4 {
+            margin-top: 0;
+            color: var(--color-primary);
+        }
+
+        .card-number {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--color-highlight);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Module Structure */
+        .module {
+            background: var(--color-bg);
+            border-left: 4px solid var(--color-accent);
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .module-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 0;
+        }
+
+        .module-duration {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            background: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .module-topics {
+            list-style: none;
+            margin: 1rem 0 0 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .module-topics li {
+            padding-left: 1.5rem;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-topics li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-highlight);
+            font-weight: 700;
+        }
+
+        /* Code blocks */
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.9em;
+            background: var(--color-code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            color: var(--color-accent);
+        }
+
+        pre {
+            background: var(--color-primary);
+            color: #e0e0e0;
+            padding: 1.5rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        /* Info boxes */
+        .info-box {
+            background: linear-gradient(135deg, #667eea22 0%, #764ba222 100%);
+            border-left: 4px solid var(--color-highlight);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .info-box-title {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: var(--color-primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        tr:hover {
+            background: var(--color-bg);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-primary);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 3rem 2rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            header {
+                background: white;
+                color: black;
+            }
+
+            nav {
+                display: none;
+            }
+
+            main {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Curs Python per a Professionals</h1>
+            <p class="subtitle">Automatització, Anàlisi de Dades i Desenvolupament d'Aplicacions per a la Indústria</p>
+            
+            <div class="project-meta">
+                <div class="meta-item">
+                    <div class="meta-label">Tipus de Projecte</div>
+                    <div class="meta-value">Curs de Programació</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Llenguatge</div>
+                    <div class="meta-value">Python 3.x</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Nivell</div>
+                    <div class="meta-value">Intermedi - Avançat</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Durada Estimada</div>
+                    <div class="meta-value">12-16 setmanes</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#resum">Resum Executiu</a></li>
+                <li><a href="#objectius">Objectius</a></li>
+                <li><a href="#metodologia">Metodologia</a></li>
+                <li><a href="#estructura">Estructura</a></li>
+                <li><a href="#moduls">Mòduls del Curs</a></li>
+                <li><a href="#exemples">Exemples de Contingut</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section id="resum">
+            <h2>Resum Executiu</h2>
+            <p>Aquest projecte consisteix en el disseny i desenvolupament d'un curs complet de programació Python orientat a professionals amb coneixements bàsics del llenguatge que vulguin estructurar i aprofundir els seus coneixements per aplicar-los en contextos industrials i comercials reals.</p>
+
+            <div class="info-box">
+                <div class="info-box-title">🎯 Propòsit Principal</div>
+                <p>Capacitar professionals perquè puguin crear aplicacions pràctiques que millorin l'eficiència operativa en entorns de producció industrial (especialment en el sector de la impremta comercial) i desenvolupar eines d'anàlisi financera per a la gestió d'inversions i creació de bots de trading.</p>
+            </div>
+
+            <h3>Públic Objectiu</h3>
+            <p>El curs està dissenyat específicament per a:</p>
+            <ul>
+                <li><strong>Professionals de la indústria</strong> que volen automatitzar processos i millorar l'eficiència dels seus negocis</li>
+                <li><strong>Gestors de producció</strong> que necessiten eines d'anàlisi de dades per prendre millors decisions</li>
+                <li><strong>Emprenedors</strong> que volen diversificar les seves fonts d'ingressos mitjançant aplicacions financeres</li>
+                <li><strong>Programadors autodidactes</strong> que tenen coneixements bàsics però els falta estructura i organització</li>
+            </ul>
+
+            <h3>Característiques Clau</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-number">01</div>
+                    <h4>Estructura Modular</h4>
+                    <p>Organitzat en mini-cursos independents que permeten aprendre de manera progressiva i flexible.</p>
+                </div>
+                <div class="card">
+                    <div class="card-number">02</div>
+                    <h4>Aprenentatge Interactiu</h4>
+                    <p>Exemples pràctics executables i qüestionaris d'autoavaluació per consolidar cada concepte.</p>
+                </div>
+                <div class="card">
+                    <div class="card-number">03</div>
+                    <h4>Aplicació Real</h4>
+                    <p>Casos d'ús directament aplicables a la impremta comercial, gestió de producció i anàlisi financera.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="objectius">
+            <h2>Objectius del Curs</h2>
+
+            <h3>Objectius d'Aprenentatge</h3>
+            <p>Al finalitzar el curs, els participants seran capaços de:</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <h4>📚 Fonaments Sòlids</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>✓ Comprendre l'estructura de programació orientada a objectes</li>
+                        <li>✓ Aplicar patrons de disseny en projectes reals</li>
+                        <li>✓ Gestionar errors i excepcions de manera professional</li>
+                        <li>✓ Escriure codi net, llegible i mantenible</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>🏭 Aplicacions Industrials</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>✓ Crear aplicacions d'escriptori per gestionar processos de producció</li>
+                        <li>✓ Desenvolupar eines de control de qualitat i seguiment</li>
+                        <li>✓ Automatitzar tasques repetitives en entorns productius</li>
+                        <li>✓ Generar informes i visualitzacions de dades de producció</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>📊 Anàlisi de Dades</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>✓ Processar i analitzar grans volums de dades de producció</li>
+                        <li>✓ Crear dashboards interactius per la presa de decisions</li>
+                        <li>✓ Implementar anàlisi predictiva bàsica</li>
+                        <li>✓ Integrar dades de múltiples fonts</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>💰 Aplicacions Financeres</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>✓ Analitzar actius financers (accions, criptomonedes, metalls)</li>
+                        <li>✓ Crear bots d'arbitratge i trading algorítmic</li>
+                        <li>✓ Implementar estratègies d'inversió automatitzades</li>
+                        <li>✓ Gestionar portfolis d'inversió amb Python</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Competències Tècniques</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Àrea</th>
+                        <th>Competències</th>
+                        <th>Eines i Llibreries</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Desenvolupament d'Apps</strong></td>
+                        <td>GUI, bases de dades, arquitectura MVC</td>
+                        <td>Tkinter, PyQt, SQLite, SQLAlchemy</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Anàlisi de Dades</strong></td>
+                        <td>Processament, visualització, estadística</td>
+                        <td>Pandas, NumPy, Matplotlib, Plotly</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Automatització</strong></td>
+                        <td>Scripts, tasques programades, APIs</td>
+                        <td>Schedule, Requests, Selenium</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trading i Finances</strong></td>
+                        <td>APIs financeres, anàlisi tècnic, bots</td>
+                        <td>ccxt, yfinance, TA-Lib, Backtrader</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="metodologia">
+            <h2>Metodologia Pedagògica</h2>
+
+            <h3>Enfocament Didàctic</h3>
+            <p>El curs segueix una metodologia basada en l'aprenentatge pràctic i progressiu, dissenyada per maximitzar la retenció i l'aplicació immediata dels coneixements.</p>
+
+            <h4>1. Cicle d'Aprenentatge per Mòdul</h4>
+            <p>Cada mòdul segueix un cicle estructurat en quatre fases:</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-number">FASE 1</div>
+                    <h4>Teoria Prèvia</h4>
+                    <p><strong>Lectura Autoguiada (30-45 min)</strong></p>
+                    <ul style="margin-left: 0; list-style: none; margin-top: 1rem;">
+                        <li>→ Conceptes teòrics fonamentals</li>
+                        <li>→ Diagrames i esquemes visuals</li>
+                        <li>→ Exemples conceptuals</li>
+                        <li>→ Enllaços a recursos addicionals</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-number">FASE 2</div>
+                    <h4>Pràctica Interactiva</h4>
+                    <p><strong>Exemples Executables (60-90 min)</strong></p>
+                    <ul style="margin-left: 0; list-style: none; margin-top: 1rem;">
+                        <li>→ Codi comentat pas a pas</li>
+                        <li>→ Exercicis interactius</li>
+                        <li>→ Modificacions proposades</li>
+                        <li>→ Debugging guiat</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-number">FASE 3</div>
+                    <h4>Avaluació</h4>
+                    <p><strong>Mini-Qüestionari (15-20 min)</strong></p>
+                    <ul style="margin-left: 0; list-style: none; margin-top: 1rem;">
+                        <li>→ Preguntes de concepte</li>
+                        <li>→ Exercicis pràctics</li>
+                        <li>→ Anàlisi de codi</li>
+                        <li>→ Feedback immediat</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-number">FASE 4</div>
+                    <h4>Projecte Aplicat</h4>
+                    <p><strong>Mini-Projecte Real (2-4 hores)</strong></p>
+                    <ul style="margin-left: 0; list-style: none; margin-top: 1rem;">
+                        <li>→ Cas d'ús industrial o financer</li>
+                        <li>→ Implementació completa</li>
+                        <li>→ Solució de referència</li>
+                        <li>→ Extensions proposades</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>2. Estratègies d'Ensenyament</h4>
+
+            <div class="info-box">
+                <div class="info-box-title">🎓 Aprenentatge Basat en Projectes</div>
+                <p>Cada bloc de coneixement culmina amb un projecte real aplicable directament a l'entorn professional de l'estudiant. Els projectes estan dissenyats per ser immediatament útils i serveixen com a portfolio personal.</p>
+            </div>
+
+            <h5>Progressió Adaptativa</h5>
+            <ul>
+                <li><strong>Dels fonaments a l'especialització:</strong> Comença amb conceptes estructurals bàsics i evoluciona cap a aplicacions específiques</li>
+                <li><strong>De simple a complex:</strong> Cada concepte es construeix sobre els anteriors de manera incremental</li>
+                <li><strong>De genèric a específic:</strong> S'introdueixen conceptes generals que després s'apliquen a casos d'ús concrets</li>
+            </ul>
+
+            <h5>Exemples Contextualitzats</h5>
+            <p>Tots els exemples i exercicis estan contextualitzats en tres àmbits principals:</p>
+            <ol>
+                <li><strong>Gestió d'Impremta:</strong> Control de comandes, gestió d'estocs, planificació de producció, càlcul de costos</li>
+                <li><strong>Anàlisi de Producció:</strong> KPIs, eficiència de màquines, control de qualitat, optimització de processos</li>
+                <li><strong>Trading i Finances:</strong> Anàlisi de mercats, gestió de portfolis, bots d'arbitratge, backtesting d'estratègies</li>
+            </ol>
+
+            <h4>3. Materials d'Aprenentatge</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tipus de Material</th>
+                        <th>Format</th>
+                        <th>Propòsit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Documents Teòrics</td>
+                        <td>PDF / Markdown interactiu</td>
+                        <td>Lectura prèvia i consulta posterior</td>
+                    </tr>
+                    <tr>
+                        <td>Notebooks Interactius</td>
+                        <td>Jupyter Notebooks</td>
+                        <td>Pràctica guiada amb codi executable</td>
+                    </tr>
+                    <tr>
+                        <td>Scripts d'Exemple</td>
+                        <td>Fitxers .py comentats</td>
+                        <td>Referències per a projectes reals</td>
+                    </tr>
+                    <tr>
+                        <td>Qüestionaris</td>
+                        <td>Web interactiu / Python quiz</td>
+                        <td>Autoavaluació i reforç de conceptes</td>
+                    </tr>
+                    <tr>
+                        <td>Plantilles de Projecte</td>
+                        <td>Repositoris GitHub</td>
+                        <td>Punt de partida per a implementacions</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>4. Sistema d'Avaluació</h4>
+            <p>L'avaluació és contínua i formativa, centrada en la capacitat d'aplicar els coneixements més que en la memorització:</p>
+
+            <ul>
+                <li><strong>Qüestionaris de comprensió (20%):</strong> Verificació de conceptes teòrics fonamentals</li>
+                <li><strong>Exercicis pràctics (30%):</strong> Resolució de problemes específics amb codi</li>
+                <li><strong>Mini-projectes per mòdul (30%):</strong> Aplicacions funcionals dels conceptes apresos</li>
+                <li><strong>Projecte final integrador (20%):</strong> Aplicació completa que combini múltiples mòduls</li>
+            </ul>
+
+            <div class="info-box">
+                <div class="info-box-title">💡 Aprenentatge Autodirigit</div>
+                <p>El curs està dissenyat perquè cada participant pugui avançar al seu ritme. No hi ha límits de temps rígids, però es proporcionen estimacions de dedicació per ajudar a planificar l'aprenentatge de manera efectiva.</p>
+            </div>
+        </section>
+
+        <section id="estructura">
+            <h2>Estructura General del Curs</h2>
+
+            <h3>Organització en Blocs Temàtics</h3>
+            <p>El curs s'organitza en 5 blocs temàtics principals, cadascun format per diversos mòduls. La durada total estimada és de 12-16 setmanes amb una dedicació de 8-12 hores setmanals.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bloc</th>
+                        <th>Mòduls</th>
+                        <th>Durada</th>
+                        <th>Objectiu Principal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Bloc 1: Fonaments Estructurals</strong></td>
+                        <td>4 mòduls</td>
+                        <td>2-3 setmanes</td>
+                        <td>Consolidar conceptes de programació estructurada i POO</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bloc 2: Desenvolupament d'Aplicacions</strong></td>
+                        <td>5 mòduls</td>
+                        <td>3-4 setmanes</td>
+                        <td>Crear aplicacions d'escriptori i mòbils funcionals</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bloc 3: Gestió de Dades</strong></td>
+                        <td>4 mòduls</td>
+                        <td>2-3 setmanes</td>
+                        <td>Dominar l'anàlisi i visualització de dades</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bloc 4: Automatització Industrial</strong></td>
+                        <td>4 mòduls</td>
+                        <td>2-3 setmanes</td>
+                        <td>Automatitzar processos de producció i gestió</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bloc 5: Aplicacions Financeres</strong></td>
+                        <td>5 mòduls</td>
+                        <td>3-4 setmanes</td>
+                        <td>Desenvolupar eines d'anàlisi i trading automatitzat</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Flux d'Aprenentatge Recomanat</h3>
+            <p>Tot i que els mòduls estan dissenyats per ser independents després del Bloc 1, es recomana seguir l'ordre proposat per a una progressió òptima:</p>
+
+            <div class="info-box">
+                <div class="info-box-title">📌 Ruta Recomanada</div>
+                <p><strong>Bloc 1 (Obligatori) → Bloc 2 + Bloc 3 (Paral·lel) → Bloc 4 o Bloc 5 (segons prioritat) → Projecte Final Integrador</strong></p>
+                <p style="margin-top: 1rem;">Els blocs 2 i 3 es poden cursar simultàniament ja que tenen pocs prerequisits entre ells. Els blocs 4 i 5 requereixen coneixements dels blocs anteriors però són independents entre si.</p>
+            </div>
+
+            <h3>Prerequisits</h3>
+            <h4>Coneixements Previs Necessaris</h4>
+            <ul>
+                <li>Sintaxi bàsica de Python (variables, tipus de dades, operadors)</li>
+                <li>Estructures de control (if/else, bucles for/while)</li>
+                <li>Funcions bàsiques (definició, paràmetres, retorn)</li>
+                <li>Estructures de dades simples (llistes, diccionaris, tuples)</li>
+                <li>Lectura i escriptura de fitxers bàsica</li>
+            </ul>
+
+            <h4>Coneixements que Adquiriràs</h4>
+            <ul>
+                <li><strong>Programació Orientada a Objectes:</strong> Classes, herència, polimorfisme, encapsulació</li>
+                <li><strong>Patrons de Disseny:</strong> MVC, Singleton, Factory, Observer, Strategy</li>
+                <li><strong>Gestió Avançada d'Errors:</strong> Excepcions personalitzades, logging, debugging</li>
+                <li><strong>Bases de Dades:</strong> SQL, ORM, optimització de consultes</li>
+                <li><strong>Desenvolupament d'Interfícies:</strong> GUI amb Tkinter/PyQt, responsive design</li>
+                <li><strong>APIs i Web Scraping:</strong> Requests, BeautifulSoup, Selenium</li>
+                <li><strong>Anàlisi de Dades:</strong> Pandas, NumPy, visualització amb Matplotlib/Plotly</li>
+                <li><strong>Trading Algorítmic:</strong> APIs financeres, backtesting, gestió de risc</li>
+            </ul>
+
+            <h3>Eines i Entorn de Desenvolupament</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Llenguatge i Versions</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Python 3.10 o superior</li>
+                        <li>→ pip / conda per gestió de paquets</li>
+                        <li>→ venv per entorns virtuals</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>IDE Recomanats</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ PyCharm (Community o Professional)</li>
+                        <li>→ Visual Studio Code + extensions</li>
+                        <li>→ Jupyter Lab per notebooks</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Control de Versions</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Git per gestió de codi</li>
+                        <li>→ GitHub per repositoris</li>
+                        <li>→ GitHub Desktop (opcional)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Llibreries Principals</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Pandas, NumPy, Matplotlib</li>
+                        <li>→ PyQt5/6 o Tkinter</li>
+                        <li>→ SQLAlchemy, requests</li>
+                        <li>→ ccxt, yfinance, TA-Lib</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="moduls">
+            <h2>Mòduls Detallats del Curs</h2>
+
+            <h3>Bloc 1: Fonaments Estructurals de Programació</h3>
+            <p>Aquest bloc consolida els fonaments de la programació estructurada i introdueix els conceptes de programació orientada a objectes, essencials per desenvolupar aplicacions robustes i mantenibles.</p>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 1.1: Programació Orientada a Objectes (POO)</h4>
+                    <span class="module-duration">8-10 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Comprendre i aplicar els principis fonamentals de la POO per estructurar millor el codi.</p>
+                <ul class="module-topics">
+                    <li>Classes i objectes: definició i instanciació</li>
+                    <li>Atributs i mètodes: públics, privats i protegits</li>
+                    <li>Encapsulació i abstracció</li>
+                    <li>Herència simple i múltiple</li>
+                    <li>Polimorfisme i sobrecàrrega de mètodes</li>
+                    <li>Mètodes especials (__init__, __str__, __repr__)</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Sistema de gestió de comandes per a una impremta (classes Client, Comanda, Producte, Impremta)</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 1.2: Gestió Avançada d'Errors i Excepcions</h4>
+                    <span class="module-duration">6-8 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Implementar gestió professional d'errors que faci les aplicacions robustes i fiables.</p>
+                <ul class="module-topics">
+                    <li>Try-except-else-finally: ús correcte</li>
+                    <li>Excepcions personalitzades</li>
+                    <li>Logging: configuració i millors pràctiques</li>
+                    <li>Debugging amb pdb i IDE</li>
+                    <li>Assert i validació de dades</li>
+                    <li>Context managers (with statement)</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Sistema de validació i logging per a l'aplicació de gestió de comandes</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 1.3: Estructures de Dades Avançades</h4>
+                    <span class="module-duration">8-10 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Dominar estructures de dades avançades per optimitzar l'emmagatzematge i accés a la informació.</p>
+                <ul class="module-topics">
+                    <li>Comprehensions (list, dict, set)</li>
+                    <li>Collections: namedtuple, defaultdict, Counter, deque</li>
+                    <li>Iteradors i generadors</li>
+                    <li>Decoradors: concepte i implementació</li>
+                    <li>Lambda functions i funcions d'ordre superior</li>
+                    <li>Map, filter, reduce</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Sistema de processament de dades de producció amb generadors per optimitzar memòria</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 1.4: Patrons de Disseny Essencials</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Aplicar patrons de disseny que millorin la qualitat, mantenibilitat i escalabilitat del codi.</p>
+                <ul class="module-topics">
+                    <li>Singleton: gestió d'instàncies úniques</li>
+                    <li>Factory: creació d'objectes</li>
+                    <li>Observer: sistema d'esdeveniments</li>
+                    <li>Strategy: algoritmes intercanviables</li>
+                    <li>MVC: Model-Vista-Controlador</li>
+                    <li>Repository: abstracció d'accés a dades</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Refactorització del sistema de gestió amb patrons MVC i Repository</p>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Bloc 2: Desenvolupament d'Aplicacions</h3>
+            <p>Aquest bloc se centra en la creació d'aplicacions d'escriptori i mòbils amb interfícies gràfiques professionals i funcionalitats completes.</p>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 2.1: Introducció a GUI amb Tkinter</h4>
+                    <span class="module-duration">8-10 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Crear interfícies gràfiques funcionals i intuïtives amb la llibreria estàndard de Python.</p>
+                <ul class="module-topics">
+                    <li>Widgets bàsics: Label, Button, Entry, Text</li>
+                    <li>Layout managers: pack, grid, place</li>
+                    <li>Frames i organització de l'interfície</li>
+                    <li>Events i binding</li>
+                    <li>Menús i barres d'eines</li>
+                    <li>Diàlegs i finestres modals</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Aplicació de càlcul de pressupostos d'impremta amb GUI</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 2.2: GUI Avançada amb PyQt</h4>
+                    <span class="module-duration">12-15 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Desenvolupar aplicacions professionals amb PyQt5/6 utilitzant Qt Designer.</p>
+                <ul class="module-topics">
+                    <li>Arquitectura de PyQt i Qt Designer</li>
+                    <li>Widgets avançats: QTableView, QTreeView, QCharts</li>
+                    <li>Model-View architecture</li>
+                    <li>Signals i Slots</li>
+                    <li>Estils i temes personalitzats (QSS)</li>
+                    <li>Threading per operacions llargues</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Dashboard de control de producció en temps real</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 2.3: Bases de Dades amb SQLite i SQLAlchemy</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Integrar bases de dades relacionals en aplicacions per persistència de dades.</p>
+                <ul class="module-topics">
+                    <li>SQL bàsic: CREATE, SELECT, INSERT, UPDATE, DELETE</li>
+                    <li>SQLite i gestió de connexions</li>
+                    <li>ORM amb SQLAlchemy: models i sessions</li>
+                    <li>Relacions: one-to-many, many-to-many</li>
+                    <li>Migracions i versionat d'esquema</li>
+                    <li>Optimització de consultes i índexs</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Sistema complet de gestió d'inventari amb base de dades</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 2.4: Empaquetat i Distribució d'Aplicacions</h4>
+                    <span class="module-duration">6-8 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Crear executables standalone per distribuir aplicacions a usuaris finals.</p>
+                <ul class="module-topics">
+                    <li>PyInstaller: creació d'executables</li>
+                    <li>Gestió de recursos i assets</li>
+                    <li>Icones i metadata de l'aplicació</li>
+                    <li>Instal·ladors amb NSIS o Inno Setup</li>
+                    <li>Auto-actualització d'aplicacions</li>
+                    <li>Code signing i certificats</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Empaquetar l'aplicació de gestió per distribució</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 2.5: Aplicacions Mòbils amb Kivy</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Desenvolupar aplicacions cross-platform per Android i iOS.</p>
+                <ul class="module-topics">
+                    <li>Introducció a Kivy i KivyMD</li>
+                    <li>Layouts i widgets mòbils</li>
+                    <li>Gestures i touch events</li>
+                    <li>Integració amb sensors i càmera</li>
+                    <li>Buildozer: compilació per Android</li>
+                    <li>Publicació a Google Play Store</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> App mòbil de seguiment de producció en temps real</p>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Bloc 3: Gestió i Anàlisi de Dades</h3>
+            <p>Dominar les eines d'anàlisi de dades per processar, analitzar i visualitzar informació de producció i negoci.</p>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 3.1: Pandas per Anàlisi de Dades</h4>
+                    <span class="module-duration">12-15 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Processar i transformar grans volums de dades de manera eficient.</p>
+                <ul class="module-topics">
+                    <li>DataFrames i Series: creació i manipulació</li>
+                    <li>Lectura de CSV, Excel, SQL, JSON</li>
+                    <li>Filtratge, ordenació i agrupació</li>
+                    <li>Merge, join i concatenació de datasets</li>
+                    <li>Pivot tables i cross-tabulation</li>
+                    <li>Time series i resampling</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Anàlisi de rendiment de màquines d'impremta amb dades històriques</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 3.2: Visualització de Dades</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Crear visualitzacions professionals i dashboards interactius.</p>
+                <ul class="module-topics">
+                    <li>Matplotlib: gràfics estàtics professionals</li>
+                    <li>Seaborn: visualitzacions estadístiques</li>
+                    <li>Plotly: gràfics interactius</li>
+                    <li>Dashboards amb Plotly Dash</li>
+                    <li>Exportació a PDF i imatges</li>
+                    <li>Best practices en visualització</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Dashboard interactiu de KPIs de producció</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 3.3: Estadística i Anàlisi Predictiva</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Aplicar tècniques estadístiques per predir tendències i optimitzar processos.</p>
+                <ul class="module-topics">
+                    <li>Estadística descriptiva amb NumPy</li>
+                    <li>Distribucions i probabilitats</li>
+                    <li>Correlacions i regressions</li>
+                    <li>Anàlisi de tendències (trending)</li>
+                    <li>Predicció amb scikit-learn bàsic</li>
+                    <li>Detecció d'anomalies</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Predictor de demanda de productes d'impremta</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 3.4: Automatització de Reports</h4>
+                    <span class="module-duration">8-10 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Generar informes automàtics en diversos formats (PDF, Excel, HTML).</p>
+                <ul class="module-topics">
+                    <li>Generació de PDF amb ReportLab</li>
+                    <li>Creació d'Excel amb openpyxl i xlsxwriter</li>
+                    <li>Templates HTML amb Jinja2</li>
+                    <li>Enviament automàtic d'emails</li>
+                    <li>Programació de reports amb Schedule</li>
+                    <li>Integració amb cloud storage</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Sistema d'informes automàtics setmanals de producció</p>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Bloc 4: Automatització Industrial</h3>
+            <p>Aplicar Python per automatitzar processos de producció, control de qualitat i gestió operativa.</p>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 4.1: Web Scraping i APIs</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Obtenir dades automàticament de webs i integrar sistemes via APIs.</p>
+                <ul class="module-topics">
+                    <li>Requests: peticions HTTP</li>
+                    <li>BeautifulSoup: parsing d'HTML</li>
+                    <li>Selenium: automatització de navegadors</li>
+                    <li>APIs REST: consum i creació</li>
+                    <li>Autenticació: OAuth, API keys, JWT</li>
+                    <li>Rate limiting i gestió d'errors</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Scraper de preus de materials d'impremta i comparador automàtic</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 4.2: Automatització de Tasques</h4>
+                    <span class="module-duration">8-10 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Programar i executar tasques automàtiques de manera fiable.</p>
+                <ul class="module-topics">
+                    <li>Schedule: programació de tasques</li>
+                    <li>APScheduler: tasques més complexes</li>
+                    <li>Cron jobs i Task Scheduler</li>
+                    <li>Automatització de fitxers (watchdog)</li>
+                    <li>Notificacions (email, Slack, Telegram)</li>
+                    <li>Logging i monitorització</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Sistema de backup automàtic i sincronització de dades de producció</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 4.3: Processament d'Imatges per Control de Qualitat</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Implementar sistemes de visió per màquina per control de qualitat automatitzat.</p>
+                <ul class="module-topics">
+                    <li>OpenCV: bàsics de processament d'imatge</li>
+                    <li>Detecció de defectes en impressions</li>
+                    <li>OCR amb Tesseract</li>
+                    <li>Anàlisi de color i contrast</li>
+                    <li>Comparació d'imatges</li>
+                    <li>Classificació amb machine learning bàsic</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Sistema de detecció de defectes en productes impresos</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 4.4: Integració amb Maquinària i IoT</h4>
+                    <span class="module-duration">8-10 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Connectar Python amb dispositius físics i sensors per monitorització i control.</p>
+                <ul class="module-topics">
+                    <li>Comunicació serial (pySerial)</li>
+                    <li>MQTT per IoT</li>
+                    <li>Raspberry Pi i sensors</li>
+                    <li>Lectura de dades en temps real</li>
+                    <li>Protocols industrials (Modbus, OPC-UA)</li>
+                    <li>Alertes i dashboard en temps real</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Monitor de temperatura i humitat de l'entorn de producció</p>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Bloc 5: Aplicacions Financeres i Trading</h3>
+            <p>Desenvolupar eines d'anàlisi financera, gestió de portfolis i bots de trading algorítmic.</p>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 5.1: Anàlisi Tècnic i Fonamental</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Aplicar indicadors tècnics i fonamentals per analitzar actius financers.</p>
+                <ul class="module-topics">
+                    <li>yfinance: obtenció de dades de mercats</li>
+                    <li>TA-Lib: indicadors tècnics (RSI, MACD, Bollinger)</li>
+                    <li>Candlestick patterns</li>
+                    <li>Anàlisi de volum i OBV</li>
+                    <li>Ratios financers fonamentals</li>
+                    <li>Visualització de gràfics financers</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Analitzador multi-actiu amb dashboards interactius</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 5.2: APIs d'Exchanges i Criptomonedes</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Integrar amb exchanges de criptomonedes per obtenir dades i executar ordres.</p>
+                <ul class="module-topics">
+                    <li>ccxt: llibreria universal d'exchanges</li>
+                    <li>Obtenció de preus i orderbooks</li>
+                    <li>Execució d'ordres (market, limit, stop)</li>
+                    <li>Gestió de portfolios</li>
+                    <li>WebSockets per dades en temps real</li>
+                    <li>Seguretat: gestió de claus API</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Monitor de múltiples exchanges amb alertes de preu</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 5.3: Backtesting i Estratègies de Trading</h4>
+                    <span class="module-duration">12-15 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Desenvolupar, testejar i optimitzar estratègies de trading.</p>
+                <ul class="module-topics">
+                    <li>Backtrader: framework de backtesting</li>
+                    <li>Creació d'estratègies personalitzades</li>
+                    <li>Optimització de paràmetres</li>
+                    <li>Càlcul de mètriques (Sharpe, Sortino, drawdown)</li>
+                    <li>Walk-forward analysis</li>
+                    <li>Paper trading abans de live</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Backtesting d'estratègia de mitjanes mòbils amb optimització</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 5.4: Bots d'Arbitratge</h4>
+                    <span class="module-duration">12-15 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Implementar bots que aprofitin diferències de preu entre exchanges.</p>
+                <ul class="module-topics">
+                    <li>Tipus d'arbitratge: simple, triangular, estadístic</li>
+                    <li>Detecció d'oportunitats en temps real</li>
+                    <li>Execució ràpida d'ordres</li>
+                    <li>Gestió de fees i slippage</li>
+                    <li>Risk management i stop-loss</li>
+                    <li>Monitorització i logging avançat</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Bot d'arbitratge simple entre dos exchanges amb gestió de risc</p>
+            </div>
+
+            <div class="module">
+                <div class="module-header">
+                    <h4 class="module-title">Mòdul 5.5: Gestió Avançada de Portfolis</h4>
+                    <span class="module-duration">10-12 hores</span>
+                </div>
+                <p><strong>Objectiu:</strong> Crear sistemes de gestió i rebalanceig automàtic de portfolis d'inversió.</p>
+                <ul class="module-topics">
+                    <li>Modern Portfolio Theory</li>
+                    <li>Optimització de Markowitz</li>
+                    <li>Diversificació i correlacions</li>
+                    <li>Rebalanceig automàtic</li>
+                    <li>Tax-loss harvesting</li>
+                    <li>Reports de rendiment personalitzats</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>Projecte:</strong> Sistema complet de gestió de portfolio amb rebalanceig automàtic</p>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Projecte Final Integrador</h3>
+            <div class="info-box">
+                <div class="info-box-title">🎯 Projecte Capstone</div>
+                <p><strong>Durada:</strong> 3-4 setmanes</p>
+                <p><strong>Objectiu:</strong> Integrar múltiples mòduls en una aplicació completa i funcional que resolgui un problema real del teu negoci o interessos d'inversió.</p>
+                <p style="margin-top: 1rem;"><strong>Opcions de projecte:</strong></p>
+                <ul style="margin-top: 0.5rem;">
+                    <li><strong>Opció A (Industrial):</strong> Sistema complet de gestió d'impremta amb control de producció, inventari, anàlisi de rendiment i generació automàtica d'informes</li>
+                    <li><strong>Opció B (Financer):</strong> Plataforma de trading automatitzat amb múltiples estratègies, backtesting, gestió de portfolio i dashboard en temps real</li>
+                    <li><strong>Opció C (Híbrid):</strong> Sistema de gestió empresarial amb mòdul financer integrat per anàlisi de rendibilitat i previsió de fluxos</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="exemples">
+            <h2>Exemples de Contingut</h2>
+            <p>A continuació es mostren exemples del tipus de contingut que trobaràs en cada fase d'aprenentatge dels mòduls.</p>
+
+            <h3>Exemple 1: Teoria Prèvia (Mòdul 1.1 - POO)</h3>
+            <div class="info-box">
+                <div class="info-box-title">📖 Fragment de Lectura Teòrica</div>
+                <p style="margin-top: 1rem;"><strong>Què és una Classe?</strong></p>
+                <p>Una classe és un plànol o plantilla que defineix les característiques (atributs) i comportaments (mètodes) que tindran els objectes creats a partir d'ella. Pensa en una classe com el plànol d'una casa: el plànol defineix com serà la casa, però no és la casa en si mateixa.</p>
+                <p style="margin-top: 1rem;"><strong>Exemple conceptual:</strong></p>
+                <p>Si volem gestionar les comandes d'una impremta, podem crear una classe <code>Comanda</code> que defineixi què és una comanda: té un número, un client, uns productes, una data de lliurament, etc. Després, cada comanda específica (Comanda #001, Comanda #002) serà un objecte creat a partir d'aquesta classe.</p>
+            </div>
+
+            <h3>Exemple 2: Pràctica Interactiva (Mòdul 1.1 - POO)</h3>
+            <pre><code class="language-python"># Exemple Pràctic 1.1: Creació de la classe Comanda
+
+class Comanda:
+    """
+    Representa una comanda d'impremta.
+    
+    Atributs:
+        numero (str): Número únic de comanda
+        client (str): Nom del client
+        productes (list): Llista de productes a imprimir
+        data_lliurament (str): Data prevista de lliurament
+        estat (str): Estat actual de la comanda
+    """
+    
+    def __init__(self, numero, client, data_lliurament):
+        """Inicialitza una nova comanda."""
+        self.numero = numero
+        self.client = client
+        self.productes = []
+        self.data_lliurament = data_lliurament
+        self.estat = "Pendent"
+    
+    def afegir_producte(self, producte, quantitat):
+        """Afegeix un producte a la comanda."""
+        self.productes.append({
+            'producte': producte,
+            'quantitat': quantitat
+        })
+        print(f"✓ Afegit: {quantitat}x {producte}")
+    
+    def canviar_estat(self, nou_estat):
+        """Actualitza l'estat de la comanda."""
+        estats_valids = ["Pendent", "En Producció", "Acabada", "Lliurada"]
+        if nou_estat in estats_valids:
+            self.estat = nou_estat
+            print(f"✓ Estat actualitzat a: {nou_estat}")
+        else:
+            print(f"✗ Error: Estat '{nou_estat}' no vàlid")
+    
+    def __str__(self):
+        """Retorna una representació llegible de la comanda."""
+        return f"Comanda {self.numero} - {self.client} ({self.estat})"
+
+
+# PROVA EL CODI:
+# Crea una comanda i experimenta amb els mètodes
+
+comanda1 = Comanda("C-001", "Impremta Ràpida SL", "2025-04-15")
+print(comanda1)
+
+comanda1.afegir_producte("Fullets A5", 5000)
+comanda1.afegir_producte("Targetes de visita", 500)
+
+comanda1.canviar_estat("En Producció")
+print(f"\nEstat actual: {comanda1.estat}")
+print(f"Productes: {len(comanda1.productes)} articles diferents")
+</code></pre>
+
+            <div class="info-box" style="margin-top: 1.5rem;">
+                <div class="info-box-title">💪 Exercici Pràctic</div>
+                <p><strong>Tasca:</strong> Modifica el codi per afegir un mètode <code>calcular_total()</code> que calculi el preu total de la comanda. Assumeix que cada producte té un preu per unitat.</p>
+                <p style="margin-top: 0.5rem;"><strong>Pista:</strong> Hauràs de modificar el diccionari que s'afegeix a <code>self.productes</code> per incloure el preu.</p>
+            </div>
+
+            <h3>Exemple 3: Mini-Qüestionari (Mòdul 1.1 - POO)</h3>
+            <div class="card" style="margin-top: 2rem;">
+                <h4>Qüestionari d'Autoavaluació - POO Bàsica</h4>
+                
+                <p style="margin-top: 1.5rem;"><strong>Pregunta 1:</strong> Quina és la diferència entre una classe i un objecte?</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li style="list-style: lower-alpha;">Una classe és un tipus de variable, un objecte és el valor</li>
+                    <li style="list-style: lower-alpha;"><strong>Una classe és la plantilla, un objecte és una instància d'aquesta plantilla</strong> ✓</li>
+                    <li style="list-style: lower-alpha;">No hi ha diferència, són sinònims</li>
+                    <li style="list-style: lower-alpha;">Una classe és per a dades, un objecte per a funcions</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Pregunta 2:</strong> Què fa el mètode <code>__init__</code> en una classe?</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li style="list-style: lower-alpha;">Destrueix l'objecte quan ja no es necessita</li>
+                    <li style="list-style: lower-alpha;">Retorna una representació de text de l'objecte</li>
+                    <li style="list-style: lower-alpha;"><strong>Inicialitza els atributs de l'objecte quan es crea</strong> ✓</li>
+                    <li style="list-style: lower-alpha;">Compara dos objectes per igualtat</li>
+                </ul>
+
+                <p style="margin-top: 1.5rem;"><strong>Pregunta 3 (Pràctica):</strong> Escriu el codi per crear una instància de <code>Comanda</code> amb número "C-100", client "Editora BCN" i data de lliurament "2025-05-01".</p>
+                
+                <pre style="margin-top: 1rem;"><code class="language-python"># Resposta correcta:
+comanda_nova = Comanda("C-100", "Editora BCN", "2025-05-01")</code></pre>
+            </div>
+
+            <h3>Exemple 4: Aplicació a Cas Real (Mòdul 3.1 - Pandas)</h3>
+            <pre><code class="language-python"># Exemple Real: Anàlisi de Rendiment de Màquines d'Impremta
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Dades simulades de producció (normalment vindrien d'una BD o CSV)
+dades_produccio = {
+    'data': pd.date_range('2025-01-01', periods=90, freq='D'),
+    'maquina': ['Offset-1', 'Digital-1', 'Offset-2'] * 30,
+    'unitats_produides': [5000, 3200, 4800] * 30 + 
+                         [list(range(500, 590)) for _ in range(3)][0],
+    'temps_producció_hores': [8, 6.5, 7.5] * 30 + 
+                              [list(range(7, 16)) for _ in range(10)][0],
+    'defectes': [12, 8, 15] * 30 + [list(range(5, 95)) for _ in range(1)][0]
+}
+
+df = pd.DataFrame(dades_produccio)
+
+# 1. Calcular eficiència per màquina
+df['eficiencia'] = df['unitats_produides'] / df['temps_producció_hores']
+df['tasa_defectes'] = (df['defectes'] / df['unitats_produides']) * 100
+
+# 2. Anàlisi per màquina
+resum_maquines = df.groupby('maquina').agg({
+    'unitats_produides': 'sum',
+    'eficiencia': 'mean',
+    'tasa_defectes': 'mean',
+    'temps_producció_hores': 'sum'
+}).round(2)
+
+print("=== RESUM DE RENDIMENT PER MÀQUINA ===")
+print(resum_maquines)
+
+# 3. Identificar dies de baixa producció
+llindar_minim = df['unitats_produides'].quantile(0.25)
+dies_baixos = df[df['unitats_produides'] < llindar_minim]
+
+print(f"\n=== ALERTA: {len(dies_baixos)} dies amb producció inferior al 25% ===")
+print(dies_baixos[['data', 'maquina', 'unitats_produides']])
+
+# 4. Visualització
+fig, axes = plt.subplots(2, 1, figsize=(12, 8))
+
+# Gràfic 1: Tendència de producció
+for maquina in df['maquina'].unique():
+    dades_maquina = df[df['maquina'] == maquina]
+    axes[0].plot(dades_maquina['data'], 
+                 dades_maquina['unitats_produides'], 
+                 label=maquina, marker='o', alpha=0.7)
+
+axes[0].set_title('Tendència de Producció per Màquina', fontsize=14, fontweight='bold')
+axes[0].set_xlabel('Data')
+axes[0].set_ylabel('Unitats Produïdes')
+axes[0].legend()
+axes[0].grid(True, alpha=0.3)
+
+# Gràfic 2: Comparativa d'eficiència
+resum_maquines['eficiencia'].plot(kind='bar', ax=axes[1], color=['#e74c3c', '#3498db', '#2ecc71'])
+axes[1].set_title('Eficiència Mitjana per Màquina (unitats/hora)', fontsize=14, fontweight='bold')
+axes[1].set_ylabel('Unitats per Hora')
+axes[1].set_xlabel('Màquina')
+axes[1].grid(True, alpha=0.3, axis='y')
+
+plt.tight_layout()
+plt.savefig('analisi_rendiment_maquines.png', dpi=300, bbox_inches='tight')
+print("\n✓ Gràfics guardats com 'analisi_rendiment_maquines.png'")
+</code></pre>
+
+            <div class="info-box" style="margin-top: 1.5rem;">
+                <div class="info-box-title">🎯 Objectiu de l'Exemple</div>
+                <p>Aquest exemple mostra com analitzar dades de producció reals per:</p>
+                <ul>
+                    <li>Identificar màquines amb millor rendiment</li>
+                    <li>Detectar dies amb producció anòmala</li>
+                    <li>Visualitzar tendències per prendre decisions</li>
+                    <li>Generar informes automàtics per a la direcció</li>
+                </ul>
+            </div>
+
+            <h3>Exemple 5: Aplicació Financera (Mòdul 5.2 - APIs d'Exchanges)</h3>
+            <pre><code class="language-python"># Exemple Real: Monitor d'Arbitratge entre Exchanges
+
+import ccxt
+import time
+from datetime import datetime
+
+class MonitorArbitratge:
+    """
+    Monitora diferències de preu d'una criptomoneda entre exchanges
+    per detectar oportunitats d'arbitratge.
+    """
+    
+    def __init__(self, symbol='BTC/USDT', exchanges_list=None):
+        self.symbol = symbol
+        
+        # Inicialitzar exchanges
+        if exchanges_list is None:
+            exchanges_list = ['binance', 'kraken', 'coinbase']
+        
+        self.exchanges = {}
+        for exchange_id in exchanges_list:
+            try:
+                exchange_class = getattr(ccxt, exchange_id)
+                self.exchanges[exchange_id] = exchange_class()
+                print(f"✓ Connectat a {exchange_id}")
+            except Exception as e:
+                print(f"✗ Error connectant a {exchange_id}: {e}")
+    
+    def obtenir_preu(self, exchange_id):
+        """Obté el preu actual d'un exchange."""
+        try:
+            ticker = self.exchanges[exchange_id].fetch_ticker(self.symbol)
+            return {
+                'bid': ticker['bid'],  # Preu de compra
+                'ask': ticker['ask'],  # Preu de venda
+                'timestamp': ticker['timestamp']
+            }
+        except Exception as e:
+            print(f"Error obtenint preu de {exchange_id}: {e}")
+            return None
+    
+    def detectar_oportunitats(self, marge_minim=0.5):
+        """
+        Detecta oportunitats d'arbitratge.
+        
+        Args:
+            marge_minim: Percentatge mínim de diferència per considerar oportunitat
+        """
+        preus = {}
+        
+        # Obtenir preus de tots els exchanges
+        for exchange_id in self.exchanges.keys():
+            preu = self.obtenir_preu(exchange_id)
+            if preu:
+                preus[exchange_id] = preu
+        
+        if len(preus) < 2:
+            print("No hi ha suficients dades per comparar")
+            return
+        
+        # Trobar la millor oportunitat
+        millor_compra = min(preus.items(), key=lambda x: x[1]['ask'])
+        millor_venda = max(preus.items(), key=lambda x: x[1]['bid'])
+        
+        preu_compra = millor_compra[1]['ask']
+        preu_venda = millor_venda[1]['bid']
+        
+        # Calcular benefici potencial
+        diferencia = preu_venda - preu_compra
+        percentatge = (diferencia / preu_compra) * 100
+        
+        print(f"\n{'='*60}")
+        print(f"🕐 {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"{'='*60}")
+        print(f"Comprar a {millor_compra[0]}: ${preu_compra:.2f}")
+        print(f"Vendre a {millor_venda[0]}: ${preu_venda:.2f}")
+        print(f"Diferència: ${diferencia:.2f} ({percentatge:.2f}%)")
+        
+        if percentatge >= marge_minim:
+            print(f"✓ OPORTUNITAT DETECTADA! Marge: {percentatge:.2f}%")
+        else:
+            print(f"✗ Sense oportunitat (marge < {marge_minim}%)")
+        
+        return {
+            'compra': millor_compra,
+            'venda': millor_venda,
+            'benefici_percentatge': percentatge
+        }
+    
+    def monitoritzar(self, interval_segons=10, durada_minuts=5):
+        """
+        Monitoritza contínuament durant un temps determinat.
+        
+        Args:
+            interval_segons: Temps entre comprovacions
+            durada_minuts: Durada total del monitoratge
+        """
+        print(f"\n🚀 Iniciant monitoratge de {self.symbol}")
+        print(f"Interval: {interval_segons}s | Durada: {durada_minuts} min\n")
+        
+        iteracions = (durada_minuts * 60) // interval_segons
+        
+        for i in range(iteracions):
+            self.detectar_oportunitats()
+            if i < iteracions - 1:  # No esperar en l'última iteració
+                time.sleep(interval_segons)
+
+
+# EXEMPLE D'ÚS:
+if __name__ == "__main__":
+    # Crear monitor
+    monitor = MonitorArbitratge(symbol='BTC/USDT')
+    
+    # Detectar una sola vegada
+    monitor.detectar_oportunitats(marge_minim=0.5)
+    
+    # O monitoritzar contínuament
+    # monitor.monitoritzar(interval_segons=30, durada_minuts=2)
+</code></pre>
+
+            <div class="info-box" style="margin-top: 1.5rem;">
+                <div class="info-box-title">⚠️ Nota Important</div>
+                <p>Aquest exemple és educatiu. En trading real cal considerar:</p>
+                <ul>
+                    <li><strong>Fees de transacció:</strong> Cada exchange cobra comissions</li>
+                    <li><strong>Slippage:</strong> El preu pot variar entre detecció i execució</li>
+                    <li><strong>Temps de transferència:</strong> Moure cripto entre exchanges porta temps</li>
+                    <li><strong>Límits de withdrawal:</strong> Cada exchange té límits diaris</li>
+                    <li><strong>Gestió de risc:</strong> Mai invertir més del que pots permetre't perdre</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="roadmap">
+            <h2>Roadmap de Desenvolupament</h2>
+
+            <h3>Fases d'Implementació del Projecte</h3>
+            <p>El desenvolupament del curs seguirà un roadmap estructurat en 4 fases principals, amb una durada total estimada de 4-6 mesos.</p>
+
+            <h4>Fase 1: Disseny i Planificació (4-6 setmanes)</h4>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-number">Setmanes 1-2</div>
+                    <h4>Estructuració de Continguts</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Definir objectius d'aprenentatge per mòdul</li>
+                        <li>→ Crear l'esquema de tots els mòduls</li>
+                        <li>→ Identificar prerequisits i dependències</li>
+                        <li>→ Establir criteris d'avaluació</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-number">Setmanes 3-4</div>
+                    <h4>Desenvolupament de Materials Base</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Plantilles per a documents teòrics</li>
+                        <li>→ Estructura de notebooks interactius</li>
+                        <li>→ Format de qüestionaris</li>
+                        <li>→ Guies de projectes pràctics</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-number">Setmanes 5-6</div>
+                    <h4>Configuració d'Infraestructura</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Repositori GitHub del curs</li>
+                        <li>→ Entorn Jupyter interactiu</li>
+                        <li>→ Sistema de gestió de continguts</li>
+                        <li>→ Eines d'avaluació automàtica</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h4>Fase 2: Creació de Continguts - Blocs 1 i 2 (8-10 setmanes)</h4>
+            <table style="margin-top: 2rem;">
+                <thead>
+                    <tr>
+                        <th>Període</th>
+                        <th>Mòduls</th>
+                        <th>Entregables</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Setmanes 7-9</td>
+                        <td>Bloc 1 complet (Fonaments)</td>
+                        <td>
+                            • Documents teòrics (4 mòduls)<br>
+                            • Notebooks interactius (4 mòduls)<br>
+                            • Qüestionaris (4 mòduls)<br>
+                            • Projectes pràctics (4)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Setmanes 10-14</td>
+                        <td>Bloc 2 (Desenvolupament Apps)</td>
+                        <td>
+                            • Documents teòrics (5 mòduls)<br>
+                            • Exemples de codi (5 mòduls)<br>
+                            • Qüestionaris (5 mòduls)<br>
+                            • Projectes aplicats (5)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Setmana 15-16</td>
+                        <td>Revisió i Pilot</td>
+                        <td>
+                            • Test amb usuaris beta<br>
+                            • Correccions i millores<br>
+                            • Documentació addicional
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h4>Fase 3: Creació de Continguts - Blocs 3, 4 i 5 (10-12 setmanes)</h4>
+            <div class="module" style="margin-top: 2rem;">
+                <h4 style="margin: 0;">Setmanes 17-20: Bloc 3 (Gestió de Dades)</h4>
+                <ul style="margin: 1rem 0 0 1.5rem;">
+                    <li>Desenvolupament de 4 mòduls complets</li>
+                    <li>Datasets reals d'exemple per anàlisi</li>
+                    <li>Dashboards interactius de referència</li>
+                    <li>Casos pràctics del sector impremta</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h4 style="margin: 0;">Setmanes 21-24: Bloc 4 (Automatització Industrial)</h4>
+                <ul style="margin: 1rem 0 0 1.5rem;">
+                    <li>Desenvolupament de 4 mòduls complets</li>
+                    <li>Scripts d'automatització reutilitzables</li>
+                    <li>Exemples d'integració amb APIs reals</li>
+                    <li>Documentació de casos d'ús industrials</li>
+                </ul>
+            </div>
+
+            <div class="module">
+                <h4 style="margin: 0;">Setmanes 25-28: Bloc 5 (Aplicacions Financeres)</h4>
+                <ul style="margin: 1rem 0 0 1.5rem;">
+                    <li>Desenvolupament de 5 mòduls complets</li>
+                    <li>Estratègies de trading testejades</li>
+                    <li>Exemples amb dades històriques reals</li>
+                    <li>Guies de seguretat i gestió de risc</li>
+                </ul>
+            </div>
+
+            <h4>Fase 4: Projecte Final i Llançament (4-6 setmanes)</h4>
+            <div class="card-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <div class="card-number">Setmanes 29-30</div>
+                    <h4>Projecte Final Integrador</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Disseny de 3 opcions de projecte</li>
+                        <li>→ Guies detallades d'implementació</li>
+                        <li>→ Rúbriques d'avaluació</li>
+                        <li>→ Solucions de referència</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-number">Setmanes 31-32</div>
+                    <h4>Revisió i Poliment</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Revisió completa de continguts</li>
+                        <li>→ Correcció d'errors i typos</li>
+                        <li>→ Optimització de notebooks</li>
+                        <li>→ Millora de visualitzacions</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-number">Setmanes 33-34</div>
+                    <h4>Preparació per Llançament</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Documentació d'ús del curs</li>
+                        <li>→ Vídeos introductòris (opcional)</li>
+                        <li>→ Guia d'instal·lació d'eines</li>
+                        <li>→ FAQs i recursos addicionals</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Timeline Visual</h3>
+            <div class="info-box">
+                <div class="info-box-title">📅 Cronograma Estimat</div>
+                <table style="margin-top: 1rem;">
+                    <thead>
+                        <tr>
+                            <th>Mes</th>
+                            <th>Activitats Principals</th>
+                            <th>Percentatge Completat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mes 1-2</td>
+                            <td>Disseny, planificació i infraestructura</td>
+                            <td>15%</td>
+                        </tr>
+                        <tr>
+                            <td>Mes 2-4</td>
+                            <td>Blocs 1 i 2 (Fonaments i Apps)</td>
+                            <td>45%</td>
+                        </tr>
+                        <tr>
+                            <td>Mes 4-6</td>
+                            <td>Blocs 3, 4 i 5 (Dades, Automatització, Finances)</td>
+                            <td>85%</td>
+                        </tr>
+                        <tr>
+                            <td>Mes 6</td>
+                            <td>Projecte final, revisió i llançament</td>
+                            <td>100%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Recursos Necessaris</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>📚 Temps de Desenvolupament</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Dedicació setmanal: 15-20 hores</li>
+                        <li>→ Per mòdul: 8-12 hores creació</li>
+                        <li>→ Revisió i testing: 20% del temps</li>
+                        <li>→ Total estimat: 300-400 hores</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>💻 Eines i Plataformes</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ GitHub per hosting de codi</li>
+                        <li>→ Jupyter Book o MkDocs</li>
+                        <li>→ Canva/Figma per diagrames</li>
+                        <li>→ Loom per vídeos (opcional)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>💰 Costos Estimats</h4>
+                    <ul style="margin-left: 0; list-style: none;">
+                        <li>→ Hosting: Gratuït (GitHub Pages)</li>
+                        <li>→ Domini personalitzat: ~15€/any</li>
+                        <li>→ APIs de trading: Gratuït (testnet)</li>
+                        <li>→ Total anual: <50€</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Criteris d'Èxit</h3>
+            <ul>
+                <li><strong>Completitud:</strong> Tots els mòduls tenen teoria, pràctica, qüestionari i projecte</li>
+                <li><strong>Funcionalitat:</strong> Tots els exemples de codi s'executen sense errors</li>
+                <li><strong>Aplicabilitat:</strong> Almenys el 80% dels projectes són directament aplicables al negoci</li>
+                <li><strong>Progressió:</strong> Cada mòdul és comprensible havent completat els anteriors</li>
+                <li><strong>Avaluació:</strong> Els qüestionaris cobreixen adequadament els conceptes clau</li>
+            </ul>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <div class="info-box-title">🎯 Següents Passos Immediats</div>
+                <ol>
+                    <li>Revisar i aprovar aquesta documentació</li>
+                    <li>Decidir la plataforma de hosting (GitHub Pages, Notion, web pròpia)</li>
+                    <li>Crear el repositori base amb l'estructura de carpetes</li>
+                    <li>Començar amb el Mòdul 1.1 (POO) com a pilot</li>
+                    <li>Iterar i refinar el format basant-se en el pilot</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Documentació del Projecte: Curs Python per a Professionals</strong></p>
+            <p>Creat per Santi - Març 2026</p>
+            <p style="margin-top: 1rem; opacity: 0.7; font-size: 0.9rem;">
+                Aquest document és una guia completa per al desenvolupament del curs.<br>
+                Tots els mòduls, exemples i projectes estan dissenyats per aplicació real en contextos industrials i financers.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

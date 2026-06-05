@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 1.3: Estructures de Dades Avançades</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root {
+            --color-primary: #1a1a2e;
+            --color-accent: #0f3460;
+            --color-highlight: #e94560;
+            --color-success: #2ecc71;
+            --color-text: #2d3436;
+            --color-bg: #f8f9fa;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Crimson Pro', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); font-size: 18px; line-height: 1.7; color: var(--color-text); background: var(--color-bg); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        header { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%); color: white; padding: 3rem 0 2rem; }
+        h1 { font-family: var(--font-display); font-size: 3rem; font-weight: 900; margin-bottom: 1rem; }
+        h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 2rem; color: var(--color-primary); position: relative; display: inline-block; }
+        h2::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 60px; height: 4px; background: var(--color-highlight); }
+        h3 { font-family: var(--font-display); font-size: 1.8rem; margin: 2.5rem 0 1rem; color: #16213e; }
+        main { background: white; margin: 3rem auto; max-width: 1200px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        section { padding: 4rem 3rem; border-bottom: 1px solid #e1e8ed; }
+        section:last-child { border-bottom: none; }
+        .code-container { position: relative; margin: 2rem 0; }
+        .code-header { background: var(--color-primary); color: white; padding: 0.75rem 1.5rem; border-radius: 6px 6px 0 0; font-family: var(--font-mono); font-size: 0.85rem; display: flex; justify-content: space-between; }
+        .copy-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 0.75rem; }
+        pre { margin: 0; border-radius: 0 0 6px 6px; overflow-x: auto; }
+        code { font-family: var(--font-mono); }
+        .info-box { background: linear-gradient(135deg, #667eea11 0%, #764ba211 100%); border-left: 4px solid #3498db; padding: 1.5rem; margin: 2rem 0; border-radius: 0 6px 6px 0; }
+        .info-box-title { font-weight: 700; color: var(--color-primary); margin-bottom: 0.75rem; }
+        ul, ol { margin-left: 2rem; margin-bottom: 1.5rem; }
+        li { margin-bottom: 0.75rem; }
+        table { width: 100%; border-collapse: collapse; margin: 2rem 0; }
+        th { background: var(--color-primary); color: white; padding: 1rem; text-align: left; }
+        td { padding: 1rem; border-bottom: 1px solid #e1e8ed; }
+        @media (max-width: 768px) { h1 { font-size: 2rem; } section { padding: 2rem 1.5rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 1rem; opacity: 0.8;">
+                <a href="#" style="color: white; text-decoration: none;">Curs Python</a> / 
+                <a href="#" style="color: white; text-decoration: none;">Bloc 1</a> / 
+                <span>Mòdul 1.3</span>
+            </div>
+            <h1>Estructures de Dades Avançades</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1.5rem; font-size: 0.95rem;">
+                <div>⏱️ 8-10 hores</div>
+                <div>📚 Nivell: Intermedi</div>
+                <div>🎯 Eficiència i Elegància</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>📖 Teoria</h2>
+
+            <h3>1. List Comprehensions</h3>
+            <p>Les comprehensions són una manera elegant i eficient de crear llistes, diccionaris i sets.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Sintaxi de List Comprehension</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python"># Sintaxi bàsica
+nova_llista = [expressió for item in iterable if condició]
+
+# Exemple: Preus amb IVA
+preus_base = [100, 250, 75, 500]
+preus_amb_iva = [preu * 1.21 for preu in preus_base]
+print(preus_amb_iva)  # [121.0, 302.5, 90.75, 605.0]
+
+# Amb condició: només preus > 100€
+preus_alts = [preu * 1.21 for preu in preus_base if preu > 100]
+print(preus_alts)  # [302.5, 605.0]
+
+# Alternativa tradicional (més verbós)
+preus_alts_tradicional = []
+for preu in preus_base:
+    if preu > 100:
+        preus_alts_tradicional.append(preu * 1.21)
+
+# Exemple real: processar comandes
+comandes = [
+    {'numero': 'C-001', 'total': 1200, 'estat': 'Pendent'},
+    {'numero': 'C-002', 'total': 450, 'estat': 'Acabada'},
+    {'numero': 'C-003', 'total': 2500, 'estat': 'Pendent'},
+]
+
+# Extreure números de comandes pendents
+pendents = [c['numero'] for c in comandes if c['estat'] == 'Pendent']
+print(pendents)  # ['C-001', 'C-003']
+
+# Totals de comandes grans
+grans = [c['total'] for c in comandes if c['total'] > 1000]
+print(f"Facturació gran: {sum(grans)}€")  # 3700€</code></pre>
+            </div>
+
+            <h3>2. Dictionary i Set Comprehensions</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Dict i Set Comprehensions</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python"># Dictionary Comprehension
+productes = ['Fullet', 'Targeta', 'Cartell']
+codis = ['FUL', 'TAR', 'CAR']
+
+# Crear diccionari codi -> producte
+cataleg = {codi: prod for codi, prod in zip(codis, productes)}
+print(cataleg)  # {'FUL': 'Fullet', 'TAR': 'Targeta', 'CAR': 'Cartell'}
+
+# Inversió de diccionari
+cataleg_invers = {v: k for k, v in cataleg.items()}
+print(cataleg_invers)  # {'Fullet': 'FUL', ...}
+
+# Amb transformació
+preus = {'fullet': 100, 'targeta': 50, 'cartell': 200}
+preus_iva = {prod: preu * 1.21 for prod, preu in preus.items()}
+
+# Set Comprehension (sense duplicats)
+comandes = ['C-001', 'C-002', 'C-001', 'C-003', 'C-002']
+uniques = {c for c in comandes}
+print(uniques)  # {'C-001', 'C-002', 'C-003'}
+
+# Exemple pràctic: clients únics
+dades_comandes = [
+    {'client': 'Client A', 'total': 100},
+    {'client': 'Client B', 'total': 250},
+    {'client': 'Client A', 'total': 150},
+]
+clients_unics = {c['client'] for c in dades_comandes}
+print(f"Clients únics: {len(clients_unics)}")</code></pre>
+            </div>
+
+            <h3>3. Collections: Eines Avançades</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>collections_avançades.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from collections import namedtuple, defaultdict, Counter, deque
+
+# 1. NAMEDTUPLE: Tuples amb noms
+Producte = namedtuple('Producte', ['codi', 'nom', 'preu'])
+
+fullet = Producte('FUL-001', 'Fullet A5', 0.50)
+print(fullet.nom)  # 'Fullet A5'
+print(fullet.preu)  # 0.50
+print(fullet)  # Producte(codi='FUL-001', nom='Fullet A5', preu=0.5)
+
+# Més llegible que tuples normals
+fullet_tuple = ('FUL-001', 'Fullet A5', 0.50)
+print(fullet_tuple[1])  # Menys clar
+
+# 2. DEFAULTDICT: Diccionaris amb valors per defecte
+comandes_per_client = defaultdict(list)
+
+comandes_per_client['Client A'].append('C-001')
+comandes_per_client['Client A'].append('C-005')
+comandes_per_client['Client B'].append('C-002')
+
+print(dict(comandes_per_client))
+# {'Client A': ['C-001', 'C-005'], 'Client B': ['C-002']}
+
+# Comptar productes venuts
+vendes = defaultdict(int)
+vendes['Fullets'] += 5000
+vendes['Targetes'] += 500
+vendes['Fullets'] += 2000
+print(dict(vendes))  # {'Fullets': 7000, 'Targetes': 500}
+
+# 3. COUNTER: Comptar elements
+productes_venuts = ['Fullet', 'Targeta', 'Fullet', 'Cartell', 'Fullet', 'Targeta']
+recompte = Counter(productes_venuts)
+
+print(recompte)  # Counter({'Fullet': 3, 'Targeta': 2, 'Cartell': 1})
+print(recompte.most_common(2))  # [('Fullet', 3), ('Targeta', 2)]
+
+# Exemple: analitzar estats de comandes
+estats = ['Pendent', 'Acabada', 'Pendent', 'En Producció', 'Pendent', 'Acabada']
+resum = Counter(estats)
+print(f"Pendents: {resum['Pendent']}")
+print(f"Més comú: {resum.most_common(1)[0]}")
+
+# 4. DEQUE: Cua de doble extrem (eficient)
+cua_produccio = deque()
+
+# Afegir al final (com append)
+cua_produccio.append('Comanda C-001')
+cua_produccio.append('Comanda C-002')
+
+# Afegir al principi (prioritat)
+cua_produccio.appendleft('URGENT: C-999')
+
+print(cua_produccio)
+# deque(['URGENT: C-999', 'Comanda C-001', 'Comanda C-002'])
+
+# Treure del principi (processar)
+proxima = cua_produccio.popleft()
+print(f"Processant: {proxima}")
+
+# Útil per histories recents (màxim N elements)
+historial_recent = deque(maxlen=3)
+historial_recent.append('Acció 1')
+historial_recent.append('Acció 2')
+historial_recent.append('Acció 3')
+historial_recent.append('Acció 4')  # Elimina 'Acció 1'
+print(historial_recent)  # deque(['Acció 2', 'Acció 3', 'Acció 4'])</code></pre>
+            </div>
+
+            <h3>4. Iteradors i Generadors</h3>
+            <p>Els generadors permeten processar grans volums de dades sense carregar-ho tot a memòria.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>generadors.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python"># LLISTA: Carrega tot a memòria
+def llegir_comandes_llista(n):
+    """Retorna una llista amb N comandes"""
+    comandes = []
+    for i in range(n):
+        comandes.append(f"Comanda-{i:05d}")
+    return comandes
+
+# Si n = 1.000.000, ocupa molta memòria!
+# comandes = llegir_comandes_llista(1_000_000)
+
+# GENERADOR: Processa element a element
+def llegir_comandes_generador(n):
+    """Genera comandes una a una"""
+    for i in range(n):
+        yield f"Comanda-{i:05d}"
+
+# Memòria constant, independentment de n
+generador = llegir_comandes_generador(1_000_000)
+
+# Processar primer element
+print(next(generador))  # "Comanda-00000"
+print(next(generador))  # "Comanda-00001"
+
+# Iterar sobre tot
+for comanda in llegir_comandes_generador(5):
+    print(comanda)
+
+# Generator Expression (com list comprehension però amb ())
+quadrats = (x**2 for x in range(1_000_000))  # No ocupa memòria
+suma = sum(quadrats)  # Processa element a element
+
+# Exemple real: processar fitxer gran línia a línia
+def processar_log_produccio(fitxer):
+    """Llegeix un log gran línia a línia"""
+    with open(fitxer, 'r') as f:
+        for linia in f:
+            # Processa cada línia sense carregar tot el fitxer
+            if 'ERROR' in linia:
+                yield linia.strip()
+
+# Exemple: pipeline de processament
+def llegir_dades():
+    """Genera dades"""
+    for i in range(100):
+        yield {'id': i, 'valor': i * 10}
+
+def filtrar_grans(dades):
+    """Filtra valors > 500"""
+    for item in dades:
+        if item['valor'] > 500:
+            yield item
+
+def aplicar_descompte(dades):
+    """Aplica 10% descompte"""
+    for item in dades:
+        item['valor'] *= 0.9
+        yield item
+
+# Pipeline
+dades = llegir_dades()
+filtrades = filtrar_grans(dades)
+amb_descompte = aplicar_descompte(filtrades)
+
+# Processa tot el pipeline element a element
+for item in amb_descompte:
+    print(item)</code></pre>
+            </div>
+
+            <h3>5. Decoradors</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>decoradors.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import time
+from functools import wraps
+
+# Decorador simple: cronometrar funcions
+def cronometrar(func):
+    """Mesura el temps d'execució d'una funció"""
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        inici = time.time()
+        resultat = func(*args, **kwargs)
+        final = time.time()
+        print(f"⏱️  {func.__name__} ha trigat {final - inici:.4f}s")
+        return resultat
+    return wrapper
+
+@cronometrar
+def calcular_total_comandes(comandes):
+    """Calcula el total de totes les comandes"""
+    time.sleep(0.5)  # Simula processament
+    return sum(c['total'] for c in comandes)
+
+comandes = [{'total': 100}, {'total': 250}, {'total': 75}]
+total = calcular_total_comandes(comandes)
+# Output: ⏱️  calcular_total_comandes ha trigat 0.5012s
+
+# Decorador amb paràmetres
+def repetir(n_vegades):
+    """Repeteix l'execució n vegades"""
+    def decorador(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            for i in range(n_vegades):
+                print(f"Execució {i+1}/{n_vegades}")
+                resultat = func(*args, **kwargs)
+            return resultat
+        return wrapper
+    return decorador
+
+@repetir(3)
+def processar_comanda(numero):
+    print(f"  Processant {numero}")
+
+processar_comanda("C-001")
+
+# Decorador per logging
+import logging
+logging.basicConfig(level=logging.INFO)
+
+def log_crides(func):
+    """Registra les crides a una funció"""
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        logging.info(f"Cridant {func.__name__} amb args={args}, kwargs={kwargs}")
+        resultat = func(*args, **kwargs)
+        logging.info(f"{func.__name__} ha retornat {resultat}")
+        return resultat
+    return wrapper
+
+@log_crides
+def calcular_preu(quantitat, preu_unitari):
+    return quantitat * preu_unitari
+
+preu = calcular_preu(100, 1.5)</code></pre>
+            </div>
+
+            <h3>6. Lambda i Funcions d'Ordre Superior</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>lambda_map_filter.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python"># LAMBDA: Funcions anònimes
+quadrat = lambda x: x ** 2
+print(quadrat(5))  # 25
+
+# Ordenar comandes per total
+comandes = [
+    {'numero': 'C-001', 'total': 250},
+    {'numero': 'C-002', 'total': 100},
+    {'numero': 'C-003', 'total': 500},
+]
+
+ordenades = sorted(comandes, key=lambda c: c['total'])
+print([c['numero'] for c in ordenades])  # ['C-002', 'C-001', 'C-003']
+
+# MAP: Aplicar funció a cada element
+preus = [100, 250, 75, 500]
+amb_iva = list(map(lambda p: p * 1.21, preus))
+print(amb_iva)
+
+# FILTER: Filtrar elements
+grans = list(filter(lambda p: p > 200, preus))
+print(grans)  # [250, 500]
+
+# REDUCE: Acumular valor
+from functools import reduce
+total = reduce(lambda acc, p: acc + p, preus, 0)
+print(f"Total: {total}€")
+
+# Exemple complet: processar productes
+productes = [
+    {'nom': 'Fullet', 'preu': 100, 'quantitat': 5000},
+    {'nom': 'Targeta', 'preu': 50, 'quantitat': 500},
+    {'nom': 'Cartell', 'preu': 200, 'quantitat': 25},
+]
+
+# Calcular cost total de cada producte
+costs = map(lambda p: p['preu'] * p['quantitat'], productes)
+
+# Filtrar els que costen més de 5000€
+cars = filter(lambda cost: cost > 5000, costs)
+
+# Sumar-ho tot
+total = reduce(lambda acc, cost: acc + cost, cars, 0)
+print(f"Total productes cars: {total}€")</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>💻 Exemple Complet: Anàlisi de Producció</h2>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>analisi_produccio.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from collections import Counter, defaultdict, namedtuple
+from datetime import datetime, timedelta
+import random
+
+# Definir estructura de dades
+RegistreProduccio = namedtuple('RegistreProduccio', 
+    ['data', 'maquina', 'producte', 'quantitat', 'defectes'])
+
+# Generador de dades simulades
+def generar_registres_produccio(dies=30):
+    """Genera registres de producció per N dies"""
+    maquines = ['Offset-1', 'Digital-1', 'Digital-2']
+    productes = ['Fullet', 'Targeta', 'Cartell']
+    
+    data_inici = datetime.now() - timedelta(days=dies)
+    
+    for dia in range(dies):
+        data = data_inici + timedelta(days=dia)
+        for _ in range(random.randint(3, 8)):  # 3-8 registres per dia
+            yield RegistreProduccio(
+                data=data.date(),
+                maquina=random.choice(maquines),
+                producte=random.choice(productes),
+                quantitat=random.randint(500, 5000),
+                defectes=random.randint(0, 50)
+            )
+
+# Anàlisi amb estructures avançades
+class AnalitzadorProduccio:
+    def __init__(self, registres):
+        self.registres = list(registres)
+    
+    def resum_per_maquina(self):
+        """Resum de producció per màquina"""
+        produccio = defaultdict(lambda: {'total': 0, 'defectes': 0})
+        
+        for reg in self.registres:
+            produccio[reg.maquina]['total'] += reg.quantitat
+            produccio[reg.maquina]['defectes'] += reg.defectes
+        
+        # Calcular eficiència
+        resum = {}
+        for maquina, dades in produccio.items():
+            eficiencia = (1 - dades['defectes'] / dades['total']) * 100
+            resum[maquina] = {
+                **dades,
+                'eficiencia': eficiencia
+            }
+        
+        return resum
+    
+    def productes_mes_venuts(self, top_n=3):
+        """Top N productes més venuts"""
+        produccio_per_producte = defaultdict(int)
+        
+        for reg in self.registres:
+            produccio_per_producte[reg.producte] += reg.quantitat
+        
+        contador = Counter(produccio_per_producte)
+        return contador.most_common(top_n)
+    
+    def dies_amb_mes_defectes(self, top_n=5):
+        """Dies amb més defectes"""
+        defectes_per_dia = defaultdict(int)
+        
+        for reg in self.registres:
+            defectes_per_dia[reg.data] += reg.defectes
+        
+        return Counter(defectes_per_dia).most_common(top_n)
+    
+    def estadistiques_avancades(self):
+        """Estadístiques completes amb comprehensions"""
+        # Llista de totes les quantitats
+        quantitats = [reg.quantitat for reg in self.registres]
+        
+        # Mitjana amb reduce
+        from functools import reduce
+        mitjana = reduce(lambda acc, q: acc + q, quantitats, 0) / len(quantitats)
+        
+        # Registres amb més de 20 defectes
+        problemes = [reg for reg in self.registres if reg.defectes > 20]
+        
+        # Maquines úniques
+        maquines = {reg.maquina for reg in self.registres}
+        
+        return {
+            'total_registres': len(self.registres),
+            'quantitat_mitjana': mitjana,
+            'registres_problematics': len(problemes),
+            'maquines_actives': len(maquines)
+        }
+
+# ===== EXECUCIÓ =====
+
+print("=" * 70)
+print("ANÀLISI DE PRODUCCIÓ - ÚLTIMS 30 DIES")
+print("=" * 70 + "\n")
+
+# Generar dades
+registres = generar_registres_produccio(30)
+analitzador = AnalitzadorProduccio(registres)
+
+# Resum per màquina
+print("1. PRODUCCIÓ PER MÀQUINA")
+print("-" * 70)
+for maquina, dades in analitzador.resum_per_maquina().items():
+    print(f"{maquina:15} | Total: {dades['total']:6} | "
+          f"Defectes: {dades['defectes']:4} | "
+          f"Eficiència: {dades['eficiencia']:.2f}%")
+
+# Top productes
+print("\n2. PRODUCTES MÉS VENUTS")
+print("-" * 70)
+for producte, quantitat in analitzador.productes_mes_venuts():
+    print(f"{producte:15} | {quantitat:6} unitats")
+
+# Dies problemàtics
+print("\n3. DIES AMB MÉS DEFECTES")
+print("-" * 70)
+for data, defectes in analitzador.dies_amb_mes_defectes():
+    print(f"{data} | {defectes:4} defectes")
+
+# Estadístiques
+print("\n4. ESTADÍSTIQUES GENERALS")
+print("-" * 70)
+stats = analitzador.estadistiques_avancades()
+for clau, valor in stats.items():
+    print(f"{clau:25} | {valor}")
+
+print("\n" + "=" * 70)</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>🎯 Projecte Pràctic</h2>
+            
+            <div class="info-box" style="border-left-color: var(--color-highlight);">
+                <div class="info-box-title">Optimitzador de Processos amb Estructures Avançades</div>
+                <p>Crea un sistema que processi grans volums de dades de producció utilitzant generadors, comprehensions i collections.</p>
+            </div>
+
+            <h3>Requisits</h3>
+            <ol>
+                <li>Generador per processar fitxers grans de logs</li>
+                <li>Comprehensions per filtrar i transformar dades</li>
+                <li>Decorador per cronometrar operacions</li>
+                <li>Collections (Counter, defaultdict) per estadístiques</li>
+                <li>Pipeline de processament amb generadors</li>
+            </ol>
+        </section>
+    </main>
+
+    <script>
+        hljs.highlightAll();
+        function copyCode(btn) {
+            const code = btn.closest('.code-container').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = '✓ Copiat!';
+                setTimeout(() => btn.textContent = 'Copiar', 2000);
+            });
+        }
+    </script>
+</body>
+</html>

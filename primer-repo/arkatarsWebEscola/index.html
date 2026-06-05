@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arkatars · Comunitat espiritual</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f7f3ef;
+      color: #2e2822;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* LAYOUT PRINCIPAL: menu lateral + contingut */
+    .app-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* MENÚ LATERAL (col·lapsable) */
+    .sidebar {
+      width: 280px;
+      background: #ffffffea;
+      backdrop-filter: blur(12px);
+      border-right: 1px solid #e2d9d0;
+      transition: width 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar.collapsed {
+      width: 70px;
+    }
+
+    /* Botó col·lapsar */
+    .sidebar-toggle {
+      background: #f2ebe4;
+      border: 1px solid #e2d9d0;
+      border-radius: 60px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem auto 0.5rem auto;
+      transition: 0.2s;
+    }
+    .sidebar-toggle:hover {
+      background: #e3d8ce;
+    }
+
+    /* Logo */
+    .logo-area {
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+      border-bottom: 1px solid #ede5dc;
+      margin-bottom: 1rem;
+    }
+    .logo-img {
+      max-width: 180px;
+      height: auto;
+    }
+    .sidebar.collapsed .logo-img {
+      max-width: 50px;
+    }
+    .logo-placeholder {
+      font-size: 0.7rem;
+      color: #b8a690;
+      background: #f0ebe4;
+      padding: 0.3rem;
+      border-radius: 12px;
+      display: inline-block;
+    }
+
+    /* Navegació dins del sidebar */
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 0 0.8rem 1rem 0.8rem;
+      flex: 1;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #5b4a39;
+      cursor: pointer;
+      border-radius: 60px;
+      transition: all 0.2s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      white-space: nowrap;
+    }
+    .nav-btn:hover {
+      background: #ede5dc;
+    }
+    .nav-btn.active {
+      background: #e2d4c8;
+      color: #3f2e1f;
+    }
+    .sidebar.collapsed .nav-btn span:not(.emoji) {
+      display: none;
+    }
+    .sidebar.collapsed .nav-btn {
+      justify-content: center;
+      padding: 0.7rem;
+    }
+    .sidebar.collapsed .logo-area .logo-text,
+    .sidebar.collapsed .logo-area .logo-placeholder span {
+      display: none;
+    }
+
+    /* CONTINGUT PRINCIPAL */
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.5rem;
+      border: 1px solid #e8dfd6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      margin-bottom: 1.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .badge {
+      background: #f0e7df;
+      padding: 0.2rem 0.8rem;
+      border-radius: 60px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+    .badge-event {
+      background: #d9cbbd;
+    }
+    button, .btn-sec {
+      background: #f2ebe4;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    button:hover {
+      background: #e3d8ce;
+    }
+    .progress-bar-container {
+      background: #e3dbd2;
+      border-radius: 40px;
+      height: 12px;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    .progress-fill {
+      background: #8b6b4d;
+      width: 0%;
+      height: 12px;
+      border-radius: 40px;
+      transition: width 0.3s;
+    }
+    .temari-llista {
+      list-style: none;
+      padding: 0;
+    }
+    .temari-llista li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid #efe5dc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tema-link {
+      color: #5d4432;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .tema-link.disabled {
+      color: #c2b2a2;
+      pointer-events: none;
+      cursor: default;
+    }
+    .file-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+    .file-list li {
+      background: white;
+      margin: 0.5rem 0;
+      padding: 0.6rem;
+      border-radius: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #ece1d7;
+    }
+    hr {
+      margin: 1.5rem 0;
+      border-top: 1px solid #e5dbd1;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.75rem;
+      color: #aa9988;
+      border-top: 1px solid #e2d8ce;
+      margin-top: 2rem;
+    }
+    .panel {
+      display: none;
+      animation: fade 0.2s ease;
+    }
+    .panel.active-panel {
+      display: block;
+    }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width: 700px) {
+      .sidebar {
+        position: fixed;
+        z-index: 200;
+        transform: translateX(0);
+      }
+      .sidebar.collapsed {
+        transform: translateX(-100%);
+      }
+      .sidebar-toggle {
+        position: fixed;
+        left: 10px;
+        top: 10px;
+        z-index: 201;
+        background: white;
+      }
+      .main-content {
+        padding: 1rem;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper">
+  <!-- MENÚ LATERAL COL·LAPSABLE -->
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-toggle" id="toggleSidebarBtn">◀</button>
+    <div class="logo-area">
+      <!-- AQUÍ VA EL TEU LOGO -->
+      <!-- Opció A: si ja tens imatge, descomenta això i comenta el placeholder -->
+       <img src="img/arkatars_logo_transp.png" alt="Arkatars" class="logo-img">
+    <!-- Opció B: placeholder (comentat, ja no es veu) -->
+    <!-- 
+    <div class="logo-placeholder">
+      <span>✦ ARKATARS ✦</span><br>
+      <span style="font-size:0.6rem;">[EL TEU LOGO AQUÍ]</span>
+    </div>
+    -->
+    </div>
+    <nav class="sidebar-nav" id="main-nav">
+      <button data-panel="calendari" class="nav-btn active"><span class="emoji">📅</span> <span>Calendari Zoom</span></button>
+      <button data-panel="grups" class="nav-btn"><span class="emoji">🎥</span> <span>Sessions Gravades</span></button>
+      <button data-panel="forum" class="nav-btn"><span class="emoji">💬</span> <span>Fòrum</span></button>
+      <button data-panel="meditacions" class="nav-btn"><span class="emoji">🧘</span> <span>Meditacions</span></button>
+      <button data-panel="documents" class="nav-btn"><span class="emoji">📚</span> <span>Documentació</span></button>
+      <button data-panel="convidats" class="nav-btn"><span class="emoji">🎤</span> <span>Espai Convidats</span></button>
+      <button data-panel="temari" class="nav-btn"><span class="emoji">📖</span> <span>Temari complet</span></button>
+      <button data-panel="progres" class="nav-btn"><span class="emoji">🏆</span> <span>Progrés</span></button>
+      <button data-panel="noticies" class="nav-btn"><span class="emoji">📰</span> <span>Notícies i events</span></button>
+      <button data-panel="carpeta" class="nav-btn"><span class="emoji">📁</span> <span>La meva carpeta</span></button>
+    </nav>
+  </aside>
+
+  <!-- CONTINGUT PRINCIPAL -->
+  <main class="main-content">
+    <!-- PANEL 1: CALENDARI -->
+    <div id="calendari" class="panel active-panel">
+      <h2>📅 Classes en directe · Zoom</h2>
+      <div class="card"><span class="badge">🔴 Propera sessió</span><h3>Dimecres 12 de juny · 19h</h3><p>Connexió amb l'energia dels arbres</p><button>🔗 Accedir a Zoom</button></div>
+      <div class="card"><span class="badge">📼 Arxiu</span><h3>Dimecres 5 de juny · Rituals de lluna nova</h3><button>▶️ Veure gravació</button></div>
+    </div>
+
+    <!-- PANEL 2: SESSIONS GRAVADES -->
+    <div id="grups" class="panel">
+      <h2>🎥 Sessions gravades per grup</h2>
+      <div class="grid-2">
+        <div class="card"><span class="badge">🌀 GRUP ARREL</span><h3>Grup A · Camí inicial</h3><button id="mostraGrupA">📀 Accedir</button><div id="contingutGrupA" style="display:none; margin-top:1rem;">🎬 Sessió 1: Introducció a la meditació<br>🎬 Sessió 2: Respiració conscient</div></div>
+        <div class="card"><span class="badge">🌲 GRUP CEL</span><h3>Grup B · Profundització</h3><button id="mostraGrupB">📀 Accedir</button><div id="contingutGrupB" style="display:none; margin-top:1rem;">🎬 Sessió 1: Visualització avançada<br>🎬 Sessió 2: Treball amb arquetips</div></div>
+      </div>
+    </div>
+
+    <!-- PANEL 3: FÒRUM -->
+    <div id="forum" class="panel"><h2>💬 Fòrum Arkatars</h2><div class="card"><ul><li>📌 "Com va la teva pràctica?" - 8 respostes</li><li>📌 "Dubte sobre ritual del solstici" - 3 respostes</li></ul><button>➕ Nou fil</button></div></div>
+
+    <!-- PANEL 4: MEDITACIONS -->
+    <div id="meditacions" class="panel"><h2>🧘 Biblioteca de meditacions</h2><div class="grid-2"><div class="card"><h3>Respiració calmant</h3><button>▶️ Escoltar</button></div><div class="card"><h3>Escaneig corporal</h3><button>▶️ Escoltar</button></div><div class="card"><h3>Meditació amb mantras</h3><button>▶️ Escoltar</button></div></div></div>
+
+    <!-- PANEL 5: DOCUMENTACIÓ -->
+    <div id="documents" class="panel"><h2>📚 Material escrit</h2><div class="card"><ul><li>📄 Guia del curs Arkatars (PDF)</li><li>🖼️ Infografia: 7 centres energètics</li></ul></div></div>
+
+    <!-- PANEL 6: CONVIDATS -->
+    <div id="convidats" class="panel"><h2>🎤 Masterclasses de convidats</h2><div class="grid-2"><div class="card"><h3>Mònica L. · Xamanisme urbà</h3><button>🎬 Veure</button></div><div class="card"><h3>Dr. Ferran R. · Neurociència</h3><button>🎬 Veure</button></div></div></div>
+
+    <!-- PANEL 7: TEMARI COMPLET -->
+    <div id="temari" class="panel">
+      <h2>📖 Temari complet d'Arkatars</h2>
+      <div class="card">
+        <ul class="temari-llista">
+          <li><a href="#" class="tema-link disabled">🌿 1. Què és la espiritualitat pràctica?</a><span class="badge">🔒 Properament</span></li>
+          <li><a href="#" class="tema-link disabled">🧘 2. Fonaments de la meditació</a><span class="badge">🔒 Properament</span></li>
+          <li><a href="#" class="tema-link">✨ 3. Rituals de connexió diària</a><span class="badge">✅ Disponible</span></li>
+          <li><a href="#" class="tema-link disabled">🌙 4. Treball amb els cicles lunars</a><span class="badge">📝 En edició</span></li>
+          <li><a href="#" class="tema-link">🌀 5. Escriptura intuïtiva</a><span class="badge">✅ Disponible</span></li>
+          <li><a href="#" class="tema-link disabled">🔮 6. Interpretació de somnis</a><span class="badge">🔒 Properament</span></li>
+          <li><a href="#" class="tema-link disabled">🌲 7. Connexió amb la natura</a><span class="badge">🔒 Properament</span></li>
+          <li><a href="#" class="tema-link">🤝 8. Comunitat i acompanyament</a><span class="badge">✅ Disponible</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PANEL 8: PROGRÉS -->
+    <div id="progres" class="panel">
+      <h2>🏆 El teu progrés</h2>
+      <div class="card"><p><strong>Nivell:</strong> Aprenent · 0%</p><div class="progress-bar-container"><div class="progress-fill" id="progressFill"></div></div><button id="simularProgres">➕ Simular progrés</button><div id="missatgeDesbloqueig" style="margin-top:1rem;"></div><hr><h3>🔓 Desbloquejos</h3><p>🌿 30%: masterclass extra · 📖 60%: PDF avançat · 🎁 100%: medalla</p></div>
+    </div>
+
+    <!-- PANEL 9: NOTÍCIES I ESDEVENIMENTS -->
+    <div id="noticies" class="panel">
+      <h2>📰 Notícies, esdeveniments i sortides</h2>
+      <div class="card"><span class="badge badge-event">🌄 SORTIDA</span><h3>16 de juny · Retir al bosc de Collserola</h3><p>Trobada 9h, meditació i esmorzar.</p><button>➕ Apuntar-m'hi</button></div>
+      <div class="card"><span class="badge badge-event">🎥 DIRECTE</span><h3>20 de juny · Xerrada "Rituals d'estiu"</h3><button>🔔 Recorda'm</button></div>
+      <div class="card"><span class="badge badge-event">✨ TROBADA</span><h3>28 de juny · Cercle de lluna plena (virtual)</h3><button>➕ Participar-hi</button></div>
+      <div class="card"><span class="badge">📢 Altres canals</span><p>📱 WhatsApp · Instagram: @arkatars</p></div>
+    </div>
+
+    <!-- PANEL 10: CARPETA PERSONAL -->
+    <div id="carpeta" class="panel">
+      <h2>📁 La meva carpeta personal</h2>
+      <div class="card">
+        <h3>➕ Pujar arxiu</h3>
+        <input type="file" id="fileUpload" multiple>
+        <button id="pujarArxiuBtn" style="margin-top:0.5rem;">Pujar a la meva carpeta</button>
+        <div class="card" style="margin-top:1rem;"><p><strong>Els meus arxius:</strong></p><ul class="file-list" id="llistaArxius"><li style="color:#aa9988;">📭 Encara no has pujat res</li></ul></div>
+      </div>
+    </div>
+    <footer>Arkatars · comunitat espiritual · tot el contingut mentre duri la teva membresia</footer>
+  </main>
+</div>
+
+<script>
+  // Col·lapsar menú lateral
+  const sidebar = document.getElementById('sidebar');
+  const toggleBtn = document.getElementById('toggleSidebarBtn');
+  toggleBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('collapsed');
+    toggleBtn.textContent = sidebar.classList.contains('collapsed') ? '▶' : '◀';
+  });
+
+  // Navegació entre panells
+  const panels = document.querySelectorAll('.panel');
+  const navBtns = document.querySelectorAll('.nav-btn');
+  function activatePanel(panelId) {
+    panels.forEach(p => p.classList.remove('active-panel'));
+    document.getElementById(panelId)?.classList.add('active-panel');
+    navBtns.forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`[data-panel="${panelId}"]`)?.classList.add('active');
+  }
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panelId = btn.getAttribute('data-panel');
+      if (panelId) activatePanel(panelId);
+    });
+  });
+
+  // Grups A/B
+  document.getElementById('mostraGrupA')?.addEventListener('click', () => {
+    const div = document.getElementById('contingutGrupA');
+    div.style.display = div.style.display === 'none' ? 'block' : 'none';
+  });
+  document.getElementById('mostraGrupB')?.addEventListener('click', () => {
+    const div = document.getElementById('contingutGrupB');
+    div.style.display = div.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // Progrés
+  let progress = 0;
+  const progressFill = document.getElementById('progressFill');
+  const msgBox = document.getElementById('missatgeDesbloqueig');
+  document.getElementById('simularProgres')?.addEventListener('click', () => {
+    progress = Math.min(100, progress + 15);
+    progressFill.style.width = progress + '%';
+    if (progress >= 30 && progress < 60) msgBox.innerHTML = '✨ Desbloquejat: masterclass extra a Convidats';
+    else if (progress >= 60 && progress < 100) msgBox.innerHTML = '📘 Desbloquejat: PDF rituals avançats';
+    else if (progress >= 100) msgBox.innerHTML = '🏅 Enhorabona! Has obtingut la medalla digital';
+    else msgBox.innerHTML = '💪 Participa als directes i fòrum per desbloquejar contingut';
+  });
+
+  // Carpeta personal (demo amb localStorage)
+  const llista = document.getElementById('llistaArxius');
+  function carregarArxius() {
+    const arxius = JSON.parse(localStorage.getItem('arkatars_carpeta') || '[]');
+    if (arxius.length === 0) {
+      llista.innerHTML = '<li style="color:#aa9988;">📭 Encara no has pujat res</li>';
+      return;
+    }
+    llista.innerHTML = arxius.map(nom => `<li>📄 ${nom} <button class="eliminar-arxiu" data-nom="${nom}">❌</button></li>`).join('');
+    document.querySelectorAll('.eliminar-arxiu').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        let arxiusActuals = JSON.parse(localStorage.getItem('arkatars_carpeta') || '[]');
+        arxiusActuals = arxiusActuals.filter(a => a !== btn.dataset.nom);
+        localStorage.setItem('arkatars_carpeta', JSON.stringify(arxiusActuals));
+        carregarArxius();
+      });
+    });
+  }
+  document.getElementById('pujarArxiuBtn')?.addEventListener('click', () => {
+    const files = document.getElementById('fileUpload').files;
+    if (files.length === 0) return;
+    let arxius = JSON.parse(localStorage.getItem('arkatars_carpeta') || '[]');
+    for (let file of files) arxius.push(file.name);
+    localStorage.setItem('arkatars_carpeta', JSON.stringify(arxius));
+    carregarArxius();
+    document.getElementById('fileUpload').value = '';
+  });
+  carregarArxius();
+</script>
+</body>
+</html>

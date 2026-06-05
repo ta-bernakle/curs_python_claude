@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 2.4: Empaquetat i Distribució d'Aplicacions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root{--c1:#1a1a2e;--c2:#c0392b;--c3:#27ae60;--fd:'Playfair Display',serif;--fb:'Crimson Pro',serif;--fm:'JetBrains Mono',monospace}*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--fb);font-size:18px;line-height:1.7;color:#2d3436;background:#f8f9fa}header{background:linear-gradient(135deg,#c0392b 0%,#8e44ad 100%);color:white;padding:3rem 0 2rem}h1{font-family:var(--fd);font-size:3rem;font-weight:900;margin-bottom:1rem}h2{font-family:var(--fd);font-size:2.5rem;margin-bottom:2rem;color:var(--c1);position:relative;display:inline-block}h2::after{content:'';position:absolute;bottom:-8px;left:0;width:60px;height:4px;background:var(--c2)}h3{font-family:var(--fd);font-size:1.8rem;margin:2.5rem 0 1rem;color:#16213e}main{background:white;margin:3rem auto;max-width:1200px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}section{padding:4rem 3rem;border-bottom:1px solid #e1e8ed}section:last-child{border-bottom:none}.code-container{position:relative;margin:2rem 0}.code-header{background:var(--c1);color:white;padding:0.75rem 1.5rem;border-radius:6px 6px 0 0;font-family:var(--fm);font-size:0.85rem;display:flex;justify-content:space-between}.copy-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:0.4rem 1rem;border-radius:4px;cursor:pointer;font-family:var(--fm);font-size:0.75rem}pre{margin:0;border-radius:0 0 6px 6px;overflow-x:auto}code{font-family:var(--fm)}.info-box{background:linear-gradient(135deg,#667eea11 0%,#764ba211 100%);border-left:4px solid #3498db;padding:1.5rem;margin:2rem 0;border-radius:0 6px 6px 0}.info-box.success{border-left-color:var(--c3)}.info-box-title{font-weight:700;color:var(--c1);margin-bottom:0.75rem;font-size:1.1rem}ul,ol{margin-left:2rem;margin-bottom:1.5rem}li{margin-bottom:0.75rem}.container{max-width:1200px;margin:0 auto;padding:0 2rem}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="font-family:var(--fm);font-size:0.85rem;margin-bottom:1rem;opacity:0.8">
+                <a href="#" style="color:white;text-decoration:none">Curs Python</a> / 
+                <a href="#" style="color:white;text-decoration:none">Bloc 2</a> / 
+                <span>Mòdul 2.4</span>
+            </div>
+            <h1>Empaquetat i Distribució d'Aplicacions</h1>
+            <div style="display:flex;gap:2rem;margin-top:1.5rem;font-size:0.95rem">
+                <div>⏱️ 6-8 hores</div>
+                <div>📚 Nivell: Avançat</div>
+                <div>📦 Distribució Professional</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>📖 Per què Empaquetar?</h2>
+            
+            <p>Has creat una aplicació Python amb GUI, però els teus usuaris no tenen Python instal·lat. Necessites crear un <strong>executable</strong> que funcioni sense dependre de Python.</p>
+
+            <div class="info-box">
+                <div class="info-box-title">🎯 Objectiu</div>
+                <p>Convertir la teva aplicació Python en:</p>
+                <ul style="margin-top:0.5rem">
+                    <li><strong>Windows:</strong> Fitxer .exe</li>
+                    <li><strong>macOS:</strong> Fitxer .app</li>
+                    <li><strong>Linux:</strong> Executable binari</li>
+                </ul>
+                <p style="margin-top:1rem">Els usuaris només hauran de fer doble clic per executar l'aplicació!</p>
+            </div>
+
+            <h3>1. PyInstaller - La Eina Més Popular</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Instal·lació</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash">pip install pyinstaller</code></pre>
+            </div>
+
+            <h4>Exemple Bàsic</h4>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>app_simple.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import tkinter as tk
+
+class App:
+    def __init__(self, root):
+        self.root = root
+        root.title("La Meva App")
+        
+        label = tk.Label(root, text="Hola des d'un EXE!", font=("Arial", 16))
+        label.pack(pady=20)
+        
+        btn = tk.Button(root, text="Sortir", command=root.quit, padx=20, pady=10)
+        btn.pack(pady=10)
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = App(root)
+    root.mainloop()</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Crear executable</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash"># Crear executable en UN SOL FITXER
+pyinstaller --onefile --windowed app_simple.py
+
+# --onefile: Tot en un sol .exe
+# --windowed: No mostra consola (per apps GUI)
+# --noconsole: Igual que --windowed
+
+# L'executable estarà a: dist/app_simple.exe</code></pre>
+            </div>
+
+            <h3>2. Opcions Avançades de PyInstaller</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Comandes completes</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash"># AMB ICONA PERSONALITZADA
+pyinstaller --onefile --windowed --icon=icona.ico app.py
+
+# AMB NOM PERSONALITZAT
+pyinstaller --onefile --windowed --name="GestorImpremta" app.py
+
+# INCLOURE FITXERS ADDICIONALS (imatges, BD, config...)
+pyinstaller --onefile --windowed --add-data "logo.png;." --add-data "config.ini;." app.py
+# Windows: usa ; (punt i coma)
+# Linux/Mac: usa : (dos punts)
+
+# AMB TOTES LES OPCIONS
+pyinstaller --onefile --windowed \
+    --name="GestorImpremta" \
+    --icon=icon.ico \
+    --add-data "resources;resources" \
+    --add-data "database.db;." \
+    app.py</code></pre>
+            </div>
+
+            <h3>3. Estructura del Projecte per Empaquetar</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Estructura recomanada</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-plaintext">GestorImpremta/
+│
+├── main.py                 # Punt d'entrada principal
+├── config.py              # Configuració
+├── requirements.txt       # Dependències
+│
+├── models/                # Models de dades
+│   ├── __init__.py
+│   ├── client.py
+│   └── comanda.py
+│
+├── views/                 # Interfície GUI
+│   ├── __init__.py
+│   ├── finestra_principal.py
+│   └── dialogs.py
+│
+├── controllers/           # Lògica de negoci
+│   ├── __init__.py
+│   └── gestor.py
+│
+├── resources/             # Recursos (imatges, icones...)
+│   ├── icon.ico
+│   ├── logo.png
+│   └── styles.qss
+│
+└── build_exe.bat         # Script per compilar</code></pre>
+            </div>
+
+            <h3>4. Gestió de Recursos (Imatges, Fitxers...)</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>utils.py - Gestió de paths</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sys
+import os
+
+def resource_path(relative_path):
+    """
+    Obté el path correcte dels recursos tant en dev com en exe.
+    
+    PyInstaller crea una carpeta temporal i guarda el path en _MEIPASS
+    """
+    try:
+        # PyInstaller crea una carpeta temporal
+        base_path = sys._MEIPASS
+    except Exception:
+        # En desenvolupament, usa el directori actual
+        base_path = os.path.abspath(".")
+    
+    return os.path.join(base_path, relative_path)
+
+# ÚS
+from PIL import Image
+import tkinter as tk
+
+# Carregar imatge correctament
+logo_path = resource_path("resources/logo.png")
+logo = Image.open(logo_path)
+
+# En Tkinter
+icon_path = resource_path("resources/icon.ico")
+root.iconbitmap(icon_path)</code></pre>
+            </div>
+
+            <h3>5. Fitxer spec per Configuració Avançada</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>app.spec - Configuració personalitzada</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python"># -*- mode: python ; coding: utf-8 -*-
+
+block_cipher = None
+
+a = Analysis(
+    ['main.py'],
+    pathex=[],
+    binaries=[],
+    datas=[
+        ('resources', 'resources'),
+        ('database.db', '.'),
+        ('config.ini', '.')
+    ],
+    hiddenimports=[],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    win_no_prefer_redirects=False,
+    win_private_assemblies=False,
+    cipher=block_cipher,
+    noarchive=False,
+)
+
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
+    [],
+    name='GestorImpremta',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=False,  # No mostrar consola
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon='resources/icon.ico'  # Icona
+)
+
+# Després compila amb:
+# pyinstaller app.spec</code></pre>
+            </div>
+
+            <h3>6. Scripts de Compilació</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>build_windows.bat</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-batch">@echo off
+echo ====================================
+echo  Compilant GestorImpremta per Windows
+echo ====================================
+
+REM Esborrar compilacions anteriors
+if exist build rmdir /s /q build
+if exist dist rmdir /s /q dist
+if exist *.spec del /q *.spec
+
+REM Compilar
+pyinstaller --onefile ^
+    --windowed ^
+    --name=GestorImpremta ^
+    --icon=resources/icon.ico ^
+    --add-data "resources;resources" ^
+    --add-data "database.db;." ^
+    main.py
+
+echo.
+echo ====================================
+echo  Compilacio completada!
+echo  Executable: dist\GestorImpremta.exe
+echo ====================================
+pause</code></pre>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>build_linux.sh</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash">#!/bin/bash
+echo "===================================="
+echo " Compilant GestorImpremta per Linux"
+echo "===================================="
+
+# Esborrar compilacions anteriors
+rm -rf build dist *.spec
+
+# Compilar
+pyinstaller --onefile \
+    --windowed \
+    --name=GestorImpremta \
+    --add-data "resources:resources" \
+    --add-data "database.db:." \
+    main.py
+
+echo ""
+echo "===================================="
+echo " Compilacio completada!"
+echo " Executable: dist/GestorImpremta"
+echo "===================================="</code></pre>
+            </div>
+
+            <h3>7. Crear Instal·lador (Windows)</h3>
+
+            <div class="info-box">
+                <div class="info-box-title">🎁 Inno Setup - Crear instal·lador professional</div>
+                <p>Descarrega Inno Setup: <a href="https://jrsoftware.org/isdl.php" target="_blank">jrsoftware.org/isdl.php</a></p>
+            </div>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>installer.iss - Script d'Inno Setup</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-ini">[Setup]
+AppName=Gestor d'Impremta
+AppVersion=1.0
+DefaultDirName={pf}\GestorImpremta
+DefaultGroupName=Gestor d'Impremta
+OutputDir=installers
+OutputBaseFilename=GestorImpremta_Setup
+Compression=lzma2
+SolidCompression=yes
+SetupIconFile=resources\icon.ico
+UninstallDisplayIcon={app}\GestorImpremta.exe
+
+[Files]
+Source: "dist\GestorImpremta.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "resources\*"; DestDir: "{app}\resources"; Flags: ignoreversion recursesubdirs
+
+[Icons]
+Name: "{group}\Gestor d'Impremta"; Filename: "{app}\GestorImpremta.exe"
+Name: "{commondesktop}\Gestor d'Impremta"; Filename: "{app}\GestorImpremta.exe"
+
+[Run]
+Filename: "{app}\GestorImpremta.exe"; Description: "Executar Gestor d'Impremta"; Flags: postinstall nowait skipifsilent</code></pre>
+            </div>
+
+            <h3>8. Optimitzar Mida de l'Executable</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Consells per reduir mida</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash"># 1. Usar UPX (compressor d'executables)
+# Descarregar de: https://upx.github.io/
+pyinstaller --onefile --upx-dir=C:\path\to\upx main.py
+
+# 2. Excloure mòduls no necessaris
+pyinstaller --onefile --exclude-module tkinter --exclude-module matplotlib main.py
+
+# 3. No incloure __pycache__
+pyinstaller --onefile --clean main.py
+
+# 4. Utilitzar entorn virtual amb només dependències necessàries
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt  # Només el necessari
+pyinstaller --onefile main.py</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>💻 Projecte: Empaquetar Calculadora de Pressupostos</h2>
+
+            <div class="info-box success">
+                <div class="info-box-title">🎯 Objectiu</div>
+                <p>Empaquetar la Calculadora de Pressupostos del Mòdul 2.1 en un executable professional amb icona i recursos.</p>
+            </div>
+
+            <h3>Pas 1: Preparar el Projecte</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Estructura final</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-plaintext">CalculadoraPressupostos/
+├── main.py
+├── resources/
+│   ├── icon.ico
+│   └── logo.png
+├── requirements.txt
+├── build.bat
+└── README.txt</code></pre>
+            </div>
+
+            <h3>Pas 2: requirements.txt</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>requirements.txt</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-plaintext">pyinstaller==5.13.0</code></pre>
+            </div>
+
+            <h3>Pas 3: Script de Compilació</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>build.bat</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-batch">@echo off
+echo Compilant Calculadora de Pressupostos...
+
+pyinstaller --onefile ^
+    --windowed ^
+    --name="CalculadoraPressupostos" ^
+    --icon=resources/icon.ico ^
+    --add-data "resources;resources" ^
+    main.py
+
+echo.
+echo Fet! Executable: dist\CalculadoraPressupostos.exe
+pause</code></pre>
+            </div>
+
+            <h3>Pas 4: README per Usuaris</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>README.txt</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-plaintext">====================================
+ CALCULADORA DE PRESSUPOSTOS v1.0
+====================================
+
+Instal·lació:
+1. Executar CalculadoraPressupostos.exe
+2. No cal instal·lar res més!
+
+Ús:
+- Seleccionar producte del catàleg
+- Introduir quantitat
+- Clicar "Afegir al Pressupost"
+- Generar pressupost final amb IVA
+
+Suport:
+info@lamevaimpremta.com
+
+(c) 2026 - La Meva Impremta</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>✅ Checklist de Distribució</h2>
+
+            <ol>
+                <li>✓ Executable compilat i testejar en màquina neta</li>
+                <li>✓ Icona personalitzada afegida</li>
+                <li>✓ Tots els recursos inclosos</li>
+                <li>✓ Sense errors en temps d'execució</li>
+                <li>✓ README amb instruccions</li>
+                <li>✓ Versió documentada</li>
+                <li>✓ Instal·lador creat (opcional)</li>
+                <li>✓ Firmat digitalment (per producció)</li>
+            </ol>
+
+            <div class="info-box">
+                <div class="info-box-title">📚 Recursos Addicionals</div>
+                <ul style="margin-top:0.5rem">
+                    <li><strong>PyInstaller docs:</strong> <a href="https://pyinstaller.org/" target="_blank">pyinstaller.org</a></li>
+                    <li><strong>Icones gratuïtes:</strong> <a href="https://icons8.com" target="_blank">icons8.com</a></li>
+                    <li><strong>Inno Setup:</strong> <a href="https://jrsoftware.org/" target="_blank">jrsoftware.org</a></li>
+                </ul>
+            </div>
+
+            <p style="margin-top:2rem"><strong>🎓 Enhorabona!</strong> Ja pots distribuir les teves aplicacions Python professionalment!</p>
+        </section>
+    </main>
+
+    <script>
+        hljs.highlightAll();
+        function copyCode(btn){const code=btn.closest('.code-container').querySelector('code').textContent;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✓ Copiat!';setTimeout(()=>btn.textContent='Copiar',2000)})}
+    </script>
+</body>
+</html>

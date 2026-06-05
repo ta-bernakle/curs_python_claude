@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 1.4: Patrons de Disseny Essencials</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root {
+            --color-primary: #1a1a2e;
+            --color-accent: #0f3460;
+            --color-highlight: #e94560;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Crimson Pro', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); font-size: 18px; line-height: 1.7; color: #2d3436; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        header { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%); color: white; padding: 3rem 0 2rem; }
+        h1 { font-family: var(--font-display); font-size: 3rem; font-weight: 900; margin-bottom: 1rem; }
+        h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 2rem; color: var(--color-primary); position: relative; display: inline-block; }
+        h2::after { content: ''; position: absolute; bottom: -8px; left: 0; width: 60px; height: 4px; background: var(--color-highlight); }
+        h3 { font-family: var(--font-display); font-size: 1.8rem; margin: 2.5rem 0 1rem; color: #16213e; }
+        main { background: white; margin: 3rem auto; max-width: 1200px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        section { padding: 4rem 3rem; border-bottom: 1px solid #e1e8ed; }
+        .code-container { position: relative; margin: 2rem 0; }
+        .code-header { background: var(--color-primary); color: white; padding: 0.75rem 1.5rem; border-radius: 6px 6px 0 0; font-family: var(--font-mono); font-size: 0.85rem; display: flex; justify-content: space-between; }
+        .copy-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; padding: 0.4rem 1rem; border-radius: 4px; cursor: pointer; font-family: var(--font-mono); font-size: 0.75rem; }
+        pre { margin: 0; border-radius: 0 0 6px 6px; overflow-x: auto; }
+        code { font-family: var(--font-mono); }
+        .info-box { background: linear-gradient(135deg, #667eea11 0%, #764ba211 100%); border-left: 4px solid #3498db; padding: 1.5rem; margin: 2rem 0; border-radius: 0 6px 6px 0; }
+        .info-box-title { font-weight: 700; color: var(--color-primary); margin-bottom: 0.75rem; }
+        ul, ol { margin-left: 2rem; margin-bottom: 1.5rem; }
+        li { margin-bottom: 0.75rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 1rem; opacity: 0.8;">
+                <a href="#" style="color: white; text-decoration: none;">Curs Python</a> / 
+                <a href="#" style="color: white; text-decoration: none;">Bloc 1</a> / 
+                <span>Mòdul 1.4</span>
+            </div>
+            <h1>Patrons de Disseny Essencials</h1>
+            <div style="display: flex; gap: 2rem; margin-top: 1.5rem; font-size: 0.95rem;">
+                <div>⏱️ 10-12 hores</div>
+                <div>📚 Nivell: Avançat</div>
+                <div>🎯 Arquitectura Professional</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>📖 Introducció als Patrons de Disseny</h2>
+            <p>Els patrons de disseny són solucions provades a problemes comuns en el desenvolupament de software. En aquest mòdul veurem els patrons més útils per aplicacions reals.</p>
+
+            <h3>1. Patró Singleton</h3>
+            <p><strong>Problema:</strong> Necessites que una classe tingui només UNA instància (configuració, connexió a BD, logger...)</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>singleton.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">class ConfiguracioImpremta:
+    """Singleton: només una instància de configuració"""
+    
+    _instancia = None
+    
+    def __new__(cls):
+        if cls._instancia is None:
+            cls._instancia = super().__new__(cls)
+            cls._instancia._inicialitzat = False
+        return cls._instancia
+    
+    def __init__(self):
+        # Només s'inicialitza la primera vegada
+        if not self._inicialitzat:
+            self.nom_empresa = "Impremta Digital BCN"
+            self.iva = 0.21
+            self.descompte_volum = {
+                1000: 0.05,
+                5000: 0.10,
+                10000: 0.15
+            }
+            self._inicialitzat = True
+    
+    def calcular_preu_final(self, preu_base, quantitat):
+        """Aplica IVA i descomptes"""
+        # Aplicar descompte per volum
+        descompte = 0
+        for min_quantitat, percentatge in sorted(self.descompte_volum.items()):
+            if quantitat >= min_quantitat:
+                descompte = percentatge
+        
+        preu_amb_descompte = preu_base * (1 - descompte)
+        preu_final = preu_amb_descompte * (1 + self.iva)
+        
+        return preu_final
+
+# Proves
+config1 = ConfiguracioImpremta()
+config2 = ConfiguracioImpremta()
+
+print(f"Són la mateixa instància? {config1 is config2}")  # True
+
+# Canvis en una afecten l'altra
+config1.iva = 0.22
+print(f"IVA des de config2: {config2.iva}")  # 0.22
+
+# Exemple d'ús
+preu = config1.calcular_preu_final(1000, 6000)
+print(f"Preu final per 6000 unitats: {preu:.2f}€")</code></pre>
+            </div>
+
+            <h3>2. Patró Factory</h3>
+            <p><strong>Problema:</strong> Necessites crear objectes de diferents tipus segons alguna condició.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>factory.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from abc import ABC, abstractmethod
+
+# Classes de productes
+class Producte(ABC):
+    @abstractmethod
+    def calcular_preu(self, quantitat):
+        pass
+    
+    @abstractmethod
+    def temps_produccio(self, quantitat):
+        pass
+
+class Fullet(Producte):
+    def __init__(self, num_pagines):
+        self.num_pagines = num_pagines
+        self.preu_base = 0.50
+    
+    def calcular_preu(self, quantitat):
+        return self.preu_base * quantitat * (self.num_pagines / 4)
+    
+    def temps_produccio(self, quantitat):
+        return quantitat / 1000 * 2  # 2h per cada 1000
+
+class Targeta(Producte):
+    def __init__(self, acabat):
+        self.acabat = acabat
+        self.preu_base = 0.08 if acabat == "plastificat" else 0.05
+    
+    def calcular_preu(self, quantitat):
+        return self.preu_base * quantitat
+    
+    def temps_produccio(self, quantitat):
+        return quantitat / 500 * 0.5  # 0.5h per cada 500
+
+class Cartell(Producte):
+    def __init__(self, mida):
+        self.mida = mida
+        preus = {'A4': 2, 'A3': 3.5, 'A2': 5, 'A1': 8}
+        self.preu_base = preus.get(mida, 2)
+    
+    def calcular_preu(self, quantitat):
+        return self.preu_base * quantitat
+    
+    def temps_produccio(self, quantitat):
+        return quantitat / 50 * 1  # 1h per cada 50
+
+# FACTORY
+class FactoriaProductes:
+    """Crea productes segons el tipus"""
+    
+    @staticmethod
+    def crear_producte(tipus, **kwargs):
+        """
+        tipus: 'fullet', 'targeta', 'cartell'
+        kwargs: paràmetres específics de cada tipus
+        """
+        if tipus == 'fullet':
+            return Fullet(kwargs.get('num_pagines', 4))
+        elif tipus == 'targeta':
+            return Targeta(kwargs.get('acabat', 'sense'))
+        elif tipus == 'cartell':
+            return Cartell(kwargs.get('mida', 'A4'))
+        else:
+            raise ValueError(f"Tipus de producte desconegut: {tipus}")
+
+# Exemple d'ús
+factoria = FactoriaProductes()
+
+# Crear diferents productes sense saber la classe exacta
+producte1 = factoria.crear_producte('fullet', num_pagines=16)
+producte2 = factoria.crear_producte('targeta', acabat='plastificat')
+producte3 = factoria.crear_producte('cartell', mida='A3')
+
+# Tots tenen la mateixa interfície
+for prod in [producte1, producte2, producte3]:
+    print(f"{prod.__class__.__name__}:")
+    print(f"  Preu 1000 unitats: {prod.calcular_preu(1000):.2f}€")
+    print(f"  Temps: {prod.temps_produccio(1000):.1f}h")</code></pre>
+            </div>
+
+            <h3>3. Patró Observer</h3>
+            <p><strong>Problema:</strong> Necessites notificar múltiples objectes quan passa alguna cosa (esdeveniments).</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>observer.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from abc import ABC, abstractmethod
+
+# Interfície Observer
+class Observer(ABC):
+    @abstractmethod
+    def actualitzar(self, event):
+        pass
+
+# Observadors concrets
+class NotificadorEmail(Observer):
+    def actualitzar(self, event):
+        comanda = event['comanda']
+        print(f"📧 Email enviat: Comanda {comanda['numero']} - {event['missatge']}")
+
+class ActualitzadorInventari(Observer):
+    def actualitzar(self, event):
+        if event['tipus'] == 'comanda_creada':
+            comanda = event['comanda']
+            print(f"📦 Inventari: Reservant materials per {comanda['numero']}")
+
+class LoggerSistema(Observer):
+    def actualitzar(self, event):
+        print(f"📝 Log: [{event['tipus']}] {event['missatge']}")
+
+# Subject (Observable)
+class GestorComandes:
+    """Classe que emet esdeveniments"""
+    
+    def __init__(self):
+        self._observers = []
+        self.comandes = []
+    
+    def afegir_observer(self, observer):
+        """Registra un nou observer"""
+        self._observers.append(observer)
+    
+    def eliminar_observer(self, observer):
+        """Elimina un observer"""
+        self._observers.remove(observer)
+    
+    def notificar(self, event):
+        """Notifica tots els observers"""
+        for observer in self._observers:
+            observer.actualitzar(event)
+    
+    def crear_comanda(self, numero, client, total):
+        """Crea una comanda i notifica"""
+        comanda = {
+            'numero': numero,
+            'client': client,
+            'total': total,
+            'estat': 'Pendent'
+        }
+        self.comandes.append(comanda)
+        
+        # Notificar a tots els observers
+        self.notificar({
+            'tipus': 'comanda_creada',
+            'comanda': comanda,
+            'missatge': f"Nova comanda de {client}"
+        })
+    
+    def canviar_estat(self, numero, nou_estat):
+        """Canvia l'estat d'una comanda"""
+        for comanda in self.comandes:
+            if comanda['numero'] == numero:
+                comanda['estat'] = nou_estat
+                
+                self.notificar({
+                    'tipus': 'estat_canviat',
+                    'comanda': comanda,
+                    'missatge': f"Comanda {numero} ara és {nou_estat}"
+                })
+                break
+
+# Exemple d'ús
+print("=" * 60)
+print("SISTEMA D'ESDEVENIMENTS")
+print("=" * 60 + "\n")
+
+gestor = GestorComandes()
+
+# Registrar observers
+gestor.afegir_observer(NotificadorEmail())
+gestor.afegir_observer(ActualitzadorInventari())
+gestor.afegir_observer(LoggerSistema())
+
+# Crear comandes (notifica automàticament)
+print(">>> Creant comanda C-001")
+gestor.crear_comanda("C-001", "Client A", 1250)
+
+print("\n>>> Canviant estat a 'En Producció'")
+gestor.canviar_estat("C-001", "En Producció")</code></pre>
+            </div>
+
+            <h3>4. Patró Strategy</h3>
+            <p><strong>Problema:</strong> Necessites intercanviar algoritmes o comportaments en temps d'execució.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>strategy.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from abc import ABC, abstractmethod
+
+# Estratègies de càlcul de preu
+class EstrategiaPreu(ABC):
+    @abstractmethod
+    def calcular(self, preu_base, quantitat):
+        pass
+
+class PreuEstandard(EstrategiaPreu):
+    """Sense descompte"""
+    def calcular(self, preu_base, quantitat):
+        return preu_base * quantitat
+
+class PreuPerVolum(EstrategiaPreu):
+    """Descompte progressiu per volum"""
+    def calcular(self, preu_base, quantitat):
+        if quantitat >= 10000:
+            descompte = 0.20
+        elif quantitat >= 5000:
+            descompte = 0.15
+        elif quantitat >= 1000:
+            descompte = 0.10
+        else:
+            descompte = 0
+        
+        return preu_base * quantitat * (1 - descompte)
+
+class PreuClientVIP(EstrategiaPreu):
+    """15% descompte fix per clients VIP"""
+    def calcular(self, preu_base, quantitat):
+        return preu_base * quantitat * 0.85
+
+class PreuPromocional(EstrategiaPreu):
+    """2x1 en quantitats parelles"""
+    def calcular(self, preu_base, quantitat):
+        quantitat_cobrada = (quantitat // 2) + (quantitat % 2)
+        return preu_base * quantitat_cobrada
+
+# Context
+class CalculadoraPreus:
+    """Utilitza diferents estratègies segons el cas"""
+    
+    def __init__(self, estrategia: EstrategiaPreu):
+        self.estrategia = estrategia
+    
+    def canviar_estrategia(self, estrategia: EstrategiaPreu):
+        """Permet canviar l'estratègia en temps d'execució"""
+        self.estrategia = estrategia
+    
+    def calcular_total(self, preu_base, quantitat):
+        """Delega el càlcul a l'estratègia actual"""
+        return self.estrategia.calcular(preu_base, quantitat)
+
+# Exemple d'ús
+preu_base = 1.0
+quantitat = 6000
+
+print("=" * 60)
+print(f"CÀLCUL DE PREU PER {quantitat} UNITATS A {preu_base}€/u")
+print("=" * 60 + "\n")
+
+# Client estàndard
+calc = CalculadoraPreus(PreuEstandard())
+total = calc.calcular_total(preu_base, quantitat)
+print(f"Preu estàndard:     {total:,.2f}€")
+
+# Client amb descompte per volum
+calc.canviar_estrategia(PreuPerVolum())
+total = calc.calcular_total(preu_base, quantitat)
+print(f"Preu per volum:     {total:,.2f}€")
+
+# Client VIP
+calc.canviar_estrategia(PreuClientVIP())
+total = calc.calcular_total(preu_base, quantitat)
+print(f"Preu VIP:           {total:,.2f}€")
+
+# Promoció especial
+calc.canviar_estrategia(PreuPromocional())
+total = calc.calcular_total(preu_base, quantitat)
+print(f"Preu promocional:   {total:,.2f}€")</code></pre>
+            </div>
+
+            <h3>5. Patró MVC (Model-Vista-Controlador)</h3>
+            <p><strong>Problema:</strong> Necessites separar la lògica de negoci, la presentació i el control de l'aplicació.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>mvc_simple.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python"># MODEL: Lògica de negoci i dades
+class ComandaModel:
+    def __init__(self):
+        self.comandes = []
+    
+    def afegir_comanda(self, numero, client, total):
+        comanda = {
+            'numero': numero,
+            'client': client,
+            'total': total,
+            'estat': 'Pendent'
+        }
+        self.comandes.append(comanda)
+        return comanda
+    
+    def obtenir_comandes(self):
+        return self.comandes
+    
+    def obtenir_comanda(self, numero):
+        for comanda in self.comandes:
+            if comanda['numero'] == numero:
+                return comanda
+        return None
+    
+    def canviar_estat(self, numero, nou_estat):
+        comanda = self.obtenir_comanda(numero)
+        if comanda:
+            comanda['estat'] = nou_estat
+            return True
+        return False
+
+# VISTA: Presentació
+class ComandaVista:
+    @staticmethod
+    def mostrar_comanda(comanda):
+        print(f"\n{'='*50}")
+        print(f"Comanda: {comanda['numero']}")
+        print(f"Client:  {comanda['client']}")
+        print(f"Total:   {comanda['total']:.2f}€")
+        print(f"Estat:   {comanda['estat']}")
+        print(f"{'='*50}")
+    
+    @staticmethod
+    def mostrar_llista_comandes(comandes):
+        print(f"\n{'='*60}")
+        print(f"{'Número':15} {'Client':20} {'Total':>10} {'Estat':>12}")
+        print(f"{'-'*60}")
+        for c in comandes:
+            print(f"{c['numero']:15} {c['client']:20} {c['total']:>10.2f}€ {c['estat']:>12}")
+        print(f"{'='*60}")
+    
+    @staticmethod
+    def mostrar_missatge(missatge):
+        print(f"\n✓ {missatge}")
+    
+    @staticmethod
+    def mostrar_error(error):
+        print(f"\n✗ Error: {error}")
+
+# CONTROLADOR: Intermediari entre Model i Vista
+class ComandaControlador:
+    def __init__(self):
+        self.model = ComandaModel()
+        self.vista = ComandaVista()
+    
+    def crear_comanda(self, numero, client, total):
+        """Crea una comanda i actualitza la vista"""
+        try:
+            comanda = self.model.afegir_comanda(numero, client, total)
+            self.vista.mostrar_missatge(f"Comanda {numero} creada")
+            self.vista.mostrar_comanda(comanda)
+        except Exception as e:
+            self.vista.mostrar_error(str(e))
+    
+    def veure_comanda(self, numero):
+        """Mostra una comanda"""
+        comanda = self.model.obtenir_comanda(numero)
+        if comanda:
+            self.vista.mostrar_comanda(comanda)
+        else:
+            self.vista.mostrar_error(f"Comanda {numero} no trobada")
+    
+    def llistar_comandes(self):
+        """Mostra totes les comandes"""
+        comandes = self.model.obtenir_comandes()
+        self.vista.mostrar_llista_comandes(comandes)
+    
+    def actualitzar_estat(self, numero, nou_estat):
+        """Canvia l'estat d'una comanda"""
+        if self.model.canviar_estat(numero, nou_estat):
+            self.vista.mostrar_missatge(
+                f"Comanda {numero} actualitzada a {nou_estat}"
+            )
+            self.veure_comanda(numero)
+        else:
+            self.vista.mostrar_error(f"Comanda {numero} no trobada")
+
+# Exemple d'ús
+controlador = ComandaControlador()
+
+print("\n>>> CREANT COMANDES")
+controlador.crear_comanda("C-001", "Client A", 1250.50)
+controlador.crear_comanda("C-002", "Client B", 780.00)
+controlador.crear_comanda("C-003", "Client C", 2100.75)
+
+print("\n>>> LLISTANT TOTES LES COMANDES")
+controlador.llistar_comandes()
+
+print("\n>>> CANVIANT ESTAT")
+controlador.actualitzar_estat("C-001", "En Producció")
+
+print("\n>>> VEIENT COMANDA ESPECÍFICA")
+controlador.veure_comanda("C-002")</code></pre>
+            </div>
+
+            <h3>6. Patró Repository</h3>
+            <p><strong>Problema:</strong> Necessites abstraure l'accés a dades (BD, fitxers, APIs...) per fer-lo independent.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>repository.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">from abc import ABC, abstractmethod
+import json
+
+# Interfície del repository
+class IComandaRepository(ABC):
+    @abstractmethod
+    def guardar(self, comanda):
+        pass
+    
+    @abstractmethod
+    def obtenir(self, numero):
+        pass
+    
+    @abstractmethod
+    def obtenir_totes(self):
+        pass
+    
+    @abstractmethod
+    def eliminar(self, numero):
+        pass
+
+# Implementació en memòria
+class ComandaRepositoryMemoria(IComandaRepository):
+    def __init__(self):
+        self._comandes = {}
+    
+    def guardar(self, comanda):
+        self._comandes[comanda['numero']] = comanda
+    
+    def obtenir(self, numero):
+        return self._comandes.get(numero)
+    
+    def obtenir_totes(self):
+        return list(self._comandes.values())
+    
+    def eliminar(self, numero):
+        if numero in self._comandes:
+            del self._comandes[numero]
+            return True
+        return False
+
+# Implementació en fitxer JSON
+class ComandaRepositoryJSON(IComandaRepository):
+    def __init__(self, fitxer='comandes.json'):
+        self.fitxer = fitxer
+        self._carregar()
+    
+    def _carregar(self):
+        try:
+            with open(self.fitxer, 'r') as f:
+                self._comandes = json.load(f)
+        except FileNotFoundError:
+            self._comandes = {}
+    
+    def _guardar_fitxer(self):
+        with open(self.fitxer, 'w') as f:
+            json.dump(self._comandes, f, indent=2)
+    
+    def guardar(self, comanda):
+        self._comandes[comanda['numero']] = comanda
+        self._guardar_fitxer()
+    
+    def obtenir(self, numero):
+        return self._comandes.get(numero)
+    
+    def obtenir_totes(self):
+        return list(self._comandes.values())
+    
+    def eliminar(self, numero):
+        if numero in self._comandes:
+            del self._comandes[numero]
+            self._guardar_fitxer()
+            return True
+        return False
+
+# Servei que utilitza el repository
+class ServeiComandes:
+    def __init__(self, repository: IComandaRepository):
+        self.repo = repository
+    
+    def crear_comanda(self, numero, client, total):
+        comanda = {
+            'numero': numero,
+            'client': client,
+            'total': total,
+            'estat': 'Pendent'
+        }
+        self.repo.guardar(comanda)
+        return comanda
+    
+    def obtenir_pendents(self):
+        totes = self.repo.obtenir_totes()
+        return [c for c in totes if c['estat'] == 'Pendent']
+
+# Exemple d'ús
+print("=== Usant repository en memòria ===")
+repo_mem = ComandaRepositoryMemoria()
+servei = ServeiComandes(repo_mem)
+
+servei.crear_comanda("C-001", "Client A", 1000)
+servei.crear_comanda("C-002", "Client B", 2000)
+
+print(f"Comandes: {len(servei.repo.obtenir_totes())}")
+
+# Canviar a repository de fitxer (mateix codi!)
+print("\n=== Canviant a repository JSON ===")
+repo_json = ComandaRepositoryJSON('test_comandes.json')
+servei = ServeiComandes(repo_json)
+
+servei.crear_comanda("C-003", "Client C", 1500)
+print(f"Comandes guardades a fitxer: {len(servei.repo.obtenir_totes())}")</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>🎯 Projecte Final del Bloc 1</h2>
+            
+            <div class="info-box" style="border-left-color: var(--color-highlight);">
+                <div class="info-box-title">Sistema Complet amb Patrons de Disseny</div>
+                <p>Refactoritza el projecte del Mòdul 1.1 aplicant tots els patrons apresos per crear una arquitectura professional i mantenible.</p>
+            </div>
+
+            <h3>Requisits</h3>
+            <ol>
+                <li><strong>Singleton:</strong> Configuració global del sistema</li>
+                <li><strong>Factory:</strong> Creació de diferents tipus de productes</li>
+                <li><strong>Observer:</strong> Sistema d'esdeveniments per notificacions</li>
+                <li><strong>Strategy:</strong> Diferents estratègies de càlcul de preus</li>
+                <li><strong>MVC:</strong> Separació de Model, Vista i Controlador</li>
+                <li><strong>Repository:</strong> Abstracció de l'accés a dades</li>
+            </ol>
+
+            <div class="info-box">
+                <div class="info-box-title">✅ Criteris d'Avaluació</div>
+                <ul style="margin-top: 0.5rem;">
+                    <li>Aplicació correcta de mínim 4 patrons de disseny</li>
+                    <li>Codi net, modular i ben comentat</li>
+                    <li>Separació clara de responsabilitats</li>
+                    <li>Sistema funcional i testejat</li>
+                    <li>Documentació de decisions arquitectòniques</li>
+                </ul>
+            </div>
+
+            <p style="margin-top: 2rem;"><strong>🎓 Enhorabona!</strong> Has completat el Bloc 1: Fonaments Estructurals de Programació. Ara tens les bases sòlides per construir aplicacions professionals i escalables.</p>
+        </section>
+    </main>
+
+    <script>
+        hljs.highlightAll();
+        function copyCode(btn) {
+            const code = btn.closest('.code-container').querySelector('code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                btn.textContent = '✓ Copiat!';
+                setTimeout(() => btn.textContent = 'Copiar', 2000);
+            });
+        }
+    </script>
+</body>
+</html>

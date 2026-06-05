@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mòdul 2.2: GUI Avançada amb PyQt</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root{--color-primary:#1a1a2e;--color-accent:#0f3460;--color-highlight:#e94560;--font-display:'Playfair Display',serif;--font-body:'Crimson Pro',serif;--font-mono:'JetBrains Mono',monospace}*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--font-body);font-size:18px;line-height:1.7;color:#2d3436;background:#f8f9fa}.container{max-width:1200px;margin:0 auto;padding:0 2rem}header{background:linear-gradient(135deg,#8e44ad 0%,#3498db 100%);color:white;padding:3rem 0 2rem}h1{font-family:var(--font-display);font-size:3rem;font-weight:900;margin-bottom:1rem}h2{font-family:var(--font-display);font-size:2.5rem;margin-bottom:2rem;color:var(--color-primary);position:relative;display:inline-block}h2::after{content:'';position:absolute;bottom:-8px;left:0;width:60px;height:4px;background:var(--color-highlight)}h3{font-family:var(--font-display);font-size:1.8rem;margin:2.5rem 0 1rem;color:#16213e}main{background:white;margin:3rem auto;max-width:1200px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}section{padding:4rem 3rem;border-bottom:1px solid #e1e8ed}section:last-child{border-bottom:none}.code-container{position:relative;margin:2rem 0}.code-header{background:var(--color-primary);color:white;padding:0.75rem 1.5rem;border-radius:6px 6px 0 0;font-family:var(--font-mono);font-size:0.85rem;display:flex;justify-content:space-between}.copy-btn{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:white;padding:0.4rem 1rem;border-radius:4px;cursor:pointer;font-family:var(--font-mono);font-size:0.75rem}pre{margin:0;border-radius:0 0 6px 6px;overflow-x:auto}code{font-family:var(--font-mono)}.info-box{background:linear-gradient(135deg,#667eea11 0%,#764ba211 100%);border-left:4px solid #3498db;padding:1.5rem;margin:2rem 0;border-radius:0 6px 6px 0}.info-box.warning{border-left-color:#f39c12;background:linear-gradient(135deg,#f39c1211 0%,#e67e2211 100%)}.info-box.success{border-left-color:#2ecc71}.info-box-title{font-weight:700;color:var(--color-primary);margin-bottom:0.75rem;font-size:1.1rem}ul,ol{margin-left:2rem;margin-bottom:1.5rem}li{margin-bottom:0.75rem}table{width:100%;border-collapse:collapse;margin:2rem 0}th{background:#8e44ad;color:white;padding:1rem;text-align:left}td{padding:1rem;border-bottom:1px solid #e1e8ed}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="font-family:var(--font-mono);font-size:0.85rem;margin-bottom:1rem;opacity:0.8">
+                <a href="#" style="color:white;text-decoration:none">Curs Python</a> / 
+                <a href="#" style="color:white;text-decoration:none">Bloc 2</a> / 
+                <span>Mòdul 2.2</span>
+            </div>
+            <h1>GUI Avançada amb PyQt</h1>
+            <div style="display:flex;gap:2rem;margin-top:1.5rem;font-size:0.95rem">
+                <div>⏱️ 12-15 hores</div>
+                <div>📚 Nivell: Avançat</div>
+                <div>🚀 Aplicacions Professionals</div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <h2>📖 Introducció a PyQt</h2>
+            
+            <p>PyQt és una llibreria molt més potent que Tkinter per crear aplicacions d'escriptori professionals. Està basada en Qt, el framework utilitzat per aplicacions com VLC, Maya 3D, o fins i tot parts de Google Earth.</p>
+
+            <div class="info-box">
+                <div class="info-box-title">🎯 Per què PyQt?</div>
+                <ul style="margin-top:0.5rem">
+                    <li><strong>Interfície moderna i nativa:</strong> Aspecte professional en tots els sistemes operatius</li>
+                    <li><strong>Components avançats:</strong> Taules, gràfics, animacions, drag & drop...</li>
+                    <li><strong>Qt Designer:</strong> Eina visual per dissenyar interfícies</li>
+                    <li><strong>Altament personalitzable:</strong> Estils CSS-like (QSS)</li>
+                    <li><strong>Documentació excel·lent:</strong> Molta comunitat i recursos</li>
+                </ul>
+            </div>
+
+            <h3>1. Instal·lació</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>Instal·lar PyQt6</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-bash"># Instal·lar PyQt6 (versió més moderna)
+pip install PyQt6
+
+# O si prefereixes PyQt5 (més estable i compatible)
+pip install PyQt5</code></pre>
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ PyQt5 vs PyQt6</div>
+                <p>En aquest mòdul utilitzarem <strong>PyQt6</strong> (la versió més moderna). Si tens PyQt5 instal·lat, canvia els imports de <code>PyQt6</code> a <code>PyQt5</code>. La major part del codi és compatible.</p>
+            </div>
+
+            <h3>2. Primera Aplicació PyQt</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>01_primera_app_pyqt.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sys
+from PyQt6.QtWidgets import QApplication, QMainWindow, QLabel
+from PyQt6.QtCore import Qt
+
+class FinestraPrincipal(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Primera App PyQt")
+        self.setGeometry(100, 100, 600, 400)  # x, y, width, height
+        
+        # Widget central
+        label = QLabel("Hola, PyQt!", self)
+        label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        label.setStyleSheet("""
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        """)
+        
+        self.setCentralWidget(label)
+
+# Punt d'entrada de l'aplicació
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    finestra = FinestraPrincipal()
+    finestra.show()
+    sys.exit(app.exec())</code></pre>
+            </div>
+
+            <h3>3. Signals i Slots (Esdeveniments)</h3>
+            <p>PyQt utilitza un sistema de <strong>signals</strong> (senyals) i <strong>slots</strong> (ranures) per gestionar esdeveniments.</p>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>02_signals_slots.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sys
+from PyQt6.QtWidgets import (QApplication, QMainWindow, QPushButton, 
+                              QLabel, QVBoxLayout, QWidget)
+
+class Finestra(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Signals i Slots")
+        self.setGeometry(100, 100, 400, 200)
+        
+        # Widget central
+        central = QWidget()
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
+        
+        # Label
+        self.label = QLabel("Clica el botó!", self)
+        self.label.setStyleSheet("font-size: 16px; padding: 20px;")
+        layout.addWidget(self.label)
+        
+        # Botó
+        boto = QPushButton("Calcular Preu", self)
+        boto.setStyleSheet("""
+            QPushButton {
+                background-color: #3498db;
+                color: white;
+                font-size: 14px;
+                font-weight: bold;
+                padding: 10px;
+                border-radius: 5px;
+            }
+            QPushButton:hover {
+                background-color: #2980b9;
+            }
+        """)
+        
+        # Connectar signal (clicked) amb slot (mètode)
+        boto.clicked.connect(self.al_clicar)
+        layout.addWidget(boto)
+        
+        self.comptador = 0
+    
+    def al_clicar(self):
+        """Slot: s'executa quan es clica el botó"""
+        self.comptador += 1
+        self.label.setText(f"Has clicat {self.comptador} vegades!")
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    finestra = Finestra()
+    finestra.show()
+    sys.exit(app.exec())</code></pre>
+            </div>
+
+            <h3>4. Layouts Professionals</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>03_layouts.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sys
+from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, 
+                              QVBoxLayout, QHBoxLayout, QFormLayout,
+                              QLabel, QLineEdit, QPushButton, QTextEdit)
+
+class FormulariClient(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Registre de Client")
+        self.setGeometry(100, 100, 500, 400)
+        
+        central = QWidget()
+        self.setCentralWidget(central)
+        
+        # Layout principal vertical
+        layout_principal = QVBoxLayout(central)
+        
+        # Títol
+        titol = QLabel("Registre de Nou Client")
+        titol.setStyleSheet("font-size: 20px; font-weight: bold; color: #2c3e50; padding: 10px;")
+        layout_principal.addWidget(titol)
+        
+        # Formulari
+        form_layout = QFormLayout()
+        
+        self.nom = QLineEdit()
+        self.nif = QLineEdit()
+        self.email = QLineEdit()
+        self.telefon = QLineEdit()
+        
+        form_layout.addRow("Nom:", self.nom)
+        form_layout.addRow("NIF:", self.nif)
+        form_layout.addRow("Email:", self.email)
+        form_layout.addRow("Telèfon:", self.telefon)
+        
+        layout_principal.addLayout(form_layout)
+        
+        # Àrea d'observacions
+        layout_principal.addWidget(QLabel("Observacions:"))
+        self.observacions = QTextEdit()
+        self.observacions.setMaximumHeight(100)
+        layout_principal.addWidget(self.observacions)
+        
+        # Botons (layout horitzontal)
+        layout_botons = QHBoxLayout()
+        
+        btn_guardar = QPushButton("Guardar")
+        btn_guardar.clicked.connect(self.guardar)
+        btn_guardar.setStyleSheet("""
+            QPushButton {
+                background-color: #2ecc71;
+                color: white;
+                padding: 10px 20px;
+                font-weight: bold;
+                border-radius: 5px;
+            }
+        """)
+        
+        btn_cancelar = QPushButton("Cancel·lar")
+        btn_cancelar.clicked.connect(self.close)
+        btn_cancelar.setStyleSheet("""
+            QPushButton {
+                background-color: #95a5a6;
+                color: white;
+                padding: 10px 20px;
+                font-weight: bold;
+                border-radius: 5px;
+            }
+        """)
+        
+        layout_botons.addStretch()
+        layout_botons.addWidget(btn_guardar)
+        layout_botons.addWidget(btn_cancelar)
+        
+        layout_principal.addLayout(layout_botons)
+    
+    def guardar(self):
+        print(f"Nom: {self.nom.text()}")
+        print(f"NIF: {self.nif.text()}")
+        print(f"Email: {self.email.text()}")
+        print(f"Telèfon: {self.telefon.text()}")
+        print(f"Observacions: {self.observacions.toPlainText()}")
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    finestra = FormulariClient()
+    finestra.show()
+    sys.exit(app.exec())</code></pre>
+            </div>
+
+            <h3>5. QTableWidget - Taules Potents</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>04_tabla.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sys
+from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, 
+                              QVBoxLayout, QTableWidget, QTableWidgetItem,
+                              QPushButton, QHBoxLayout)
+from PyQt6.QtCore import Qt
+
+class GestorComandes(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Gestor de Comandes")
+        self.setGeometry(100, 100, 800, 500)
+        
+        central = QWidget()
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
+        
+        # Crear taula
+        self.taula = QTableWidget()
+        self.taula.setColumnCount(5)
+        self.taula.setHorizontalHeaderLabels(["Número", "Client", "Total", "Estat", "Data"])
+        
+        # Ajustar amplades de columnes
+        self.taula.setColumnWidth(0, 100)
+        self.taula.setColumnWidth(1, 200)
+        self.taula.setColumnWidth(2, 100)
+        self.taula.setColumnWidth(3, 120)
+        self.taula.setColumnWidth(4, 120)
+        
+        layout.addWidget(self.taula)
+        
+        # Botons
+        layout_botons = QHBoxLayout()
+        
+        btn_afegir = QPushButton("Afegir Comanda")
+        btn_afegir.clicked.connect(self.afegir_comanda)
+        layout_botons.addWidget(btn_afegir)
+        
+        btn_eliminar = QPushButton("Eliminar Seleccionada")
+        btn_eliminar.clicked.connect(self.eliminar_comanda)
+        layout_botons.addWidget(btn_eliminar)
+        
+        layout_botons.addStretch()
+        layout.addLayout(layout_botons)
+        
+        # Afegir dades d'exemple
+        self.carregar_dades_exemple()
+    
+    def carregar_dades_exemple(self):
+        dades = [
+            ("C-001", "Client A", "1250.50", "Pendent", "15/03/2026"),
+            ("C-002", "Client B", "780.00", "En Producció", "16/03/2026"),
+            ("C-003", "Client C", "2100.75", "Acabada", "14/03/2026"),
+        ]
+        
+        self.taula.setRowCount(len(dades))
+        
+        for fila, comanda in enumerate(dades):
+            for columna, valor in enumerate(comanda):
+                item = QTableWidgetItem(valor)
+                
+                # Centrar text
+                item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                
+                # Color segons estat
+                if columna == 3:  # Columna estat
+                    if valor == "Pendent":
+                        item.setBackground(Qt.GlobalColor.yellow)
+                    elif valor == "En Producció":
+                        item.setBackground(Qt.GlobalColor.cyan)
+                    elif valor == "Acabada":
+                        item.setBackground(Qt.GlobalColor.green)
+                
+                self.taula.setItem(fila, columna, item)
+    
+    def afegir_comanda(self):
+        fila = self.taula.rowCount()
+        self.taula.insertRow(fila)
+        
+        # Afegir nova fila amb valors per defecte
+        self.taula.setItem(fila, 0, QTableWidgetItem(f"C-{fila+4:03d}"))
+        self.taula.setItem(fila, 1, QTableWidgetItem("Nou Client"))
+        self.taula.setItem(fila, 2, QTableWidgetItem("0.00"))
+        self.taula.setItem(fila, 3, QTableWidgetItem("Pendent"))
+        self.taula.setItem(fila, 4, QTableWidgetItem("Avui"))
+    
+    def eliminar_comanda(self):
+        fila_actual = self.taula.currentRow()
+        if fila_actual >= 0:
+            self.taula.removeRow(fila_actual)
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    finestra = GestorComandes()
+    finestra.show()
+    sys.exit(app.exec())</code></pre>
+            </div>
+
+            <h3>6. QMessageBox i Diàlegs</h3>
+
+            <div class="code-container">
+                <div class="code-header">
+                    <span>05_dialogs.py</span>
+                    <button class="copy-btn" onclick="copyCode(this)">Copiar</button>
+                </div>
+                <pre><code class="language-python">import sys
+from PyQt6.QtWidgets import (QApplication, QMainWindow, QPushButton, 
+                              QVBoxLayout, QWidget, QMessageBox,
+                              QInputDialog, QFileDialog)
+
+class ExempleDialegs(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Exemples de Diàlegs")
+        self.setGeometry(100, 100, 400, 300)
+        
+        central = QWidget()
+        self.setCentralWidget(central)
+        layout = QVBoxLayout(central)
+        
+        # Botons per diferents tipus de diàlegs
+        btn_info = QPushButton("Mostrar Informació")
+        btn_info.clicked.connect(self.mostrar_info)
+        layout.addWidget(btn_info)
+        
+        btn_pregunta = QPushButton("Fer Pregunta")
+        btn_pregunta.clicked.connect(self.fer_pregunta)
+        layout.addWidget(btn_pregunta)
+        
+        btn_avis = QPushButton("Mostrar Avís")
+        btn_avis.clicked.connect(self.mostrar_avis)
+        layout.addWidget(btn_avis)
+        
+        btn_input = QPushButton("Demanar Text")
+        btn_input.clicked.connect(self.demanar_text)
+        layout.addWidget(btn_input)
+        
+        btn_fitxer = QPushButton("Seleccionar Fitxer")
+        btn_fitxer.clicked.connect(self.seleccionar_fitxer)
+        layout.addWidget(btn_fitxer)
+    
+    def mostrar_info(self):
+        QMessageBox.information(
+            self,
+            "Informació",
+            "Comanda guardada correctament!"
+        )
+    
+    def fer_pregunta(self):
+        resposta = QMessageBox.question(
+            self,
+            "Confirmar",
+            "Segur que vols esborrar aquesta comanda?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
+        )
+        
+        if resposta == QMessageBox.StandardButton.Yes:
+            print("Comanda esborrada")
+    
+    def mostrar_avis(self):
+        QMessageBox.warning(
+            self,
+            "Avís",
+            "Estoc insuficient per aquesta comanda!"
+        )
+    
+    def demanar_text(self):
+        text, ok = QInputDialog.getText(
+            self,
+            "Introduir Quantitat",
+            "Quantes unitats?"
+        )
+        
+        if ok and text:
+            print(f"Quantitat: {text}")
+    
+    def seleccionar_fitxer(self):
+        fitxer, _ = QFileDialog.getOpenFileName(
+            self,
+            "Seleccionar Fitxer",
+            "",
+            "Arxius CSV (*.csv);;Tots els arxius (*.*)"
+        )
+        
+        if fitxer:
+            print(f"Fitxer seleccionat: {fitxer}")
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    finestra = ExempleDialegs()
+    finestra.show()
+    sys.exit(app.exec())</code></pre>
+            </div>
+        </section>
+
+        <section>
+            <h2>🎯 Projecte Final: Dashboard de Producció</h2>
+
+            <div class="info-box success">
+                <div class="info-box-title">🚀 Aplicació Professional Completa</div>
+                <p>Creem un dashboard complet per gestionar la producció d'una impremta amb PyQt.</p>
+            </div>
+
+            <p><strong>Funcionalitats:</strong></p>
+            <ul>
+                <li>Taula de comandes amb filtratge per estat</li>
+                <li>Formularis per afegir/editar comandes</li>
+                <li>Estadístiques en temps real</li>
+                <li>Menús i barra d'eines professional</li>
+                <li>Estils personalitzats amb QSS</li>
+            </ul>
+
+            <div class="info-box">
+                <div class="info-box-title">📚 Recursos Addicionals</div>
+                <ul style="margin-top:0.5rem">
+                    <li><strong>Documentació oficial PyQt6:</strong> <a href="https://www.riverbankcomputing.com/static/Docs/PyQt6/" target="_blank">riverbankcomputing.com</a></li>
+                    <li><strong>Qt Designer:</strong> Eina visual per dissenyar interfícies</li>
+                    <li><strong>Qt for Python (PySide6):</strong> Alternativa oficial de Qt</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>✅ Resum del Mòdul</h2>
+            <p>Has après a crear aplicacions d'escriptori professionals amb PyQt:</p>
+            <ul>
+                <li>✅ Estructura bàsica i sistema de signals/slots</li>
+                <li>✅ Layouts professionals (VBox, HBox, Form, Grid)</li>
+                <li>✅ Widgets avançats (QTableWidget, QTextEdit...)</li>
+                <li>✅ Diàlegs i missatges d'usuari</li>
+                <li>✅ Estils personalitzats amb QSS</li>
+            </ul>
+
+            <p style="margin-top:2rem"><strong>🎓 Proper pas:</strong> Bloc 2 continua amb bases de dades, empaquetat i apps mòbils!</p>
+        </section>
+    </main>
+
+    <script>
+        hljs.highlightAll();
+        function copyCode(btn){const code=btn.closest('.code-container').querySelector('code').textContent;navigator.clipboard.writeText(code).then(()=>{btn.textContent='✓ Copiat!';setTimeout(()=>btn.textContent='Copiar',2000)})}
+    </script>
+</body>
+</html>
